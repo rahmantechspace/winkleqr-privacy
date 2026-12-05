@@ -15,6 +15,7 @@
   --card: #ffffff;
   --line: #e6e5e1;
   --on-accent: #ffffff;
+  --on-ink: #fcfbf9;
   --shadow-sm: 0 1px 2px rgba(16, 32, 30, .05), 0 8px 24px -14px rgba(16, 32, 30, .25);
   --shadow-lg: 0 30px 60px -28px rgba(16, 32, 30, .42);
   --radius: 22px;
@@ -37,6 +38,7 @@
   --card: #15181d;
   --line: #24272e;
   --on-accent: #06201d;
+  --on-ink: #14171c;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 26px -16px rgba(0, 0, 0, .8);
   --shadow-lg: 0 34px 70px -30px rgba(0, 0, 0, .95);
 }

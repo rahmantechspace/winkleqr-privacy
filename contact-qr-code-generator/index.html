@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing on this page can make a network request: connect-src 'none' is enforced by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Contact QR Code Generator (vCard): Free, No Sign-up | Winkle QR</title>
+<meta name="description" content="Turn your name, phone and email into a QR code that saves straight to contacts. Free vCard QR code generator: no sign-up, no watermark, nothing uploaded.">
+<link rel="canonical" href="https://winkleqr.com/contact-qr-code-generator/">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://winkleqr.com/contact-qr-code-generator/">
+<meta property="og:title" content="Contact QR code generator: saves straight to their phone">
+<meta property="og:description" content="Your name, phone and email in one scan. Free vCard QR codes, made entirely in your browser.">
+<meta property="og:image" content="https://winkleqr.com/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Winkle QR contact QR code generator","url":"https://winkleqr.com/contact-qr-code-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["QR codes for links, text, Wi-Fi and contacts","Custom colours, rounded dots and corners","PNG up to 2048 px and SVG downloads","Static codes that never expire","Camera and image QR scanner","Runs entirely in the browser; nothing is uploaded"],"publisher":{"@type":"Organization","name":"Winkle QR","url":"https://winkleqr.com/"}}</script>
+<!-- faq-schema:begin: generated from this page's FAQ by `npm run build` -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a vCard QR code?","acceptedAnswer":{"@type":"Answer","text":"A QR code holding a vCard, the standard contact format every phone understands. Scanning it opens a ready-filled new contact that the person saves with one tap."}},{"@type":"Question","name":"Will it work on iPhone and Android?","acceptedAnswer":{"@type":"Answer","text":"Yes. The iPhone Camera app and Android cameras recognise contact codes and offer to add them to Contacts."}},{"@type":"Question","name":"Is it good for business cards?","acceptedAnswer":{"@type":"Answer","text":"Yes, that is what it is best at. Download the SVG for print: it stays crisp on a small card and on a large banner."}},{"@type":"Question","name":"Are my details stored anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The code is made on your device and this page cannot send anything over the network, so your name, number and email stay with you."}},{"@type":"Question","name":"Does the code expire?","acceptedAnswer":{"@type":"Answer","text":"No. Your details are stored inside the code itself, so it keeps working forever. Make a new one if your number or email changes."}}]}</script>
+<!-- faq-schema:end -->
+<script src="../assets/js/theme-init.js"></script>
+<script type="module" src="../assets/js/theme-toggle.js"></script>
+<script type="module" src="../assets/js/app/main.js"></script>
+</head>
+<body data-qr-type="contact">
+
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../img/icon.png" alt="" width="192" height="192"><b>Winkle QR</b></a>
+    <nav aria-label="Main">
+      <a class="keep" href="../">Home</a>
+      <a class="keep" href="../privacy/">Privacy</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">🌙</button>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap tool">
+  <header class="tool-head">
+    <h1>Contact QR code generator</h1>
+    <p>Put your name, phone number and email in a code that people scan to save you to their contacts in one tap. Free, no
+      sign-up, and made in your browser, so your details are never uploaded.</p>
+  </header>
+
+  <!-- tool:begin: generated from partials/tool.html by `npm run build`; edit the partial, not this block -->
+  <div class="tabs" role="tablist" aria-label="Mode">
+    <button type="button" role="tab" id="tab-create" aria-controls="panel-create" aria-selected="true" data-tab="create">Create</button>
+    <button type="button" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="false" data-tab="scan" tabindex="-1">Scan</button>
+  </div>
+
+  <!-- ============================== CREATE ============================== -->
+  <section id="panel-create" role="tabpanel" aria-labelledby="tab-create" class="panel create">
+    <div class="create-form">
+      <fieldset class="types">
+        <legend class="visually-hidden">What goes in the code</legend>
+        <label><input type="radio" name="type" value="url" checked><span>🔗 Link</span></label>
+        <label><input type="radio" name="type" value="text"><span>📝 Text</span></label>
+        <label><input type="radio" name="type" value="wifi"><span>📶 Wi-Fi</span></label>
+        <label><input type="radio" name="type" value="contact"><span>👤 Contact</span></label>
+      </fieldset>
+
+      <div class="fields" data-fields="url">
+        <label class="field">Web address
+          <input name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.com" value="https://winkleqr.com">
+        </label>
+      </div>
+      <div class="fields" data-fields="text" hidden>
+        <label class="field">Text
+          <textarea name="text" rows="4" placeholder="Anything you like"></textarea>
+        </label>
+      </div>
+      <div class="fields" data-fields="wifi" hidden>
+        <label class="field">Network name (SSID)
+          <input name="ssid" type="text" autocomplete="off" spellcheck="false" placeholder="Home Wi-Fi">
+        </label>
+        <label class="field">Password
+          <input name="password" type="text" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="row">
+          <label class="field">Security
+            <select name="security">
+              <option value="WPA">WPA / WPA2</option>
+              <option value="WPA3">WPA3</option>
+              <option value="WEP">WEP</option>
+              <option value="OPEN">None (open)</option>
+            </select>
+          </label>
+          <label class="check"><input name="hidden" type="checkbox"> Hidden network</label>
+        </div>
+      </div>
+      <div class="fields" data-fields="contact" hidden>
+        <label class="field">Name
+          <input name="name" type="text" autocomplete="off" placeholder="Ada Lovelace">
+        </label>
+        <label class="field">Phone
+          <input name="phone" type="tel" autocomplete="off" placeholder="+44 20 7946 0000">
+        </label>
+        <label class="field">Email
+          <input name="email" type="email" autocomplete="off" placeholder="ada@example.com">
+        </label>
+      </div>
+
+      <details class="style" open>
+        <summary>Style</summary>
+        <div class="row">
+          <label class="field colour">Code colour <input name="dark" type="color" value="#16181c"></label>
+          <label class="field colour">Background <input name="light" type="color" value="#ffffff"></label>
+          <label class="check"><input name="transparent" type="checkbox"> Transparent</label>
+        </div>
+        <div class="row">
+          <label class="field">Dots
+            <select name="shape">
+              <option value="square">Square</option>
+              <option value="rounded">Rounded</option>
+              <option value="dots">Circles</option>
+            </select>
+          </label>
+          <label class="field">Corners
+            <select name="eyes">
+              <option value="square">Square</option>
+              <option value="rounded">Rounded</option>
+            </select>
+          </label>
+          <label class="field">Error correction
+            <select name="ecc">
+              <option value="L">Low (smallest)</option>
+              <option value="M" selected>Medium</option>
+              <option value="Q">High</option>
+              <option value="H">Highest (survives damage)</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+
+    <div class="create-preview">
+      <div class="preview-frame" id="preview" aria-live="polite"></div>
+      <p class="check-line" id="scan-check" data-level="pending">Checking…</p>
+      <p class="meta" id="qr-meta"></p>
+      <p class="error" id="qr-error" role="alert" hidden></p>
+      <div class="actions">
+        <button class="btn" type="button" id="download-png">Download PNG</button>
+        <button class="btn ghost" type="button" id="download-svg">Download SVG</button>
+      </div>
+      <label class="field inline">PNG size
+        <select id="png-size">
+          <option value="512">512 px</option>
+          <option value="1024" selected>1024 px</option>
+          <option value="2048">2048 px (print)</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <!-- ============================== SCAN ============================== -->
+  <section id="panel-scan" role="tabpanel" aria-labelledby="tab-scan" class="panel scan" hidden>
+    <div class="scan-source">
+      <div class="viewfinder" id="viewfinder">
+        <video id="camera" playsinline muted></video>
+        <div class="viewfinder-idle" id="viewfinder-idle">
+          <span class="em">📷</span>
+          <p>Your camera stays on this device. Frames are read here and never uploaded.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button" id="camera-toggle">Start camera</button>
+        <label class="btn ghost file-btn">Read a picture
+          <input type="file" id="image-input" accept="image/*" class="visually-hidden">
+        </label>
+      </div>
+      <p class="hint">Tip: you can also paste a screenshot here with Ctrl+V or ⌘V.</p>
+      <p class="error" id="scan-error" role="alert" hidden></p>
+    </div>
+    <div class="scan-result" id="scan-result" aria-live="polite">
+      <div class="empty">
+        <h2>Point at a code</h2>
+        <p>Links show their real domain before you open them, so a lookalike stands out. Nothing opens until you tap.</p>
+      </div>
+    </div>
+  </section>
+  <!-- tool:end -->
+
+  <section class="guide">
+    <h2>How to make a contact QR code</h2>
+    <ol>
+      <li><strong>Enter your name, phone and email.</strong> Fill in any of them; empty fields are left out.</li>
+      <li><strong>Style it to match your brand.</strong> Pick colours and dot shapes; the page checks it still scans.</li>
+      <li><strong>Add it to a business card, badge or email signature.</strong> Use the SVG for print so it stays sharp
+        at any size.</li>
+    </ol>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions</h2>
+    <details>
+      <summary>What is a vCard QR code?</summary>
+      <p>A QR code holding a vCard, the standard contact format every phone understands. Scanning it opens a ready-filled new contact that the person saves with one tap.</p>
+    </details>
+    <details>
+      <summary>Will it work on iPhone and Android?</summary>
+      <p>Yes. The iPhone Camera app and Android cameras recognise contact codes and offer to add them to Contacts.</p>
+    </details>
+    <details>
+      <summary>Is it good for business cards?</summary>
+      <p>Yes, that is what it is best at. Download the SVG for print: it stays crisp on a small card and on a large banner.</p>
+    </details>
+    <details>
+      <summary>Are my details stored anywhere?</summary>
+      <p>No. The code is made on your device and this page cannot send anything over the network, so your name, number and email stay with you.</p>
+    </details>
+    <details>
+      <summary>Does the code expire?</summary>
+      <p>No. Your details are stored inside the code itself, so it keeps working forever. Make a new one if your number or email changes.</p>
+    </details>
+  </section>
+</main>
+
+<div class="toast" id="announcer" role="status" aria-live="polite"></div>
+
+<!-- footer:begin: generated from partials/footer.html by `npm run build`; edit the partial -->
+<footer>
+  <div class="wrap">
+    <span>Winkle QR. Free, offline, no ads, no watermark.</span>
+    <nav aria-label="Footer">
+      <a href="../app/">QR code generator</a>
+      <a href="../wifi-qr-code-generator/">Wi-Fi QR code</a>
+      <a href="../contact-qr-code-generator/">Contact QR code</a>
+      <a href="../">Android app</a>
+      <a href="../privacy/">Privacy policy</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+
+</body>
+</html>

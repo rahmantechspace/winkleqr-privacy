@@ -1,0 +1,135 @@
+<div class="tabs" role="tablist" aria-label="Mode">
+  <button type="button" role="tab" id="tab-create" aria-controls="panel-create" aria-selected="true" data-tab="create">Create</button>
+  <button type="button" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="false" data-tab="scan" tabindex="-1">Scan</button>
+</div>
+
+<!-- ============================== CREATE ============================== -->
+<section id="panel-create" role="tabpanel" aria-labelledby="tab-create" class="panel create">
+  <div class="create-form">
+    <fieldset class="types">
+      <legend class="visually-hidden">What goes in the code</legend>
+      <label><input type="radio" name="type" value="url" checked><span>🔗 Link</span></label>
+      <label><input type="radio" name="type" value="text"><span>📝 Text</span></label>
+      <label><input type="radio" name="type" value="wifi"><span>📶 Wi-Fi</span></label>
+      <label><input type="radio" name="type" value="contact"><span>👤 Contact</span></label>
+    </fieldset>
+
+    <div class="fields" data-fields="url">
+      <label class="field">Web address
+        <input name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.com" value="https://winkleqr.com">
+      </label>
+    </div>
+    <div class="fields" data-fields="text" hidden>
+      <label class="field">Text
+        <textarea name="text" rows="4" placeholder="Anything you like"></textarea>
+      </label>
+    </div>
+    <div class="fields" data-fields="wifi" hidden>
+      <label class="field">Network name (SSID)
+        <input name="ssid" type="text" autocomplete="off" spellcheck="false" placeholder="Home Wi-Fi">
+      </label>
+      <label class="field">Password
+        <input name="password" type="text" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="row">
+        <label class="field">Security
+          <select name="security">
+            <option value="WPA">WPA / WPA2</option>
+            <option value="WPA3">WPA3</option>
+            <option value="WEP">WEP</option>
+            <option value="OPEN">None (open)</option>
+          </select>
+        </label>
+        <label class="check"><input name="hidden" type="checkbox"> Hidden network</label>
+      </div>
+    </div>
+    <div class="fields" data-fields="contact" hidden>
+      <label class="field">Name
+        <input name="name" type="text" autocomplete="off" placeholder="Ada Lovelace">
+      </label>
+      <label class="field">Phone
+        <input name="phone" type="tel" autocomplete="off" placeholder="+44 20 7946 0000">
+      </label>
+      <label class="field">Email
+        <input name="email" type="email" autocomplete="off" placeholder="ada@example.com">
+      </label>
+    </div>
+
+    <details class="style" open>
+      <summary>Style</summary>
+      <div class="row">
+        <label class="field colour">Code colour <input name="dark" type="color" value="#16181c"></label>
+        <label class="field colour">Background <input name="light" type="color" value="#ffffff"></label>
+        <label class="check"><input name="transparent" type="checkbox"> Transparent</label>
+      </div>
+      <div class="row">
+        <label class="field">Dots
+          <select name="shape">
+            <option value="square">Square</option>
+            <option value="rounded">Rounded</option>
+            <option value="dots">Circles</option>
+          </select>
+        </label>
+        <label class="field">Corners
+          <select name="eyes">
+            <option value="square">Square</option>
+            <option value="rounded">Rounded</option>
+          </select>
+        </label>
+        <label class="field">Error correction
+          <select name="ecc">
+            <option value="L">Low (smallest)</option>
+            <option value="M" selected>Medium</option>
+            <option value="Q">High</option>
+            <option value="H">Highest (survives damage)</option>
+          </select>
+        </label>
+      </div>
+    </details>
+  </div>
+
+  <div class="create-preview">
+    <div class="preview-frame" id="preview" aria-live="polite"></div>
+    <p class="check-line" id="scan-check" data-level="pending">Checking…</p>
+    <p class="meta" id="qr-meta"></p>
+    <p class="error" id="qr-error" role="alert" hidden></p>
+    <div class="actions">
+      <button class="btn" type="button" id="download-png">Download PNG</button>
+      <button class="btn ghost" type="button" id="download-svg">Download SVG</button>
+    </div>
+    <label class="field inline">PNG size
+      <select id="png-size">
+        <option value="512">512 px</option>
+        <option value="1024" selected>1024 px</option>
+        <option value="2048">2048 px (print)</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+<!-- ============================== SCAN ============================== -->
+<section id="panel-scan" role="tabpanel" aria-labelledby="tab-scan" class="panel scan" hidden>
+  <div class="scan-source">
+    <div class="viewfinder" id="viewfinder">
+      <video id="camera" playsinline muted></video>
+      <div class="viewfinder-idle" id="viewfinder-idle">
+        <span class="em">📷</span>
+        <p>Your camera stays on this device. Frames are read here and never uploaded.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" id="camera-toggle">Start camera</button>
+      <label class="btn ghost file-btn">Read a picture
+        <input type="file" id="image-input" accept="image/*" class="visually-hidden">
+      </label>
+    </div>
+    <p class="hint">Tip: you can also paste a screenshot here with Ctrl+V or ⌘V.</p>
+    <p class="error" id="scan-error" role="alert" hidden></p>
+  </div>
+  <div class="scan-result" id="scan-result" aria-live="polite">
+    <div class="empty">
+      <h2>Point at a code</h2>
+      <p>Links show their real domain before you open them, so a lookalike stands out. Nothing opens until you tap.</p>
+    </div>
+  </div>
+</section>

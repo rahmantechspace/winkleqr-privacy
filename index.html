@@ -4,12 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Winkle QR: the QR scanner that can't spy on you</title>
-<meta name="description" content="Free, offline QR and barcode scanner and maker for Android. No internet permission at all. Styled codes, printable posters, and real layouts for Fold, Flip and tablets.">
+<title>Winkle QR: private QR code scanner and free QR generator</title>
+<meta name="description" content="A QR scanner and free QR code generator that cannot spy on you: no internet permission, no ads, no account. Styled codes and printable posters.">
 <link rel="icon" href="img/icon.png">
+<link rel="canonical" href="https://winkleqr.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://winkleqr.com/">
 <meta property="og:title" content="Winkle QR: the QR scanner that can't spy on you">
-<meta property="og:description" content="No internet permission. No ads. No account. Styled QR codes, printable posters, and real foldable layouts.">
-<meta property="og:image" content="https://winkleqr.com/img/icon.png">
+<meta property="og:description" content="No internet permission. No ads. No account. Styled QR codes, printable posters, and a free web generator.">
+<meta property="og:image" content="https://winkleqr.com/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://winkleqr.com/#org","name":"Winkle QR","url":"https://winkleqr.com/","logo":"https://winkleqr.com/img/icon.png","email":"support@winkleqr.com"},{"@type":"WebSite","name":"Winkle QR","url":"https://winkleqr.com/","publisher":{"@id":"https://winkleqr.com/#org"}},{"@type":"MobileApplication","name":"Winkle QR","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://winkleqr.com/#org"}}]}</script>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/layout.css">
@@ -23,7 +28,7 @@
 
 <div class="bar">
   <div class="wrap">
-    <a class="brand" href="./"><img src="img/icon.png" alt=""><b>Winkle QR</b></a>
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="192" height="192"><b>Winkle QR</b></a>
     <nav aria-label="Main">
       <a href="#features">Features</a>
       <a href="#devices">Foldables</a>
@@ -56,11 +61,11 @@
       </div>
     </div>
     <div class="art">
-      <img class="p1" src="img/posters/WIFI_GUEST_MINT.png" alt="Guest Wi-Fi poster">
-      <img class="p2" src="img/posters/FUN_SCAN_HERE_CITRUS.png" alt="Scan here poster">
-      <img class="phone" src="img/shots/hero-phone.png" alt="Winkle QR creating a styled QR code with a Scans perfectly badge">
-      <img class="p4" src="img/posters/EVENT_WEDDING_BLUSH.png" alt="Wedding poster">
-      <img class="p3" src="img/posters/SOCIAL_FOLLOW_SUNSET.png" alt="Follow us poster">
+      <img class="p1" src="img/posters/WIFI_GUEST_MINT.png" alt="Guest Wi-Fi poster" width="297" height="420">
+      <img class="p2" src="img/posters/FUN_SCAN_HERE_CITRUS.png" alt="Scan here poster" width="336" height="420">
+      <img class="phone" src="img/shots/hero-phone.png" alt="Winkle QR creating a styled QR code with a Scans perfectly badge" width="506" height="900" fetchpriority="high">
+      <img class="p4" src="img/posters/EVENT_WEDDING_BLUSH.png" alt="Wedding poster" width="297" height="420">
+      <img class="p3" src="img/posters/SOCIAL_FOLLOW_SUNSET.png" alt="Follow us poster" width="420" height="420">
     </div>
   </div>
 </header>
@@ -112,18 +117,18 @@
   </div>
   <div class="marquee">
     <div class="track">
-      <img src="img/posters/MENU_BISTRO_PAPER.png" alt="Café menu poster">
-      <img src="img/posters/WIFI_GUEST_MINT.png" alt="Guest Wi-Fi poster">
-      <img src="img/posters/EVENT_WEDDING_BLUSH.png" alt="Wedding poster">
-      <img src="img/posters/SOCIAL_FOLLOW_SUNSET.png" alt="Follow us poster">
-      <img src="img/posters/BIZ_CARD_BRAND.png" alt="Business card poster">
-      <img src="img/posters/FUN_SCAN_HERE_CITRUS.png" alt="Scan here poster">
-      <img src="img/posters/MENU_BISTRO_PAPER.png" alt="">
-      <img src="img/posters/WIFI_GUEST_MINT.png" alt="">
-      <img src="img/posters/EVENT_WEDDING_BLUSH.png" alt="">
-      <img src="img/posters/SOCIAL_FOLLOW_SUNSET.png" alt="">
-      <img src="img/posters/BIZ_CARD_BRAND.png" alt="">
-      <img src="img/posters/FUN_SCAN_HERE_CITRUS.png" alt="">
+      <img src="img/posters/MENU_BISTRO_PAPER.png" alt="Café menu poster" width="297" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/WIFI_GUEST_MINT.png" alt="Guest Wi-Fi poster" width="297" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/EVENT_WEDDING_BLUSH.png" alt="Wedding poster" width="297" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/SOCIAL_FOLLOW_SUNSET.png" alt="Follow us poster" width="420" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/BIZ_CARD_BRAND.png" alt="Business card poster" width="420" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/FUN_SCAN_HERE_CITRUS.png" alt="Scan here poster" width="336" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/MENU_BISTRO_PAPER.png" alt="" width="297" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/WIFI_GUEST_MINT.png" alt="" width="297" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/EVENT_WEDDING_BLUSH.png" alt="" width="297" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/SOCIAL_FOLLOW_SUNSET.png" alt="" width="420" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/BIZ_CARD_BRAND.png" alt="" width="420" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/FUN_SCAN_HERE_CITRUS.png" alt="" width="336" height="420" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -186,7 +191,7 @@
       and it never puts anything across the crease.</p>
     <div class="devices">
       <div class="device tall">
-        <div class="shot"><img src="img/devices/fold-open.png" alt="Unfolded Fold showing the form and preview on the left and Style Studio on the right"></div>
+        <div class="shot"><img src="img/devices/fold-open.png" alt="Unfolded Fold showing the form and preview on the left and Style Studio on the right" width="900" height="750" loading="lazy" decoding="async"></div>
         <div class="label">
           <span class="tag">Fold, opened</span>
           <h3>Two real panes</h3>
@@ -195,7 +200,7 @@
         </div>
       </div>
       <div class="device">
-        <div class="shot"><img src="img/devices/fold-book.png" alt="Half-open Fold with the layout split exactly at the hinge"></div>
+        <div class="shot"><img src="img/devices/fold-book.png" alt="Half-open Fold with the layout split exactly at the hinge" width="900" height="750" loading="lazy" decoding="async"></div>
         <div class="label">
           <span class="tag violet">Fold, half open</span>
           <h3>Split at the hinge</h3>
@@ -203,7 +208,7 @@
         </div>
       </div>
       <div class="device">
-        <div class="shot"><img src="img/devices/flip-tabletop.png" alt="Half-folded Flip with the code above the fold and controls below"></div>
+        <div class="shot"><img src="img/devices/flip-tabletop.png" alt="Half-folded Flip with the code above the fold and controls below" width="368" height="900" loading="lazy" decoding="async"></div>
         <div class="label">
           <span class="tag amber">Flip, tabletop</span>
           <h3>Stand it on a table</h3>
@@ -212,7 +217,7 @@
         </div>
       </div>
       <div class="device">
-        <div class="shot"><img src="img/devices/flip-cover.png" alt="Flip cover screen with a compact layout and icon-only navigation"></div>
+        <div class="shot"><img src="img/devices/flip-cover.png" alt="Flip cover screen with a compact layout and icon-only navigation" width="866" height="900" loading="lazy" decoding="async"></div>
         <div class="label">
           <span class="tag amber">Flip, cover screen</span>
           <h3>Works closed</h3>
@@ -220,7 +225,7 @@
         </div>
       </div>
       <div class="device">
-        <div class="shot"><img src="img/devices/tablet-studio.png" alt="Tablet showing Create in two panes with a wide Style Studio"></div>
+        <div class="shot"><img src="img/devices/tablet-studio.png" alt="Tablet showing Create in two panes with a wide Style Studio" width="900" height="562" loading="lazy" decoding="async"></div>
         <div class="label">
           <span class="tag pink">Tablet</span>
           <h3>Room to design</h3>
@@ -229,7 +234,7 @@
         </div>
       </div>
       <div class="device">
-        <div class="shot"><img src="img/devices/fold-scan.png" alt="Half-folded device scanning with the camera above the fold"></div>
+        <div class="shot"><img src="img/devices/fold-scan.png" alt="Half-folded device scanning with the camera above the fold" width="900" height="750" loading="lazy" decoding="async"></div>
         <div class="label">
           <span class="tag violet">Any posture</span>
           <h3>Fold mid scan, keep scanning</h3>
@@ -247,13 +252,13 @@
     <h2 class="section">Seven screens you'll actually use.</h2>
   </div>
   <div class="rail">
-    <figure><img src="img/shots/poster-picker.png" alt="Poster designs grouped by category, each thumbnail showing your own code"><figcaption>Pick a poster design</figcaption></figure>
-    <figure><img src="img/shots/create-style-studio.png" alt="Styled QR code with a Scans perfectly badge"><figcaption>Style it, see it verified</figcaption></figure>
-    <figure><img src="img/shots/create-templates.png" alt="Template row with Classic, Teal and Amber banner"><figcaption>Ready made templates</figcaption></figure>
-    <figure><img src="img/shots/result-link.png" alt="Result screen for a link with the domain highlighted"><figcaption>See where a link really goes</figcaption></figure>
-    <figure><img src="img/shots/result-wifi.png" alt="Result screen for a Wi-Fi code with a Connect button"><figcaption>Join Wi-Fi without typing</figcaption></figure>
-    <figure><img src="img/devices/fold-history.png" alt="History list and detail side by side on an unfolded device"><figcaption>History, list and detail</figcaption></figure>
-    <figure><img src="img/shots/settings-privacy.png" alt="Settings screen with an Offline by design card"><figcaption>Offline by design</figcaption></figure>
+    <figure><img src="img/shots/poster-picker.png" alt="Poster designs grouped by category, each thumbnail showing your own code" width="234" height="520" loading="lazy" decoding="async"><figcaption>Pick a poster design</figcaption></figure>
+    <figure><img src="img/shots/create-style-studio.png" alt="Styled QR code with a Scans perfectly badge" width="292" height="520" loading="lazy" decoding="async"><figcaption>Style it, see it verified</figcaption></figure>
+    <figure><img src="img/shots/create-templates.png" alt="Template row with Classic, Teal and Amber banner" width="292" height="520" loading="lazy" decoding="async"><figcaption>Ready made templates</figcaption></figure>
+    <figure><img src="img/shots/result-link.png" alt="Result screen for a link with the domain highlighted" width="292" height="520" loading="lazy" decoding="async"><figcaption>See where a link really goes</figcaption></figure>
+    <figure><img src="img/shots/result-wifi.png" alt="Result screen for a Wi-Fi code with a Connect button" width="292" height="520" loading="lazy" decoding="async"><figcaption>Join Wi-Fi without typing</figcaption></figure>
+    <figure><img src="img/devices/fold-history.png" alt="History list and detail side by side on an unfolded device" width="900" height="750" loading="lazy" decoding="async"><figcaption>History, list and detail</figcaption></figure>
+    <figure><img src="img/shots/settings-privacy.png" alt="Settings screen with an Offline by design card" width="292" height="520" loading="lazy" decoding="async"><figcaption>Offline by design</figcaption></figure>
   </div>
 </section>
 
@@ -295,7 +300,9 @@
   <div class="wrap">
     <span>Winkle QR. Free, offline, no ads, no watermark.</span>
     <nav aria-label="Footer">
-      <a href="app/#create">Create a QR code</a>
+      <a href="app/">QR code generator</a>
+      <a href="wifi-qr-code-generator/">Wi-Fi QR code</a>
+      <a href="contact-qr-code-generator/">Contact QR code</a>
       <a href="privacy/">Privacy policy</a>
       <a href="#features">Features</a>
       <a href="#devices">Foldables</a>

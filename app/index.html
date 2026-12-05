@@ -6,17 +6,25 @@
 <!-- Nothing on this page can make a network request: connect-src 'none' is enforced by the browser. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Free QR code maker and scanner, in your browser | Winkle QR</title>
-<meta name="description" content="Make styled QR codes for links, Wi-Fi and contacts, or scan one with your camera. Free, no sign-up, no watermark, and nothing you type ever leaves your device.">
+<title>Free QR Code Generator: No Sign-up, No Tracking | Winkle QR</title>
+<meta name="description" content="Make QR codes for links, Wi-Fi and contacts in seconds. Free, no sign-up, no watermark, codes never expire, and nothing you type leaves your device.">
+<link rel="canonical" href="https://winkleqr.com/app/">
 <link rel="icon" href="../img/icon.png">
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/layout.css">
 <link rel="stylesheet" href="../assets/css/components.css">
 <link rel="stylesheet" href="../assets/css/app.css">
-<meta property="og:title" content="Winkle QR for the web: free QR maker and scanner">
-<meta property="og:description" content="Styled QR codes and a camera scanner that run entirely in your browser. No sign-up, no watermark, nothing uploaded.">
-<meta property="og:image" content="https://winkleqr.com/img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://winkleqr.com/app/">
+<meta property="og:title" content="Free QR code generator that can't spy on you">
+<meta property="og:description" content="Links, Wi-Fi and contacts. No sign-up, no watermark, codes never expire, and nothing you type leaves your device.">
+<meta property="og:image" content="https://winkleqr.com/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Winkle QR code generator","url":"https://winkleqr.com/app/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["QR codes for links, text, Wi-Fi and contacts","Custom colours, rounded dots and corners","PNG up to 2048 px and SVG downloads","Static codes that never expire","Camera and image QR scanner","Runs entirely in the browser; nothing is uploaded"],"publisher":{"@type":"Organization","name":"Winkle QR","url":"https://winkleqr.com/"}}</script>
+<!-- faq-schema:begin: generated from this page's FAQ by `npm run build` -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this QR code generator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no sign-up, no trial, no watermark and no limit on how many codes you make or download. It costs nothing to run because your own browser does all the work, so there is nothing to charge for."}},{"@type":"Question","name":"Do the QR codes expire?","acceptedAnswer":{"@type":"Answer","text":"Never. These are static QR codes: the link or text is stored inside the code itself, so there is no server in between that can be switched off. Many generators make dynamic codes that redirect through their servers and stop working when a trial ends."}},{"@type":"Question","name":"Is it private?","acceptedAnswer":{"@type":"Answer","text":"Yes. Codes are made and read on your device. What you type, the pictures you choose and your camera never leave it, and the page's security policy blocks it from sending anything over the network."}},{"@type":"Question","name":"Can I use the codes commercially and in print?","acceptedAnswer":{"@type":"Answer","text":"Yes, for anything, with no attribution needed. For print, download the SVG: it stays sharp at any size, from a business card to a poster."}},{"@type":"Question","name":"Can I see how many people scanned my code?","acceptedAnswer":{"@type":"Answer","text":"No, and that is deliberate. Counting scans needs every scan to pass through someone's server, which is exactly the tracking this tool exists to avoid."}},{"@type":"Question","name":"How do I scan a QR code?","acceptedAnswer":{"@type":"Answer","text":"Point your phone's camera at it: iPhone and Android cameras read QR codes directly. On a computer, open the Scan tab above to use your webcam or pick a screenshot."}}]}</script>
+<!-- faq-schema:end -->
 <script src="../assets/js/theme-init.js"></script>
 <script type="module" src="../assets/js/theme-toggle.js"></script>
 <script type="module" src="../assets/js/app/main.js"></script>
@@ -25,7 +33,7 @@
 
 <div class="bar">
   <div class="wrap">
-    <a class="brand" href="../"><img src="../img/icon.png" alt=""><b>Winkle QR</b></a>
+    <a class="brand" href="../"><img src="../img/icon.png" alt="" width="192" height="192"><b>Winkle QR</b></a>
     <nav aria-label="Main">
       <a class="keep" href="../">Home</a>
       <a class="keep" href="../privacy/">Privacy</a>
@@ -36,10 +44,12 @@
 
 <main class="wrap tool">
   <header class="tool-head">
-    <h1>QR codes, made and read in your browser</h1>
-    <p>Free, no sign-up, no watermark. Everything happens on this device: nothing you type or scan is uploaded.</p>
+    <h1>Free QR code generator</h1>
+    <p>Make a QR code for a link, text, Wi-Fi or a contact. No sign-up, no watermark, and the codes never expire.
+      Everything happens in your browser: nothing you type or scan is uploaded.</p>
   </header>
 
+  <!-- tool:begin: generated from partials/tool.html by `npm run build`; edit the partial, not this block -->
   <div class="tabs" role="tablist" aria-label="Mode">
     <button type="button" role="tab" id="tab-create" aria-controls="panel-create" aria-selected="true" data-tab="create">Create</button>
     <button type="button" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="false" data-tab="scan" tabindex="-1">Scan</button>
@@ -175,27 +185,70 @@
       </div>
     </div>
   </section>
+  <!-- tool:end -->
 
-  <section class="tool-foot">
-    <h2>Why is this free?</h2>
-    <p>Because it costs nothing to run. This page is a handful of files; your own browser does all the work, so there
-      is no server to pay for and no reason to show ads or collect data. The page's security policy even stops it from
-      making any network request after it loads.</p>
-    <p>Want it in your pocket, offline, with history and printable posters? <a href="../">Get the Android app</a>.</p>
+  <section class="guide">
+    <h2>How to make a QR code</h2>
+    <ol>
+      <li><strong>Pick what it holds.</strong> A web link, plain text, your Wi-Fi network or a contact card.</li>
+      <li><strong>Fill it in and style it.</strong> Choose colours, rounded dots or circles. The page checks the design
+        still scans before you download it.</li>
+      <li><strong>Download and use it.</strong> PNG for screens and messages, SVG for print at any size.</li>
+    </ol>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions</h2>
+    <details>
+      <summary>Is this QR code generator really free?</summary>
+      <p>Yes. There is no sign-up, no trial, no watermark and no limit on how many codes you make or download. It costs
+        nothing to run because your own browser does all the work, so there is nothing to charge for.</p>
+    </details>
+    <details>
+      <summary>Do the QR codes expire?</summary>
+      <p>Never. These are static QR codes: the link or text is stored inside the code itself, so there is no server in
+        between that can be switched off. Many generators make dynamic codes that redirect through their servers and
+        stop working when a trial ends.</p>
+    </details>
+    <details>
+      <summary>Is it private?</summary>
+      <p>Yes. Codes are made and read on your device. What you type, the pictures you choose and your camera never
+        leave it, and the page's security policy blocks it from sending anything over the network.</p>
+    </details>
+    <details>
+      <summary>Can I use the codes commercially and in print?</summary>
+      <p>Yes, for anything, with no attribution needed. For print, download the SVG: it stays sharp at any size, from
+        a business card to a poster.</p>
+    </details>
+    <details>
+      <summary>Can I see how many people scanned my code?</summary>
+      <p>No, and that is deliberate. Counting scans needs every scan to pass through someone's server, which is
+        exactly the tracking this tool exists to avoid.</p>
+    </details>
+    <details>
+      <summary>How do I scan a QR code?</summary>
+      <p>Point your phone's camera at it: iPhone and Android cameras read QR codes directly. On a computer, open the
+        Scan tab above to use your webcam or pick a screenshot.</p>
+    </details>
   </section>
 </main>
 
 <div class="toast" id="announcer" role="status" aria-live="polite"></div>
 
+<!-- footer:begin: generated from partials/footer.html by `npm run build`; edit the partial -->
 <footer>
   <div class="wrap">
     <span>Winkle QR. Free, offline, no ads, no watermark.</span>
     <nav aria-label="Footer">
-      <a href="../">Home</a>
+      <a href="../app/">QR code generator</a>
+      <a href="../wifi-qr-code-generator/">Wi-Fi QR code</a>
+      <a href="../contact-qr-code-generator/">Contact QR code</a>
+      <a href="../">Android app</a>
       <a href="../privacy/">Privacy policy</a>
     </nav>
   </div>
 </footer>
+<!-- footer:end -->
 
 </body>
 </html>

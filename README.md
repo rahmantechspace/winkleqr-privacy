@@ -25,8 +25,12 @@ what is in the repo is exactly what is served, and pages load with zero framewor
 
 ```
 index.html              landing page
+app/index.html          the QR code generator and scanner (targets "free QR code generator")
+wifi-qr-code-generator/ the same tool opening on Wi-Fi (<body data-qr-type="wifi">), with its own copy and FAQ
+contact-qr-code-generator/  the same, for contact (vCard) codes
 privacy/index.html      privacy policy (keep in step with PRIVACY.md in the app repo)
-app/index.html          the web app: Create and Scan
+partials/               the tool and footer markup, copied into pages by `npm run build`
+robots.txt, sitemap.xml list every page; add new pages to the sitemap (a test checks)
 assets/css/
   tokens.css            colours, shadows, sizes; light + dark
   base.css              element defaults
@@ -48,8 +52,14 @@ ever inserted with `textContent`; no inline `<script>` or `style=""` (the CSP fo
 
 ## Develop
 
+Pages are plain static files. Shared markup lives once in `partials/` and is copied into each page's
+`<!-- name:begin -->` slot by `npm run build`, which also generates each page's FAQ structured data from its visible
+FAQ. Edit the partial or the FAQ, run the build, commit both. `npm test` fails if a page is out of date, and checks
+every page's title, description, canonical URL, share image, single h1 and image sizes.
+
 ```sh
 npm start                 # serves on http://localhost:8080 (ES modules need http, not file://)
+npm run build             # refill partials and FAQ structured data in every page
 npm test                  # unit tests, Node 20+
 npm run test:zxing        # encodes ~570 codes, has ZXing decode each and compare module-for-module
 ```

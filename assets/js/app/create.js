@@ -38,6 +38,9 @@ const FILE_NAMES = { url: 'link', text: 'text', wifi: 'wifi', contact: 'contact'
 
 export function initCreate() {
   const panel = $('#panel-create');
+  // Landing pages such as /wifi-qr-code-generator/ open on their type: <body data-qr-type="wifi">.
+  const preset = $(`input[name="type"][value="${document.body.dataset.qrType}"]`, panel);
+  if (preset) preset.checked = true;
   const form = { elements: {} };
   // Collect the controls by name; the panel is not a <form> so Enter never "submits" anything.
   for (const control of $$('input, select, textarea', panel)) {
