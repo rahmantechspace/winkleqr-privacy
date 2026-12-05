@@ -1,15 +1,16 @@
-/* Design tokens: the only place colours, shadows and sizes are defined. Light by default, dark via [data-theme]. */
+/* Design tokens: the only place colours, shadows and sizes are defined. Light by default, dark via [data-theme].
+   Every text colour passes WCAG AA (4.5:1) on --bg and --bg-tint in its theme. */
 
 :root {
   --teal: #00796e;
   --teal-bright: #14b8a4;
-  --amber: #e07b00;
+  --amber: #a65500;
   --violet: #6d5bd0;
-  --pink: #e05a4a;
+  --pink: #b83b2d;
 
   --ink: #16181c;
   --muted: #545a63;
-  --faint: #828993;
+  --faint: #62676f;
   --bg: #fcfbf9;
   --bg-tint: #f3f2ef;
   --card: #ffffff;

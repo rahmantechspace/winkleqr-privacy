@@ -1,4 +1,5 @@
-// Cookieless visitor counter for winkleqr.com, run as a Cloudflare Worker in front of the static pages.
+// Cloudflare Worker in front of winkleqr.com's static pages: a cookieless visitor counter, plus the security headers
+// GitHub Pages cannot set (HSTS, anti-framing, origin isolation), added to every page it serves.
 //
 // Daily unique visitors are counted the way privacy-first analytics do it: a SHA-256 of (today's random salt +
 // IP + user agent). Older salts and fingerprints are deleted each day, so nothing can be recomputed or linked
@@ -22,9 +23,26 @@ export default {
 
     const response = await fetch(request);
     if (isPageView(request, response, pathname)) ctx.waitUntil(record(env.DB, request, pathname, today()));
-    return response;
+    return withSecurityHeaders(response);
   },
 };
+
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'Content-Security-Policy': "frame-ancestors 'none'",
+  'X-Frame-Options': 'DENY',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(self), microphone=(), geolocation=(), interest-cohort=()',
+};
+
+/** Copies the response with the security headers added; each page's own CSP meta tag still applies alongside. */
+export function withSecurityHeaders(response) {
+  const secured = new Response(response.body, response);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) secured.headers.set(name, value);
+  return secured;
+}
 
 export const today = (now = new Date()) => now.toISOString().slice(0, 10);
 

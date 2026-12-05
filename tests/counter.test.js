@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { isPageView, record, totals, history, counterImage, statsPage, today } from '../worker/counter.js';
+import { isPageView, record, totals, history, counterImage, statsPage, today, withSecurityHeaders } from '../worker/counter.js';
 
 /** The slice of Cloudflare's D1 API the worker uses, backed by an in-memory SQLite with the real schema. */
 function d1() {
@@ -76,4 +76,15 @@ test('the stats page is unindexed and shows the numbers', async () => {
   assert.match(html, /noindex/);
   assert.match(html, /2026-12-06<\/td><td>1,200/);
   assert.match(html, /\/app\/<\/td><td>900/);
+});
+
+test('pages get the security headers GitHub Pages cannot set, and keep their own', async () => {
+  const page = withSecurityHeaders(new Response('<p>hi</p>', { status: 200, headers: { 'Content-Type': 'text/html' } }));
+  assert.equal(page.status, 200);
+  assert.equal(page.headers.get('Content-Type'), 'text/html');
+  assert.match(page.headers.get('Strict-Transport-Security'), /max-age=31536000/);
+  assert.equal(page.headers.get('X-Frame-Options'), 'DENY');
+  assert.equal(page.headers.get('Cross-Origin-Opener-Policy'), 'same-origin');
+  assert.match(page.headers.get('Permissions-Policy'), /camera=\(self\)/);
+  assert.equal(await page.text(), '<p>hi</p>');
 });
