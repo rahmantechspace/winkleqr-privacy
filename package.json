@@ -1,0 +1,12 @@
+{
+  "name": "winkleqr-site",
+  "private": true,
+  "description": "winkleqr.com: landing page, privacy policy and the in-browser QR web app. Static, no build step.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:zxing": "node tests/qr-zxing.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
