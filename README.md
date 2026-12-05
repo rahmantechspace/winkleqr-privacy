@@ -79,6 +79,14 @@ which the camera requires).
 
 ## Traffic numbers
 
+**Bookmark https://winkleqr.com/stats/**: unique visitors per day and views per page, no login. The footer shows the
+running total. Both come from `worker/counter.js`, a Cloudflare Worker on the page routes that counts each person once
+a day with a salted, one-way fingerprint (no cookie, no stored IP; salts and fingerprints are deleted daily) into the
+D1 database `winkleqr-stats` (`worker/schema.sql`). Tests in `tests/counter.test.js` run its real SQL on SQLite.
+Free-plan limits cover about 30,000 unique visitors a day; routes fail open, so beyond that only counting pauses.
+
+Cloudflare's own dashboard (Analytics → Traffic) has request-level totals as well:
+
 DNS is on Cloudflare with the proxy on and SSL/TLS in Full mode. Daily visits, page views and countries are in the
 Cloudflare dashboard under **Analytics → Traffic**, counted from Cloudflare's own request logs: no script or cookie is
 added to the pages. Keep **Email Address Obfuscation**, Rocket Loader and Web Analytics' automatic setup **off**:

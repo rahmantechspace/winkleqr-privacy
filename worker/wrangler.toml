@@ -1,0 +1,18 @@
+# Deploy with `npx wrangler deploy` from this folder (or paste counter.js into the dashboard editor).
+# Every route fails open (set in the dashboard), so a limit or error never blocks a page. workers.dev is off.
+name = "winkleqr-counter"
+main = "counter.js"
+compatibility_date = "2026-12-01"
+routes = [
+  { pattern = "winkleqr.com/", zone_name = "winkleqr.com" },
+  { pattern = "winkleqr.com/app/*", zone_name = "winkleqr.com" },
+  { pattern = "winkleqr.com/wifi-qr-code-generator/*", zone_name = "winkleqr.com" },
+  { pattern = "winkleqr.com/contact-qr-code-generator/*", zone_name = "winkleqr.com" },
+  { pattern = "winkleqr.com/privacy/*", zone_name = "winkleqr.com" },
+  { pattern = "winkleqr.com/stats/*", zone_name = "winkleqr.com" },
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "winkleqr-stats"
+database_id = "ffb9e146-0fe4-41d2-b810-d716f66b0d3b"

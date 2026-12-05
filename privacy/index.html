@@ -63,6 +63,7 @@
 <h2>The web app</h2>
 <p>The web app at <a href="../app/">winkleqr.com/app</a> follows the same rule. Codes are made and read by your own browser. What you type, the pictures you choose and your camera feed are never uploaded, and the site sets a security policy that stops its pages from making any network request after they load. It uses no cookies, no analytics and no storage beyond remembering your light or dark theme choice in your browser.</p>
 <p>The site is hosted on GitHub Pages and delivered through Cloudflare&#x27;s network. Like any web host, they handle standard request data (such as IP addresses) when your browser downloads the pages; see their privacy statements. Winkle QR sees only Cloudflare&#x27;s aggregate traffic totals, such as the number of visits per day and visitors&#x27; countries, worked out on Cloudflare&#x27;s servers. No script, cookie or tracker is added to the pages for this, and nothing identifies you.</p>
+<p>The visitor count in the footer is worked out the same way, on Cloudflare&#x27;s servers. To count each person once per day, a one-way fingerprint is made from the visit&#x27;s IP address and browser name mixed with a random value that changes every day. Only that fingerprint is kept, and only until the end of the day; the IP address is never stored, and the daily random value is deleted, so visits cannot be linked across days or traced back to anyone.</p>
 <h2>Children</h2>
 <p>The app collects no personal information from anyone, including children.</p>
 <h2>Changes to this policy</h2>
@@ -75,6 +76,7 @@
 <footer>
   <div class="wrap">
     <span>Winkle QR. Free, offline, no ads, no watermark.</span>
+    <img class="visitor-count" src="/stats/visitors.svg" alt="Visitor count" width="240" height="20">
     <nav aria-label="Footer">
       <a href="../app/">QR code generator</a>
       <a href="../wifi-qr-code-generator/">Wi-Fi QR code</a>
