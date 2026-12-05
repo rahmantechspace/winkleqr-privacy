@@ -66,3 +66,10 @@ npm run test:zxing
 
 Push to `main`. GitHub Pages publishes it to winkleqr.com (custom domain set by `CNAME`, HTTPS enforced,
 which the camera requires).
+
+## Traffic numbers
+
+DNS is on Cloudflare with the proxy on and SSL/TLS in Full mode. Daily visits, page views and countries are in the
+Cloudflare dashboard under **Analytics → Traffic**, counted from Cloudflare's own request logs: no script or cookie is
+added to the pages. Keep **Email Address Obfuscation**, Rocket Loader and Web Analytics' automatic setup **off**:
+each injects a script into the pages, which would break the no-third-party-code promise.
