@@ -3,34 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Winkle QR: the QR scanner that can't spy on you</title>
 <meta name="description" content="Free, offline QR and barcode scanner and maker for Android. No internet permission at all. Styled codes, printable posters, and real layouts for Fold, Flip and tablets.">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css">
 <meta property="og:title" content="Winkle QR: the QR scanner that can't spy on you">
 <meta property="og:description" content="No internet permission. No ads. No account. Styled QR codes, printable posters, and real foldable layouts.">
-<meta property="og:image" content="img/icon.png">
-<script>
-  (function () {
-    var saved = null;
-    try { saved = localStorage.getItem('winkle-theme'); } catch (e) {}
-    var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || system);
-  })();
-</script>
+<meta property="og:image" content="https://winkleqr.com/img/icon.png">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<script src="assets/js/theme-init.js"></script>
+<script type="module" src="assets/js/theme-toggle.js"></script>
+<script type="module" src="assets/js/home.js"></script>
 </head>
 <body>
 
 <div class="bar">
   <div class="wrap">
-    <img src="img/icon.png" alt="">
-    <b>Winkle QR</b>
-    <nav>
+    <a class="brand" href="./"><img src="img/icon.png" alt=""><b>Winkle QR</b></a>
+    <nav aria-label="Main">
       <a href="#features">Features</a>
       <a href="#devices">Foldables</a>
       <a href="#posters">Posters</a>
+      <a class="keep cta-link" href="app/">Web app</a>
       <a class="keep" href="privacy/">Privacy</a>
-      <button id="theme" type="button" aria-label="Switch between light and dark">🌙</button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">🌙</button>
     </nav>
   </div>
 </div>
@@ -51,8 +51,8 @@
         <span class="pill">No watermark</span>
       </div>
       <div class="actions">
-        <a class="btn" href="#posters">See what it makes</a>
-        <a class="btn ghost" href="#devices">Built for foldables</a>
+        <a class="btn" href="app/">Try it in your browser</a>
+        <a class="btn ghost" href="#posters">See what it makes</a>
       </div>
     </div>
     <div class="art">
@@ -64,6 +64,28 @@
     </div>
   </div>
 </header>
+
+<section class="strip" id="web">
+  <div class="wrap web-promo">
+    <div>
+      <p class="eyebrow">No install needed</p>
+      <h2 class="section">Make or scan a code<br>right here in your browser.</h2>
+      <p class="sub">The same privacy promise, on the web. Your browser does all the work, so nothing you type or scan is
+        sent anywhere. The page is locked so it cannot make a network request at all.</p>
+      <ul>
+        <li><strong>Links, text, Wi-Fi and contacts</strong>, in the same formats as the app</li>
+        <li><strong>Colours, rounded dots and corners</strong>, checked to make sure they still scan</li>
+        <li><strong>PNG up to 2048 px, or SVG</strong> that stays sharp at any print size</li>
+        <li><strong>Scan with your camera</strong> or from a screenshot, in Chrome, Edge and Samsung Internet</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="app/">Open the web app</a>
+        <a class="btn ghost" href="app/#scan">Scan a code</a>
+      </div>
+    </div>
+    <div class="demo" data-demo-qr="https://winkleqr.com/app/" role="img" aria-label="QR code that opens the Winkle QR web app"></div>
+  </div>
+</section>
 
 <section class="strip ink">
   <div class="wrap">
@@ -261,16 +283,19 @@
   <div class="cta">
     <h2>Coming soon to Google Play</h2>
     <p>Free, no ads, no account. There is nothing to sign up for, so the privacy policy below really is the whole
-      story.</p>
-    <a class="btn" href="privacy/">Read the privacy policy</a>
-    <a class="btn ghost" href="#features">See the features</a>
+      story. Until then, the web app is ready now.</p>
+    <div class="actions">
+      <a class="btn" href="app/">Open the web app</a>
+      <a class="btn ghost" href="privacy/">Read the privacy policy</a>
+    </div>
   </div>
 </div>
 
 <footer>
   <div class="wrap">
     <span>Winkle QR. Free, offline, no ads, no watermark.</span>
-    <nav>
+    <nav aria-label="Footer">
+      <a href="app/">Web app</a>
       <a href="privacy/">Privacy policy</a>
       <a href="#features">Features</a>
       <a href="#devices">Foldables</a>
@@ -278,20 +303,6 @@
   </div>
 </footer>
 
-<script>
-  (function () {
-    var btn = document.getElementById('theme');
-    var root = document.documentElement;
-    function paint() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'; }
-    paint();
-    btn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('winkle-theme', next); } catch (e) {}
-      paint();
-    });
-  })();
-</script>
 
 </body>
 </html>

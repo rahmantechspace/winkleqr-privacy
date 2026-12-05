@@ -1,0 +1,42 @@
+/* Design tokens: the only place colours, shadows and sizes are defined. Light by default, dark via [data-theme]. */
+
+:root {
+  --teal: #00796e;
+  --teal-bright: #14b8a4;
+  --amber: #e07b00;
+  --violet: #6d5bd0;
+  --pink: #e05a4a;
+
+  --ink: #16181c;
+  --muted: #545a63;
+  --faint: #828993;
+  --bg: #fcfbf9;
+  --bg-tint: #f3f2ef;
+  --card: #ffffff;
+  --line: #e6e5e1;
+  --on-accent: #ffffff;
+  --shadow-sm: 0 1px 2px rgba(16, 32, 30, .05), 0 8px 24px -14px rgba(16, 32, 30, .25);
+  --shadow-lg: 0 30px 60px -28px rgba(16, 32, 30, .42);
+  --radius: 22px;
+  --maxw: 1180px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --teal: #4fdcc8;
+  --teal-bright: #6ef0dc;
+  --amber: #ffb04d;
+  --violet: #a996ff;
+  --pink: #ff8a7a;
+
+  --ink: #f4f4f3;
+  --muted: #adb3ba;
+  --faint: #838a93;
+  --bg: #0a0b0d;
+  --bg-tint: #101216;
+  --card: #15181d;
+  --line: #24272e;
+  --on-accent: #06201d;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 26px -16px rgba(0, 0, 0, .8);
+  --shadow-lg: 0 34px 70px -30px rgba(0, 0, 0, .95);
+}

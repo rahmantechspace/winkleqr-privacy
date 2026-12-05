@@ -3,37 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Privacy policy | Winkle QR</title>
 <meta name="description" content="Winkle QR collects nothing: no internet permission, no analytics, no account. Everything stays on your device.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css">
-<script>
-  (function () {
-    var saved = null;
-    try { saved = localStorage.getItem('winkle-theme'); } catch (e) {}
-    var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', saved || system);
-  })();
-</script>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/policy.css">
+<script src="../assets/js/theme-init.js"></script>
+<script type="module" src="../assets/js/theme-toggle.js"></script>
 </head>
 <body>
 
 <div class="bar">
   <div class="wrap">
-    <img src="../img/icon.png" alt="">
-    <b>Winkle QR</b>
-    <nav>
+    <a class="brand" href="../"><img src="../img/icon.png" alt=""><b>Winkle QR</b></a>
+    <nav aria-label="Main">
       <a class="keep" href="../">Home</a>
       <a href="../#features">Features</a>
-      <a href="../#devices">Foldables</a>
-      <button id="theme" type="button" aria-label="Switch between light and dark">🌙</button>
+      <a class="keep cta-link" href="../app/">Web app</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">🌙</button>
     </nav>
   </div>
 </div>
 
-<main class="wrap narrow policy" style="padding-top:40px">
-  <h1 style="font-size:clamp(1.9rem,5vw,2.6rem);letter-spacing:-.035em;margin:0 0 10px;font-weight:800">Privacy policy</h1>
-  <p style="color:var(--muted);margin:0 0 24px;font-size:1.05rem">The short answer: nothing about you leaves your
+<main class="wrap narrow policy">
+  <h1>Privacy policy</h1>
+  <p class="intro">The short answer: nothing about you leaves your
      phone, because the app has no way to send it.</p>
   <div class="meta">
     <strong>Effective date:</strong> 20 September 2026<br>
@@ -46,7 +44,7 @@
 <table><thead><tr><th>Access</th><th>Why</th><th>What happens to it</th></tr></thead><tbody><tr><td><strong>Camera</strong></td><td>To scan QR codes and barcodes</td><td>Camera frames are analysed on your device by a barcode model built into the app. Frames are never saved and never leave your device. You can deny or revoke camera access at any time; Create, History and Settings still work.</td></tr></tbody></table>
 <p>The app asks for no other permission. It does not access your location, contacts, phone number, files, microphone, or any account.</p>
 <h2>What stays on your device</h2>
-<ul><li><strong>History.</strong> Codes you scan and codes you create are saved in a database inside the app&#x27;s private storage, so you</li><li><strong>Settings.</strong> Your theme choice and your last-used QR style are stored in the app&#x27;s private storage.</li><li><strong>Logo images.</strong> If you pick a photo as a logo for a QR code, the app copies it into its private storage to draw</li><li><strong>Saved and shared images.</strong> Tapping <strong>Save</strong> puts the QR image in your gallery or a location you pick. Tapping</li><li>Uninstalling the app deletes everything in the app&#x27;s private storage. Images you saved to your gallery stay</li></ul>
+<ul><li><strong>History.</strong> Codes you scan and codes you create are saved in a database inside the app&#x27;s private storage, so you can find them again. You can delete single items or clear everything in the app. History is <strong>excluded from cloud backups and device-to-device transfers</strong>, so it is not copied to Google Drive or a new phone.</li><li><strong>Settings.</strong> Your theme choice and your last-used QR style are stored in the app&#x27;s private storage.</li><li><strong>Logo images.</strong> If you pick a photo as a logo for a QR code, the app copies it into its private storage to draw the code. It isn&#x27;t shared with anyone.</li><li><strong>Saved and shared images.</strong> Tapping <strong>Save</strong> puts the QR image in your gallery or a location you pick. Tapping <strong>Share</strong> puts a temporary copy in the app&#x27;s private cache so the app you share to can read it.</li><li>Uninstalling the app deletes everything in the app&#x27;s private storage. Images you saved to your gallery stay there until you delete them.</li></ul>
 <h2>What the app does not do</h2>
 <ul><li>No analytics, usage tracking, advertising, advertising IDs or crash reporting</li><li>No account or sign-in</li><li>No cloud sync, uploads or &quot;check for updates&quot; calls (updates come through Google Play)</li><li>No selling or sharing of data with anyone, because the app has no data to share</li></ul>
 <h2>When you choose to hand something to another app</h2>
@@ -55,6 +53,9 @@
 <p>Winkle QR passes the information only when you tap the action. What the other app does with it is covered by that app&#x27;s own privacy policy.</p>
 <h2>Libraries built into the app</h2>
 <p>Barcode scanning uses Google&#x27;s ML Kit barcode model, <strong>bundled inside the app</strong> so that nothing needs to be downloaded. ML Kit includes components meant for sending usage logs to Google. In Winkle QR these can&#x27;t send anything, because the app has no internet permission, and the app&#x27;s build also removes those components.</p>
+<h2>The web app</h2>
+<p>The web app at <a href="../app/">winkleqr.com/app</a> follows the same rule. Codes are made and read by your own browser. What you type, the pictures you choose and your camera feed are never uploaded, and the site sets a security policy that stops its pages from making any network request after they load. It uses no cookies, no analytics and no storage beyond remembering your light or dark theme choice in your browser.</p>
+<p>The site is hosted on GitHub Pages. Like any web host, GitHub may keep standard server logs (such as IP addresses) when your browser downloads the pages; see GitHub&#x27;s privacy statement. Winkle QR does not receive or use those logs.</p>
 <h2>Children</h2>
 <p>The app collects no personal information from anyone, including children.</p>
 <h2>Changes to this policy</h2>
@@ -66,23 +67,9 @@
 <footer>
   <div class="wrap">
     <span>Winkle QR. Free, offline, no ads, no watermark.</span>
-    <nav><a href="../">Home</a></nav>
+    <nav aria-label="Footer"><a href="../">Home</a><a href="../app/">Web app</a></nav>
   </div>
 </footer>
 
-<script>
-  (function () {
-    var btn = document.getElementById('theme');
-    var root = document.documentElement;
-    function paint() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'; }
-    paint();
-    btn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('winkle-theme', next); } catch (e) {}
-      paint();
-    });
-  })();
-</script>
 </body>
 </html>

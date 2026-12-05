@@ -1,0 +1,47 @@
+/* Page chrome shared by every page: top bar, section strips, footer. */
+
+/* ---------- top bar ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.bar .wrap { display: flex; align-items: center; gap: 12px; height: 62px; }
+.bar .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.bar .brand img { width: 30px; height: 30px; border-radius: 9px; }
+.bar .brand b { font-size: 1rem; letter-spacing: -.01em; }
+.bar nav { margin-left: auto; display: flex; align-items: center; gap: 20px; font-size: .92rem; }
+.bar nav a { color: var(--muted); text-decoration: none; }
+.bar nav a:hover, .bar nav a[aria-current="page"] { color: var(--teal); }
+.bar nav a.cta-link { color: var(--ink); font-weight: 700; }
+.theme-toggle {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  width: 38px; height: 38px; border-radius: 12px; font-size: 1rem; cursor: pointer; line-height: 1;
+}
+.theme-toggle:hover { border-color: var(--teal); }
+@media (max-width: 680px) { .bar nav a:not(.keep) { display: none } }
+
+/* ---------- section strips ---------- */
+.strip { padding: 64px 0; }
+.strip.tint { background: var(--bg-tint); border-block: 1px solid var(--line); }
+.strip.ink {
+  background: linear-gradient(165deg, #14171c, #191b20 55%, #221a12);
+  color: #f4f4f3; border-block: 1px solid transparent;
+}
+.strip.ink .sub { color: #b3b8bf; }
+.strip.ink h2.section { color: #fff; }
+.strip.ink .eyebrow { color: var(--amber); }
+
+.eyebrow { color: var(--muted); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; margin: 0 0 10px; }
+h2.section { font-size: clamp(1.75rem, 4.2vw, 2.7rem); letter-spacing: -.035em; margin: 0 0 12px; font-weight: 800; line-height: 1.06; }
+p.sub { color: var(--muted); margin: 0 0 30px; max-width: 660px; font-size: 1.03rem; }
+
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--line); padding: 28px 0 52px; color: var(--faint); font-size: .88rem; background: var(--bg-tint); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+footer nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 20px; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--teal); }
+
+@media (max-width: 560px) { .strip { padding: 46px 0 } }

@@ -1,0 +1,17 @@
+/* Long-form legal text (privacy policy). */
+
+.policy { padding-top: 40px; padding-bottom: 40px; }
+.policy h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); letter-spacing: -.035em; margin: 0 0 10px; font-weight: 800; }
+.policy .intro { color: var(--muted); margin: 0 0 24px; font-size: 1.05rem; }
+.policy h2 { font-size: 1.28rem; color: var(--teal); margin: 36px 0 12px; letter-spacing: -.02em; }
+.policy p, .policy li { color: var(--muted); }
+.policy strong { color: var(--ink); }
+.policy table {
+  width: 100%; border-collapse: collapse; margin: 18px 0; background: var(--card);
+  border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.policy th, .policy td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: .95rem; }
+.policy th { color: var(--ink); background: color-mix(in srgb, var(--teal) 12%, transparent); }
+.policy tr:last-child td { border-bottom: 0; }
+.policy code { background: color-mix(in srgb, var(--faint) 20%, transparent); padding: 2px 7px; border-radius: 6px; font-size: .9em; }
+.policy .meta { border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; font-size: .93rem; background: var(--card); box-shadow: var(--shadow-sm); }
