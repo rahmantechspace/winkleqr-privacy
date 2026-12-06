@@ -9,8 +9,34 @@
   border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm);
 }
 .panel[hidden] { display: none; }
-.create { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
-@media (max-width: 860px) { .create { grid-template-columns: 1fr } .panel { padding: 18px } }
+.studio { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: start; gap: 34px; }
+@media (max-width: 860px) {
+  .panel { padding: 18px }
+  /* Phones: the content, then the switch, preview and download, then the style or poster options. */
+  .studio { display: flex; flex-direction: column; gap: 0; }
+  .studio-form { display: contents; }
+  .studio-stage { order: 1; margin: 6px 0 18px; }
+  .studio-form > .studio-options { order: 2; }
+}
+.mode-only[hidden] { display: none !important; }
+.step { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; font-weight: 800; font-size: .98rem; color: var(--ink); }
+.step b {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: .8rem;
+  background: var(--ink); color: var(--on-ink);
+}
+.studio-options { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 16px; }
+/* Steps number themselves, so hidden poster steps never leave a gap. */
+.studio { counter-reset: step; }
+.step { counter-increment: step; }
+.step b::before { content: counter(step); }
+.design.plain .thumb { display: grid; place-items: center; padding: 14%; background: var(--card); }
+
+/* ---------- the one preview column ---------- */
+.studio-stage { display: flex; flex-direction: column; align-items: center; text-align: center; position: sticky; top: 84px; }
+@media (max-width: 860px) { .studio-stage { position: static; } }
+.stage-code, .stage-poster { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.stage-code .actions, .stage-poster .actions { justify-content: center; }
+.field.size-pick { width: min(360px, 100%); margin: 6px 0 12px; text-align: left; flex: none; }
 
 /* ---------- form controls ---------- */
 .field { display: grid; gap: 6px; font-size: .88rem; font-weight: 600; color: var(--muted); margin-bottom: 14px; flex: 1 1 150px; }
@@ -37,11 +63,8 @@
 .types input:checked + span { border-color: color-mix(in srgb, var(--teal) 55%, transparent); background: color-mix(in srgb, var(--teal) 12%, var(--card)); color: var(--ink); }
 .types input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--teal) 70%, transparent); outline-offset: 2px; }
 
-.style { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 14px; }
-.style summary { cursor: pointer; font-weight: 700; margin-bottom: 14px; }
 
-/* ---------- preview ---------- */
-.create-preview { display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* ---------- code preview ---------- */
 .preview-frame {
   width: min(340px, 100%); aspect-ratio: 1; border-radius: 20px; overflow: hidden;
   border: 1px solid var(--line); box-shadow: var(--shadow-lg);
@@ -60,15 +83,9 @@
 .check-line[data-level="pending"] { color: var(--faint); }
 .meta { color: var(--faint); font-size: .85rem; margin: 0 0 16px; }
 .error { color: var(--pink); font-weight: 600; margin: 0 0 14px; }
-.create-preview .actions { justify-content: center; }
 
-/* ---------- poster studio ---------- */
-.poster-head { margin: 44px 0 6px; font-size: clamp(1.5rem, 3.6vw, 2.1rem); letter-spacing: -.03em; font-weight: 800; }
-.poster-intro { color: var(--muted); margin: 0 0 20px; max-width: 640px; }
-.poster { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: start; }
-@media (max-width: 860px) { .poster { grid-template-columns: 1fr } }
-.poster-label { margin: 0 0 10px; font-weight: 800; font-size: .95rem; }
-.design-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin-bottom: 22px; }
+/* ---------- poster mode ---------- */
+.design-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; margin-bottom: 20px; }
 .design {
   display: grid; gap: 6px; justify-items: center; padding: 8px 8px 10px; cursor: pointer; font: inherit;
   background: var(--bg); border: 1.5px solid var(--line); border-radius: 16px; color: var(--muted);
@@ -89,10 +106,8 @@
 .swatch .chips i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--card); margin-left: -6px; }
 .swatch .chips i:first-child { margin-left: 0; }
 .poster-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 14px; }
-.poster-stage { display: flex; flex-direction: column; align-items: center; text-align: center; position: sticky; top: 84px; }
 .poster-preview { width: min(380px, 100%); display: grid; place-items: center; }
-.poster-preview svg { width: 100%; height: auto; max-height: 560px; border-radius: 12px; box-shadow: var(--shadow-lg); }
-.poster-stage .actions { justify-content: center; }
+.poster-preview svg { width: 100%; height: auto; max-height: 520px; border-radius: 12px; box-shadow: var(--shadow-lg); }
 
 /* ---------- guide + FAQ ---------- */
 .guide, .faq { max-width: 760px; margin: 44px 0 0; }

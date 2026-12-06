@@ -21,9 +21,12 @@ what is in the repo is exactly what is served, and pages load with zero framewor
   (Chrome, Edge, Samsung Internet) to prove they scan. Where it is missing the check falls back to a contrast check.
 - **Posters** (`assets/js/lib/poster/designs.js`): 12 designs x 3 colour themes, each a pure function to SVG with
   every typed value XML-escaped. Downloads are rasterised on a canvas; PDFs come from `assets/js/lib/pdf.js`, a
-  tiny one-page JPEG-in-PDF writer (A4, US Letter, A5).
-- **Payload formats** (Wi-Fi, vCard, links) are ports of the Android app's `PayloadEncoder.kt` and
-  `PayloadParser.kt`, so web and app produce identical codes. Keep them in step.
+  tiny one-page JPEG-in-PDF writer. Sizes: A4, US Letter, A5, A6, an 85 x 55 mm card and a 60 x 60 mm
+  sticker (the page turns to match the poster), or a PNG for a phone (1080 px wide) or for print (3300 px).
+- **One studio** (`partials/studio.html`, `assets/js/app/studio.js`): the same form makes the plain code or, with the
+  QR code / Poster switch, the poster. The landing hero and every generator page use this one partial.
+- **Payload formats** (Wi-Fi, vCard, links) are ports of the Android app's `PayloadEncoder.kt`, so web and app
+  produce identical codes. Keep them in step.
 
 ## Layout
 
@@ -45,10 +48,10 @@ assets/js/
   theme-init.js         sets the theme before first paint (classic script on purpose)
   theme-toggle.js       the light/dark button
   home.js               landing page demo code
-  app/                  web app UI: main, create (QR maker), poster (poster studio)
+  app/                  web app UI: main, studio (mode switch), create (the code), poster (poster mode)
   scatter.js            blurred poster designs in the page margins
   policy-tabs.js        Website / Android / iPhone tabs on the privacy page
-  lib/                  no UI: qr/ (encoder, render, detect), payload/ (encode, parse), color, dom
+  lib/                  no UI: qr/ (encoder, render, detect), payload/ (encode), poster/ (designs), pdf, color, dom
 img/                    screenshots, posters, device shots
 tests/                  unit tests + ZXing cross-check
 ```

@@ -1,13 +1,17 @@
-// Poster studio: puts the code from the Create panel on a printable design, with the visitor's own words, checks
-// that it still scans, and downloads it as a print-ready PDF (A4, US Letter or A5) or a PNG. All on the device.
-import { encodeText } from '../lib/qr/encoder.js?v=2853330039';
-import { createDetector, detectInImage } from '../lib/qr/detect.js?v=2853330039';
-import { DESIGNS, PAPER, renderPoster } from '../lib/poster/designs.js?v=2853330039';
-import { jpegToPdf } from '../lib/pdf.js?v=2853330039';
-import { onCodeChange } from './create.js?v=2853330039';
-import { $, el, announce, debounce, downloadBlob } from '../lib/dom.js?v=2853330039';
+// The looks in the studio: "Just the code" or a poster. A poster puts the code on a printable design with the visitor's own words, checks that it still
+// scans, and downloads it as a print-ready PDF (A4 down to a card or a counter sticker) or a PNG for a phone or
+// print. All on the device.
+import { encodeText } from '../lib/qr/encoder.js?v=c61ab3e3bd';
+import { toSvg } from '../lib/qr/render.js?v=c61ab3e3bd';
+import { createDetector, detectInImage } from '../lib/qr/detect.js?v=c61ab3e3bd';
+import { DESIGNS, PAPER, pageFor, renderPoster } from '../lib/poster/designs.js?v=c61ab3e3bd';
+import { jpegToPdf } from '../lib/pdf.js?v=c61ab3e3bd';
+import { onCodeChange } from './create.js?v=c61ab3e3bd';
+import { $, el, announce, debounce, downloadBlob } from '../lib/dom.js?v=c61ab3e3bd';
 
 const PRINT_PIXELS = 3300; // long side: about 300 dpi across an A4 page
+const PHONE_WIDTH = 1080; // a phone screen's width in pixels
+const DPI = 300;
 const CHECK_PIXELS = 900;
 // Pages open on the design that suits them: <body data-qr-type="wifi"> starts on the Wi-Fi poster.
 const DESIGN_FOR_TYPE = { wifi: 'wifi', contact: 'business' };
@@ -31,22 +35,23 @@ async function rasterise(svg, design, longSide) {
 const toBlob = (canvas, type, quality) =>
   new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not draw the poster'))), type, quality));
 
-export function initPoster() {
-  const root = $('#poster-studio');
-  if (!root) return;
-  const grid = $('#poster-designs', root);
-  const swatches = $('#poster-themes', root);
-  const fields = $('#poster-fields', root);
-  const preview = $('#poster-preview', root);
-  const check = $('#poster-check', root);
-  const paper = $('#poster-paper', root);
-  const buttons = [$('#poster-pdf', root), $('#poster-png', root)];
+/** @param {{onLook: (mode: 'code' | 'poster') => void}} options */
+export function initPoster({ onLook }) {
+  const grid = $('#poster-designs');
+  if (!grid) return { showPoster() {} };
+  const swatches = $('#poster-themes');
+  const fields = $('#poster-fields');
+  const preview = $('#poster-preview');
+  const check = $('#poster-check');
+  const size = $('#poster-size');
+  const download = $('#poster-download');
 
   const sample = encodeText('https://winkleqr.com', { ecc: 'Q' });
   const words = new Map(DESIGNS.map((d) => [d.id, {}])); // what the visitor typed, per design
   const themes = new Map(DESIGNS.map((d) => [d.id, 0])); // chosen colour theme, per design
-  let design = DESIGNS.find((d) => d.id === DESIGN_FOR_TYPE[document.body.dataset.qrType]) ?? DESIGNS[0];
-  let code = null; // { qr, style, text } from the Create panel
+  const firstPoster = DESIGNS.find((d) => d.id === DESIGN_FOR_TYPE[document.body.dataset.qrType]) ?? DESIGNS[0];
+  let design = null; // null: just the code, no poster
+  let code = null; // { qr, style, text } from create.js
   let checkToken = 0;
 
   const styleOf = () => (code ? { dark: code.style.dark, shape: code.style.shape, eyes: code.style.eyes } : { shape: 'rounded', eyes: 'rounded' });
@@ -58,16 +63,19 @@ export function initPoster() {
   }
 
   // ---- design picker: each thumbnail shows the visitor's own code ----
-  const tiles = DESIGNS.map((d) => {
-    const tile = el('button', { type: 'button', class: 'design', 'aria-pressed': String(d === design), onclick: () => choose(d) },
-      el('span', { class: 'thumb' }), el('span', { class: 'name', text: d.name }));
+  const tiles = [null, ...DESIGNS].map((d) => {
+    const name = d ? d.name : 'Just the code';
+    const tile = el('button', { type: 'button', class: d ? 'design' : 'design plain', 'aria-pressed': String(d === design), 'aria-label': name, onclick: () => choose(d) },
+      el('span', { class: 'thumb', 'aria-hidden': 'true' }), el('span', { class: 'name', text: name }));
     grid.append(tile);
     return { design: d, tile };
   });
 
   function drawThumbs() {
-    // renderPoster escapes every typed value and emits only its own markup, so it is safe to insert.
-    for (const { design: d, tile } of tiles) tile.firstElementChild.innerHTML = svgFor(d);
+    // renderPoster escapes every typed value and toSvg emits only validated values, so both are safe to insert.
+    for (const { design: d, tile } of tiles) {
+      tile.firstElementChild.innerHTML = d ? svgFor(d) : toSvg(code?.qr ?? sample, code?.style ?? { shape: 'rounded', eyes: 'rounded' });
+    }
   }
 
   function buildFields() {
@@ -96,6 +104,8 @@ export function initPoster() {
   function choose(d) {
     design = d;
     for (const { design: td, tile } of tiles) tile.setAttribute('aria-pressed', String(td === d));
+    onLook(d ? 'poster' : 'code');
+    if (!d) return;
     buildSwatches();
     buildFields();
     draw();
@@ -119,10 +129,11 @@ export function initPoster() {
   }
 
   function draw() {
+    if (!design) return;
     preview.innerHTML = svgFor(design);
     preview.firstElementChild.setAttribute('role', 'img');
     preview.firstElementChild.setAttribute('aria-label', `${design.name} poster preview`);
-    buttons.forEach((b) => { b.disabled = !code; });
+    download.disabled = !code;
     verify();
   }
 
@@ -141,26 +152,33 @@ export function initPoster() {
     redrawThumbs();
   });
 
-  const fileName = (ext) => `winkle-qr-poster-${design.id}.${ext}`;
+  const fileName = (ext) => `winkle-qr-poster-${design.id}-${size.value}.${ext}`;
+  const isImage = () => !(size.value in PAPER);
+  const labelButton = () => { download.textContent = isImage() ? 'Download PNG' : 'Download PDF'; };
+  size.addEventListener('change', labelButton);
 
-  $('#poster-png', root).addEventListener('click', async () => {
-    if (!code) return;
-    const canvas = await rasterise(svgFor(design), design, PRINT_PIXELS);
-    downloadBlob(await toBlob(canvas, 'image/png'), fileName('png'));
-    announce('Poster PNG saved');
-  });
-
-  $('#poster-pdf', root).addEventListener('click', async () => {
-    if (!code) return;
-    const canvas = await rasterise(svgFor(design), design, PRINT_PIXELS);
+  download.addEventListener('click', async () => {
+    if (!code || !design) return;
+    const svg = svgFor(design);
+    if (isImage()) {
+      const longSide = size.value === 'phone'
+        ? Math.round((PHONE_WIDTH * Math.max(design.width, design.height)) / design.width)
+        : PRINT_PIXELS;
+      downloadBlob(await toBlob(await rasterise(svg, design, longSide), 'image/png'), fileName('png'));
+      return announce('Poster image saved');
+    }
+    const page = pageFor(design, PAPER[size.value]);
+    // Enough pixels for 300 dpi at the printed size, so a sticker stays small and an A4 poster stays sharp.
+    const printedLongSide = Math.max(page.width, page.height) - page.margin * 2;
+    const pixels = Math.min(PRINT_PIXELS, Math.max(900, Math.round((printedLongSide / 72) * DPI)));
+    const canvas = await rasterise(svg, design, pixels);
     const jpeg = new Uint8Array(await (await toBlob(canvas, 'image/jpeg', 0.95)).arrayBuffer());
-    const page = PAPER[paper.value] ?? PAPER.a4;
-    downloadBlob(new Blob([jpegToPdf(jpeg, canvas.width, canvas.height, page)], { type: 'application/pdf' }), fileName('pdf'));
+    downloadBlob(new Blob([jpegToPdf(jpeg, canvas.width, canvas.height, page, page.margin)], { type: 'application/pdf' }), fileName('pdf'));
     announce(`Poster PDF saved (${page.name})`);
   });
 
-  buildSwatches();
-  buildFields();
+  labelButton();
   drawThumbs();
-  draw();
+  choose(null);
+  return { showPoster: () => { if (!design) choose(firstPoster); } };
 }

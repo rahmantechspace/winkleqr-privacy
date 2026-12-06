@@ -15,16 +15,16 @@
 <meta property="og:image" content="https://winkleqr.com/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://winkleqr.com/#org","name":"Winkle QR","url":"https://winkleqr.com/","logo":"https://winkleqr.com/img/icon.png","email":"support@winkleqr.com"},{"@type":"WebSite","name":"Winkle QR","url":"https://winkleqr.com/","publisher":{"@id":"https://winkleqr.com/#org"}},{"@type":"MobileApplication","name":"Winkle QR","operatingSystem":"iOS, Android","applicationCategory":"UtilitiesApplication","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://winkleqr.com/#org"}}]}</script>
-<link rel="stylesheet" href="assets/css/tokens.css?v=2853330039">
-<link rel="stylesheet" href="assets/css/base.css?v=2853330039">
-<link rel="stylesheet" href="assets/css/layout.css?v=2853330039">
-<link rel="stylesheet" href="assets/css/components.css?v=2853330039">
-<link rel="stylesheet" href="assets/css/app.css?v=2853330039">
-<link rel="stylesheet" href="assets/css/home.css?v=2853330039">
-<script src="assets/js/theme-init.js?v=2853330039"></script>
-<script type="module" src="assets/js/theme-toggle.js?v=2853330039"></script>
-<script type="module" src="assets/js/home.js?v=2853330039"></script>
-<script type="module" src="assets/js/scatter.js?v=2853330039"></script>
+<link rel="stylesheet" href="assets/css/tokens.css?v=c61ab3e3bd">
+<link rel="stylesheet" href="assets/css/base.css?v=c61ab3e3bd">
+<link rel="stylesheet" href="assets/css/layout.css?v=c61ab3e3bd">
+<link rel="stylesheet" href="assets/css/components.css?v=c61ab3e3bd">
+<link rel="stylesheet" href="assets/css/app.css?v=c61ab3e3bd">
+<link rel="stylesheet" href="assets/css/home.css?v=c61ab3e3bd">
+<script src="assets/js/theme-init.js?v=c61ab3e3bd"></script>
+<script type="module" src="assets/js/theme-toggle.js?v=c61ab3e3bd"></script>
+<script type="module" src="assets/js/home.js?v=c61ab3e3bd"></script>
+<script type="module" src="assets/js/scatter.js?v=c61ab3e3bd"></script>
 </head>
 <body>
 
@@ -62,68 +62,115 @@
       </p>
     </div>
 
-    <div class="maker" id="make">
-      <div class="maker-head">
-        <h2>Make your QR code <span>free</span></h2>
-      </div>
-      <!-- Same control names and ids as the Create panel in partials/tool.html, so app/create.js drives both. -->
-      <section id="panel-create" class="maker-body" aria-label="QR code maker">
-        <fieldset class="types">
-          <legend class="visually-hidden">What goes in the code</legend>
-          <label><input type="radio" name="type" value="url" checked><span>🔗 Link</span></label>
-          <label><input type="radio" name="type" value="text"><span>📝 Text</span></label>
-          <label><input type="radio" name="type" value="wifi"><span>📶 Wi-Fi</span></label>
-          <label><input type="radio" name="type" value="contact"><span>👤 Contact</span></label>
-        </fieldset>
+    <div class="hero-studio" id="make">
+      <!-- studio:begin: generated from partials/studio.html by `npm run build`; edit the partial -->
+      <!-- One studio, one preview: type what goes in the code, pick a look ("Just the code" or a poster), download.
+           create.js drives the code (control names and ids), poster.js the looks and posters, studio.js shows what fits. -->
+      <section id="panel-create" class="panel studio" data-mode="code" aria-label="QR code and poster maker">
+        <div class="studio-form">
+          <p class="step"><b></b> What goes in your code</p>
+          <fieldset class="types">
+            <legend class="visually-hidden">What goes in the code</legend>
+            <label><input type="radio" name="type" value="url" checked><span>🔗 Link</span></label>
+            <label><input type="radio" name="type" value="text"><span>📝 Text</span></label>
+            <label><input type="radio" name="type" value="wifi"><span>📶 Wi-Fi</span></label>
+            <label><input type="radio" name="type" value="contact"><span>👤 Contact</span></label>
+          </fieldset>
 
-        <div class="fields" data-fields="url">
-          <label class="field">Paste your link
-            <input name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.com" value="https://winkleqr.com" data-demo-value>
-          </label>
-        </div>
-        <div class="fields" data-fields="text" hidden>
-          <label class="field">Text
-            <textarea name="text" rows="3" placeholder="Anything you like"></textarea>
-          </label>
-        </div>
-        <div class="fields" data-fields="wifi" hidden>
-          <div class="row">
-            <label class="field">Network name (SSID)
-              <input name="ssid" type="text" autocomplete="off" spellcheck="false" placeholder="Home Wi-Fi">
-            </label>
-            <label class="field">Password
-              <input name="password" type="text" autocomplete="off" spellcheck="false">
+          <div class="fields" data-fields="url">
+            <label class="field">Web address
+              <input name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.com" value="https://winkleqr.com" data-demo-value>
             </label>
           </div>
-          <div class="row">
-            <label class="field">Security
-              <select name="security">
-                <option value="WPA">WPA / WPA2</option>
-                <option value="WPA3">WPA3</option>
-                <option value="WEP">WEP</option>
-                <option value="OPEN">None (open)</option>
-              </select>
-            </label>
-            <label class="check"><input name="hidden" type="checkbox"> Hidden network</label>
-          </div>
-        </div>
-        <div class="fields" data-fields="contact" hidden>
-          <label class="field">Name
-            <input name="name" type="text" autocomplete="off" placeholder="Ada Lovelace">
-          </label>
-          <div class="row">
-            <label class="field">Phone
-              <input name="phone" type="tel" autocomplete="off" placeholder="+44 20 7946 0000">
-            </label>
-            <label class="field">Email
-              <input name="email" type="email" autocomplete="off" placeholder="ada@example.com">
+          <div class="fields" data-fields="text" hidden>
+            <label class="field">Text
+              <textarea name="text" rows="3" placeholder="Anything you like"></textarea>
             </label>
           </div>
+          <div class="fields" data-fields="wifi" hidden>
+            <div class="row">
+              <label class="field">Network name (SSID)
+                <input name="ssid" type="text" autocomplete="off" spellcheck="false" placeholder="Home Wi-Fi">
+              </label>
+              <label class="field">Password
+                <input name="password" type="text" autocomplete="off" spellcheck="false">
+              </label>
+            </div>
+            <div class="row">
+              <label class="field">Security
+                <select name="security">
+                  <option value="WPA">WPA / WPA2</option>
+                  <option value="WPA3">WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="OPEN">None (open)</option>
+                </select>
+              </label>
+              <label class="check"><input name="hidden" type="checkbox"> Hidden network</label>
+            </div>
+          </div>
+          <div class="fields" data-fields="contact" hidden>
+            <label class="field">Name
+              <input name="name" type="text" autocomplete="off" placeholder="Ada Lovelace">
+            </label>
+            <div class="row">
+              <label class="field">Phone
+                <input name="phone" type="tel" autocomplete="off" placeholder="+44 20 7946 0000">
+              </label>
+              <label class="field">Email
+                <input name="email" type="email" autocomplete="off" placeholder="ada@example.com">
+              </label>
+            </div>
+          </div>
+
+          <p class="step"><b></b> Pick a look</p>
+          <div class="design-grid" id="poster-designs" role="group" aria-label="Look: the plain code or a poster design"></div>
+
+          <!-- Poster only: its colours and words -->
+          <div class="mode-only studio-options" data-for="poster" hidden>
+            <p class="step"><b></b> Poster colours</p>
+            <div class="swatches" id="poster-themes" role="group" aria-label="Colour theme"></div>
+            <p class="step"><b></b> Your words</p>
+            <div class="poster-fields" id="poster-fields"></div>
+          </div>
+
+          <!-- The code itself: used as is, or inside the poster -->
+          <div class="studio-options">
+            <p class="step"><b></b> Style the code</p>
+            <div class="row">
+              <label class="field colour">Code colour <input name="dark" type="color" value="#16181c"></label>
+              <label class="field colour">Background <input name="light" type="color" value="#ffffff"></label>
+              <label class="check"><input name="transparent" type="checkbox"> Transparent</label>
+            </div>
+            <div class="row">
+              <label class="field">Dots
+                <select name="shape">
+                  <option value="square">Square</option>
+                  <option value="rounded">Rounded</option>
+                  <option value="dots">Circles</option>
+                </select>
+              </label>
+              <label class="field">Corners
+                <select name="eyes">
+                  <option value="square">Square</option>
+                  <option value="rounded">Rounded</option>
+                </select>
+              </label>
+              <label class="field">Error correction
+                <select name="ecc">
+                  <option value="L">Low (smallest)</option>
+                  <option value="M" selected>Medium</option>
+                  <option value="Q">High</option>
+                  <option value="H">Highest (survives damage)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
         </div>
 
-        <div class="maker-out">
-          <div class="preview-frame" id="preview" aria-live="polite"></div>
-          <div class="maker-side">
+        <div class="studio-stage">
+          <div class="mode-only stage-code" data-for="code">
+            <div class="preview-frame" id="preview" aria-live="polite"></div>
             <p class="check-line" id="scan-check" data-level="pending">Checking…</p>
             <p class="meta" id="qr-meta"></p>
             <p class="error" id="qr-error" role="alert" hidden></p>
@@ -131,7 +178,7 @@
               <button class="btn" type="button" id="download-png">Download PNG</button>
               <button class="btn ghost" type="button" id="download-svg">SVG</button>
             </div>
-            <label class="field inline">PNG size
+            <label class="field size-pick">Size
               <select id="png-size">
                 <option value="512">512 px</option>
                 <option value="1024" selected>1024 px</option>
@@ -139,42 +186,34 @@
               </select>
             </label>
           </div>
-        </div>
 
-        <details class="style">
-          <summary>Colours and shape</summary>
-          <div class="row">
-            <label class="field colour">Code colour <input name="dark" type="color" value="#16181c"></label>
-            <label class="field colour">Background <input name="light" type="color" value="#ffffff"></label>
-            <label class="check"><input name="transparent" type="checkbox"> Transparent</label>
+          <div class="mode-only stage-poster" data-for="poster" hidden>
+            <div class="poster-preview" id="poster-preview" aria-live="polite"></div>
+            <p class="check-line" id="poster-check" data-level="pending">Checking…</p>
+            <label class="field size-pick">Size
+              <select id="poster-size">
+                <optgroup label="Print (PDF)">
+                  <option value="a4">A4 poster · 210 × 297 mm</option>
+                  <option value="letter">US Letter · 8.5 × 11 in</option>
+                  <option value="a5">A5 flyer · 148 × 210 mm</option>
+                  <option value="a6">A6 postcard · 105 × 148 mm</option>
+                  <option value="card">Card · 85 × 55 mm</option>
+                  <option value="sticker">Sticker · 60 × 60 mm (POS, counter)</option>
+                </optgroup>
+                <optgroup label="Image (PNG)">
+                  <option value="phone">For your phone · 1080 px</option>
+                  <option value="print-png">High resolution · 3300 px</option>
+                </optgroup>
+              </select>
+            </label>
+            <div class="actions">
+              <button class="btn" type="button" id="poster-download">Download PDF</button>
+            </div>
           </div>
-          <div class="row">
-            <label class="field">Dots
-              <select name="shape">
-                <option value="square">Square</option>
-                <option value="rounded">Rounded</option>
-                <option value="dots">Circles</option>
-              </select>
-            </label>
-            <label class="field">Corners
-              <select name="eyes">
-                <option value="square">Square</option>
-                <option value="rounded">Rounded</option>
-              </select>
-            </label>
-            <label class="field">Error correction
-              <select name="ecc">
-                <option value="L">Low (smallest)</option>
-                <option value="M" selected>Medium</option>
-                <option value="Q">High</option>
-                <option value="H">Highest (survives damage)</option>
-              </select>
-            </label>
-          </div>
-        </details>
+        </div>
       </section>
-      <a class="maker-poster" href="#posters"><span>🖼️</span> Put it on a poster <b>→</b></a>
-      <p class="maker-foot">🔒 Made in your browser. Nothing you type is uploaded.</p>
+      <!-- studio:end -->
+      <p class="studio-foot">🔒 Made in your browser. Nothing you type is uploaded.</p>
     </div>
 
     <div class="hero-extras">
@@ -208,11 +247,11 @@
         <li><strong>Links, text, Wi-Fi and contacts</strong>, in the same formats as the app</li>
         <li><strong>Colours, rounded dots and corners</strong>, checked to make sure they still scan</li>
         <li><strong>PNG up to 2048 px, or SVG</strong> that stays sharp at any print size</li>
-        <li><strong>Designer posters</strong> with your words, as a print-ready PDF in A4, US Letter or A5</li>
+        <li><strong>Designer posters</strong> with your words: A4 down to a card or counter sticker, or an image for your phone</li>
       </ul>
       <div class="actions">
         <a class="btn" href="#make">Create a QR code</a>
-        <a class="btn ghost" href="#posters">Make a poster</a>
+        <a class="btn ghost" href="#make" data-open-mode="poster">Make a poster</a>
       </div>
     </div>
     <div class="demo" data-demo-qr="https://winkleqr.com/" role="img" aria-label="QR code that opens winkleqr.com"></div>
@@ -240,36 +279,29 @@
   <div class="wrap">
     <p class="eyebrow">Free poster maker</p>
     <h2 class="section">Print-shop posters,<br>free. Really free.</h2>
-    <p class="sub">Your code from above is already on every design. Pick one, change the words, and download a
-      print-ready PDF in A4, US Letter or A5. Every poster is checked to scan before you print it. No subscription, no
-      watermark, no "Pro" tier to unlock.</p>
-    <!-- poster:begin -->
-    <div class="panel poster" id="poster-studio">
-      <div class="poster-side">
-        <p class="poster-label">1. Pick a design</p>
-        <div class="design-grid" id="poster-designs" role="group" aria-label="Poster design"></div>
-        <p class="poster-label">2. Choose the colours</p>
-        <div class="swatches" id="poster-themes" role="group" aria-label="Colour theme"></div>
-        <p class="poster-label">3. Change the words</p>
-        <div class="poster-fields" id="poster-fields"></div>
-      </div>
-      <div class="poster-stage">
-        <div class="poster-preview" id="poster-preview" aria-live="polite"></div>
-        <p class="check-line" id="poster-check" data-level="pending">Checking…</p>
-        <div class="actions">
-          <button class="btn" type="button" id="poster-pdf">Download PDF</button>
-          <button class="btn ghost" type="button" id="poster-png">PNG</button>
-        </div>
-        <label class="field inline">Paper
-          <select id="poster-paper">
-            <option value="a4">A4</option>
-            <option value="letter">US Letter</option>
-            <option value="a5">A5</option>
-          </select>
-        </label>
-      </div>
+    <p class="sub">12 designs, each in 3 colour themes: menus, payments, guest Wi-Fi, reviews, weddings, parties, sales,
+      property, tables and socials. Your code drops straight in, you change the words, and download it at the size you
+      need: an A4 poster, a postcard, a card for your wallet, a sticker for the counter or POS machine, or an image for
+      your phone. Every design is checked to scan. No subscription, no watermark, no "Pro" tier to unlock.</p>
+    <div class="actions">
+      <a class="btn" href="#make" data-open-mode="poster">Design your poster</a>
     </div>
-    <!-- poster:end -->
+  </div>
+  <div class="marquee">
+    <div class="track">
+      <img src="img/posters/MENU_BISTRO_PAPER.png" alt="Café menu poster" width="297" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/WIFI_GUEST_MINT.png" alt="Guest Wi-Fi poster" width="297" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/EVENT_WEDDING_BLUSH.png" alt="Wedding poster" width="297" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/SOCIAL_FOLLOW_SUNSET.png" alt="Follow us poster" width="420" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/BIZ_CARD_BRAND.png" alt="Business card poster" width="420" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/FUN_SCAN_HERE_CITRUS.png" alt="Scan here poster" width="336" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/MENU_BISTRO_PAPER.png" alt="" width="297" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/WIFI_GUEST_MINT.png" alt="" width="297" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/EVENT_WEDDING_BLUSH.png" alt="" width="297" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/SOCIAL_FOLLOW_SUNSET.png" alt="" width="420" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/BIZ_CARD_BRAND.png" alt="" width="420" height="420" loading="lazy" decoding="async">
+      <img src="img/posters/FUN_SCAN_HERE_CITRUS.png" alt="" width="336" height="420" loading="lazy" decoding="async">
+    </div>
   </div>
 </section>
 

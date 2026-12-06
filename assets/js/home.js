@@ -1,12 +1,9 @@
-// Landing page: the live QR maker in the hero and the poster studio (same code as the generator pages), and the
-// demo QR code.
-import { encodeText } from './lib/qr/encoder.js?v=2853330039';
-import { toSvg } from './lib/qr/render.js?v=2853330039';
-import { initCreate } from './app/create.js?v=2853330039';
-import { initPoster } from './app/poster.js?v=2853330039';
+// Landing page: the studio in the hero (same code as the generator pages) and the demo QR code.
+import { encodeText } from './lib/qr/encoder.js?v=c61ab3e3bd';
+import { toSvg } from './lib/qr/render.js?v=c61ab3e3bd';
+import { initStudio } from './app/studio.js?v=c61ab3e3bd';
 
-initCreate();
-initPoster();
+initStudio();
 
 // The link field starts filled so a code shows straight away; the first click selects it, ready to paste over.
 const demo = document.querySelector('[data-demo-value]');

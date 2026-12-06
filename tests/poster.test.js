@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { encodeText } from '../assets/js/lib/qr/encoder.js';
-import { DESIGNS, PAPER, escapeXml, fieldValues, renderPoster, wrap } from '../assets/js/lib/poster/designs.js';
+import { DESIGNS, PAPER, escapeXml, fieldValues, pageFor, renderPoster, wrap } from '../assets/js/lib/poster/designs.js';
 import { jpegToPdf } from '../assets/js/lib/pdf.js';
 
 const qr = encodeText('https://winkleqr.com');
@@ -54,4 +54,19 @@ test('the PDF is well formed and points at the right byte offsets', () => {
   const offsets = [...text.matchAll(/^(\d{10}) 00000 n $/gm)].map((m) => Number(m[1]));
   assert.equal(offsets.length, 5);
   offsets.forEach((offset, i) => assert.equal(text.slice(offset, offset + `${i + 1} 0 obj`.length), `${i + 1} 0 obj`));
+});
+
+test('print sizes turn to the poster and keep small margins on small paper', () => {
+  const portrait = DESIGNS.find((d) => d.height > d.width);
+  const square = DESIGNS.find((d) => d.height === d.width);
+  const a4 = pageFor(portrait, PAPER.a4);
+  assert.ok(a4.height > a4.width);
+  assert.equal(a4.margin, 28);
+  const card = pageFor(portrait, PAPER.card);
+  assert.ok(card.height > card.width, 'a portrait poster gets a portrait card');
+  assert.ok(Math.abs(card.width - 155.91) < 0.01 && Math.abs(card.height - 240.94) < 0.01, '55 x 85 mm');
+  assert.ok(card.margin < 10, 'small paper, small margin');
+  const sticker = pageFor(square, PAPER.sticker);
+  assert.equal(sticker.width, sticker.height);
+  for (const paper of Object.values(PAPER)) assert.ok(pageFor(portrait, paper).margin > 0);
 });

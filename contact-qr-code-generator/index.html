@@ -10,11 +10,11 @@
 <meta name="description" content="Turn your name, phone and email into a QR code that saves straight to contacts. Free vCard QR code generator: no sign-up, no watermark, nothing uploaded.">
 <link rel="canonical" href="https://winkleqr.com/contact-qr-code-generator/">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../assets/css/tokens.css?v=2853330039">
-<link rel="stylesheet" href="../assets/css/base.css?v=2853330039">
-<link rel="stylesheet" href="../assets/css/layout.css?v=2853330039">
-<link rel="stylesheet" href="../assets/css/components.css?v=2853330039">
-<link rel="stylesheet" href="../assets/css/app.css?v=2853330039">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=c61ab3e3bd">
+<link rel="stylesheet" href="../assets/css/base.css?v=c61ab3e3bd">
+<link rel="stylesheet" href="../assets/css/layout.css?v=c61ab3e3bd">
+<link rel="stylesheet" href="../assets/css/components.css?v=c61ab3e3bd">
+<link rel="stylesheet" href="../assets/css/app.css?v=c61ab3e3bd">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://winkleqr.com/contact-qr-code-generator/">
 <meta property="og:title" content="Contact QR code generator: saves straight to their phone">
@@ -25,10 +25,10 @@
 <!-- faq-schema:begin: generated from this page's FAQ by `npm run build` -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a vCard QR code?","acceptedAnswer":{"@type":"Answer","text":"A QR code holding a vCard, the standard contact format every phone understands. Scanning it opens a ready-filled new contact that the person saves with one tap."}},{"@type":"Question","name":"Will it work on iPhone and Android?","acceptedAnswer":{"@type":"Answer","text":"Yes. The iPhone Camera app and Android cameras recognise contact codes and offer to add them to Contacts."}},{"@type":"Question","name":"Is it good for business cards?","acceptedAnswer":{"@type":"Answer","text":"Yes, that is what it is best at. Download the SVG for print: it stays crisp on a small card and on a large banner."}},{"@type":"Question","name":"Are my details stored anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The code is made on your device and this page cannot send anything over the network, so your name, number and email stay with you."}},{"@type":"Question","name":"Does the code expire?","acceptedAnswer":{"@type":"Answer","text":"No. Your details are stored inside the code itself, so it keeps working forever. Make a new one if your number or email changes."}}]}</script>
 <!-- faq-schema:end -->
-<script src="../assets/js/theme-init.js?v=2853330039"></script>
-<script type="module" src="../assets/js/theme-toggle.js?v=2853330039"></script>
-<script type="module" src="../assets/js/scatter.js?v=2853330039"></script>
-<script type="module" src="../assets/js/app/main.js?v=2853330039"></script>
+<script src="../assets/js/theme-init.js?v=c61ab3e3bd"></script>
+<script type="module" src="../assets/js/theme-toggle.js?v=c61ab3e3bd"></script>
+<script type="module" src="../assets/js/scatter.js?v=c61ab3e3bd"></script>
+<script type="module" src="../assets/js/app/main.js?v=c61ab3e3bd"></script>
 </head>
 <body data-qr-type="contact">
 <div class="bg-posters fixed" aria-hidden="true" data-scatter="6"></div>
@@ -51,10 +51,12 @@
       sign-up, and made in your browser, so your details are never uploaded.</p>
   </header>
 
-  <!-- tool:begin: generated from partials/tool.html by `npm run build`; edit the partial, not this block -->
-  <!-- ============================== CREATE ============================== -->
-  <section id="panel-create" class="panel create" aria-label="QR code maker">
-    <div class="create-form">
+  <!-- studio:begin: generated from partials/studio.html by `npm run build`; edit the partial -->
+  <!-- One studio, one preview: type what goes in the code, pick a look ("Just the code" or a poster), download.
+       create.js drives the code (control names and ids), poster.js the looks and posters, studio.js shows what fits. -->
+  <section id="panel-create" class="panel studio" data-mode="code" aria-label="QR code and poster maker">
+    <div class="studio-form">
+      <p class="step"><b></b> What goes in your code</p>
       <fieldset class="types">
         <legend class="visually-hidden">What goes in the code</legend>
         <label><input type="radio" name="type" value="url" checked><span>🔗 Link</span></label>
@@ -65,21 +67,23 @@
 
       <div class="fields" data-fields="url">
         <label class="field">Web address
-          <input name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.com" value="https://winkleqr.com">
+          <input name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.com" value="https://winkleqr.com" data-demo-value>
         </label>
       </div>
       <div class="fields" data-fields="text" hidden>
         <label class="field">Text
-          <textarea name="text" rows="4" placeholder="Anything you like"></textarea>
+          <textarea name="text" rows="3" placeholder="Anything you like"></textarea>
         </label>
       </div>
       <div class="fields" data-fields="wifi" hidden>
-        <label class="field">Network name (SSID)
-          <input name="ssid" type="text" autocomplete="off" spellcheck="false" placeholder="Home Wi-Fi">
-        </label>
-        <label class="field">Password
-          <input name="password" type="text" autocomplete="off" spellcheck="false">
-        </label>
+        <div class="row">
+          <label class="field">Network name (SSID)
+            <input name="ssid" type="text" autocomplete="off" spellcheck="false" placeholder="Home Wi-Fi">
+          </label>
+          <label class="field">Password
+            <input name="password" type="text" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
         <div class="row">
           <label class="field">Security
             <select name="security">
@@ -96,16 +100,30 @@
         <label class="field">Name
           <input name="name" type="text" autocomplete="off" placeholder="Ada Lovelace">
         </label>
-        <label class="field">Phone
-          <input name="phone" type="tel" autocomplete="off" placeholder="+44 20 7946 0000">
-        </label>
-        <label class="field">Email
-          <input name="email" type="email" autocomplete="off" placeholder="ada@example.com">
-        </label>
+        <div class="row">
+          <label class="field">Phone
+            <input name="phone" type="tel" autocomplete="off" placeholder="+44 20 7946 0000">
+          </label>
+          <label class="field">Email
+            <input name="email" type="email" autocomplete="off" placeholder="ada@example.com">
+          </label>
+        </div>
       </div>
 
-      <details class="style" open>
-        <summary>Style</summary>
+      <p class="step"><b></b> Pick a look</p>
+      <div class="design-grid" id="poster-designs" role="group" aria-label="Look: the plain code or a poster design"></div>
+
+      <!-- Poster only: its colours and words -->
+      <div class="mode-only studio-options" data-for="poster" hidden>
+        <p class="step"><b></b> Poster colours</p>
+        <div class="swatches" id="poster-themes" role="group" aria-label="Colour theme"></div>
+        <p class="step"><b></b> Your words</p>
+        <div class="poster-fields" id="poster-fields"></div>
+      </div>
+
+      <!-- The code itself: used as is, or inside the poster -->
+      <div class="studio-options">
+        <p class="step"><b></b> Style the code</p>
         <div class="row">
           <label class="field colour">Code colour <input name="dark" type="color" value="#16181c"></label>
           <label class="field colour">Background <input name="light" type="color" value="#ffffff"></label>
@@ -134,59 +152,55 @@
             </select>
           </label>
         </div>
-      </details>
+      </div>
+
     </div>
 
-    <div class="create-preview">
-      <div class="preview-frame" id="preview" aria-live="polite"></div>
-      <p class="check-line" id="scan-check" data-level="pending">Checking…</p>
-      <p class="meta" id="qr-meta"></p>
-      <p class="error" id="qr-error" role="alert" hidden></p>
-      <div class="actions">
-        <button class="btn" type="button" id="download-png">Download PNG</button>
-        <button class="btn ghost" type="button" id="download-svg">Download SVG</button>
+    <div class="studio-stage">
+      <div class="mode-only stage-code" data-for="code">
+        <div class="preview-frame" id="preview" aria-live="polite"></div>
+        <p class="check-line" id="scan-check" data-level="pending">Checking…</p>
+        <p class="meta" id="qr-meta"></p>
+        <p class="error" id="qr-error" role="alert" hidden></p>
+        <div class="actions">
+          <button class="btn" type="button" id="download-png">Download PNG</button>
+          <button class="btn ghost" type="button" id="download-svg">SVG</button>
+        </div>
+        <label class="field size-pick">Size
+          <select id="png-size">
+            <option value="512">512 px</option>
+            <option value="1024" selected>1024 px</option>
+            <option value="2048">2048 px (print)</option>
+          </select>
+        </label>
       </div>
-      <label class="field inline">PNG size
-        <select id="png-size">
-          <option value="512">512 px</option>
-          <option value="1024" selected>1024 px</option>
-          <option value="2048">2048 px (print)</option>
-        </select>
-      </label>
+
+      <div class="mode-only stage-poster" data-for="poster" hidden>
+        <div class="poster-preview" id="poster-preview" aria-live="polite"></div>
+        <p class="check-line" id="poster-check" data-level="pending">Checking…</p>
+        <label class="field size-pick">Size
+          <select id="poster-size">
+            <optgroup label="Print (PDF)">
+              <option value="a4">A4 poster · 210 × 297 mm</option>
+              <option value="letter">US Letter · 8.5 × 11 in</option>
+              <option value="a5">A5 flyer · 148 × 210 mm</option>
+              <option value="a6">A6 postcard · 105 × 148 mm</option>
+              <option value="card">Card · 85 × 55 mm</option>
+              <option value="sticker">Sticker · 60 × 60 mm (POS, counter)</option>
+            </optgroup>
+            <optgroup label="Image (PNG)">
+              <option value="phone">For your phone · 1080 px</option>
+              <option value="print-png">High resolution · 3300 px</option>
+            </optgroup>
+          </select>
+        </label>
+        <div class="actions">
+          <button class="btn" type="button" id="poster-download">Download PDF</button>
+        </div>
+      </div>
     </div>
   </section>
-  <!-- tool:end -->
-
-  <h2 class="poster-head" id="poster">Put it on a poster</h2>
-  <p class="poster-intro">Your code is already on every design. Pick one, change the words, and download a print-ready
-    PDF in A4, US Letter or A5. Free, no watermark.</p>
-  <!-- poster:begin -->
-  <div class="panel poster" id="poster-studio">
-    <div class="poster-side">
-      <p class="poster-label">1. Pick a design</p>
-      <div class="design-grid" id="poster-designs" role="group" aria-label="Poster design"></div>
-      <p class="poster-label">2. Choose the colours</p>
-      <div class="swatches" id="poster-themes" role="group" aria-label="Colour theme"></div>
-      <p class="poster-label">3. Change the words</p>
-      <div class="poster-fields" id="poster-fields"></div>
-    </div>
-    <div class="poster-stage">
-      <div class="poster-preview" id="poster-preview" aria-live="polite"></div>
-      <p class="check-line" id="poster-check" data-level="pending">Checking…</p>
-      <div class="actions">
-        <button class="btn" type="button" id="poster-pdf">Download PDF</button>
-        <button class="btn ghost" type="button" id="poster-png">PNG</button>
-      </div>
-      <label class="field inline">Paper
-        <select id="poster-paper">
-          <option value="a4">A4</option>
-          <option value="letter">US Letter</option>
-          <option value="a5">A5</option>
-        </select>
-      </label>
-    </div>
-  </div>
-  <!-- poster:end -->
+  <!-- studio:end -->
 
   <section class="guide">
     <h2>How to make a contact QR code</h2>

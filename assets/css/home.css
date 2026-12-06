@@ -2,7 +2,7 @@
 
 /* ---------- hero ---------- */
 .hero {
-  position: relative; overflow: hidden; padding: 54px 0 0;
+  position: relative; overflow: hidden; overflow: clip; padding: 54px 0 0;
   background:
     radial-gradient(70% 100% at 8% 0%, color-mix(in srgb, var(--teal) 12%, transparent), transparent 58%),
     radial-gradient(85% 120% at 95% 12%, color-mix(in srgb, var(--amber) 22%, transparent), transparent 62%),
@@ -11,14 +11,21 @@
   border-bottom: 1px solid var(--line);
 }
 .hero .wrap {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 48px; align-items: start;
-  grid-template-areas: "copy maker" "extras maker"; padding-bottom: 54px; position: relative; z-index: 1;
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 18px 48px; align-items: end;
+  grid-template-areas: "copy extras" "studio studio"; padding-bottom: 54px; position: relative; z-index: 1;
 }
-.hero-copy { grid-area: copy; align-self: end; }
-.hero-extras { grid-area: extras; }
-.maker { grid-area: maker; }
-
-.hero h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); line-height: 1.02; letter-spacing: -.04em; margin: 0 0 16px; font-weight: 800; }
+.hero-copy { grid-area: copy; }
+.hero-extras { grid-area: extras; padding-bottom: 22px; }
+.hero-studio { grid-area: studio; margin-top: 10px; scroll-margin-top: 80px; }
+.hero-studio .panel {
+  border-radius: 28px; padding: 26px;
+  box-shadow:
+    var(--shadow-lg), 0 0 0 6px color-mix(in srgb, var(--teal) 10%, transparent),
+    -40px 50px 110px -50px color-mix(in srgb, var(--teal-bright) 55%, transparent),
+    50px -20px 110px -60px color-mix(in srgb, var(--amber) 60%, transparent);
+}
+.studio-foot { margin: 14px 0 0; text-align: center; font-size: .82rem; color: var(--faint); }
+.hero h1 { font-size: clamp(2.2rem, 4.8vw, 3.6rem); line-height: 1.02; letter-spacing: -.04em; margin: 0 0 16px; font-weight: 800; }
 .hero h1 .grad {
   background: linear-gradient(100deg, var(--teal-bright), var(--amber));
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -30,7 +37,9 @@
 .platforms { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .86rem; color: var(--faint); }
 .platforms b { color: var(--ink); font-weight: 700; margin-right: 4px; }
 @media (max-width: 900px) {
-  .hero .wrap { grid-template-columns: 1fr; grid-template-areas: "copy" "maker" "extras"; gap: 24px; text-align: center; padding-bottom: 40px }
+  .hero .wrap { grid-template-columns: 1fr; grid-template-areas: "copy" "studio" "extras"; gap: 20px; text-align: center; padding-bottom: 40px }
+  .hero-studio { text-align: left; }
+  .hero-extras { padding-bottom: 0; }
   .lede { margin-inline: auto }
   .hero .pills, .platforms { justify-content: center }
 }
@@ -38,7 +47,7 @@
 
 /* hero background: poster designs scattered behind the content. home.js shuffles which poster lands in which
    slot and tilts each one at random; without JS the slot defaults below still look deliberate. */
-.hero-posters { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero-posters { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: clip; }
 .hero-posters img {
   position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; opacity: var(--o, .5);
   border-radius: 14px; filter: blur(var(--blur, 2.5px)) saturate(.9);
@@ -70,55 +79,6 @@
   .hero-posters img { --o: .4; }
 }
 
-/* hero maker: the live QR generator card. Form controls come from app.css. */
-.maker {
-  text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 22px 22px 16px;
-  box-shadow:
-    var(--shadow-lg), 0 0 0 6px color-mix(in srgb, var(--teal) 10%, transparent),
-    -30px 40px 90px -40px color-mix(in srgb, var(--teal-bright) 55%, transparent),
-    40px -20px 90px -50px color-mix(in srgb, var(--amber) 60%, transparent);
-}
-.maker-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-.maker-head h2 { margin: 0; font-size: 1.3rem; letter-spacing: -.02em; font-weight: 800; }
-.maker-head h2 span {
-  display: inline-block; vertical-align: 3px; margin-left: 6px; padding: 2px 9px; border-radius: 999px;
-  font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; background: var(--teal); color: var(--on-accent);
-}
-.maker .types { margin-bottom: 14px; gap: 6px; }
-.maker .types span { padding: 7px 13px; font-size: .88rem; }
-.maker .field { margin-bottom: 12px; }
-.maker-out { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 4px; }
-.maker .preview-frame { width: 100%; border-radius: 16px; box-shadow: var(--shadow-sm); }
-.maker .check-line { margin: 0 0 2px; }
-.maker .meta { margin: 0 0 12px; font-size: .78rem; }
-.maker .actions { gap: 8px; }
-.maker .actions .btn { padding: 11px 18px; font-size: .92rem; }
-.maker .field.inline { margin-top: 10px; font-size: .82rem; white-space: nowrap; }
-.maker .field.inline select { padding: 6px 10px; font-size: .88rem; }
-.maker .style { margin-top: 16px; padding-top: 12px; }
-.maker .style summary { margin-bottom: 0; font-size: .92rem; }
-.maker .style[open] summary { margin-bottom: 12px; }
-.maker-poster {
-  display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 16px; border-radius: 16px;
-  text-decoration: none; font-weight: 800; color: var(--ink);
-  background: linear-gradient(100deg, color-mix(in srgb, var(--amber) 16%, var(--card)), color-mix(in srgb, var(--teal) 14%, var(--card)));
-  border: 1px solid color-mix(in srgb, var(--amber) 30%, var(--line));
-  transition: transform .15s, box-shadow .15s;
-}
-.maker-poster:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
-.maker-poster span { font-size: 1.2rem; }
-.maker-poster b { margin-left: auto; color: var(--teal); }
-#posters .panel { margin-top: 26px; }
-.maker-foot { margin: 12px 0 0; font-size: .8rem; color: var(--faint); }
-@media (max-width: 900px) { .maker { max-width: 560px; width: 100%; margin-inline: auto } }
-@media (max-width: 560px) {
-  .maker { padding: 18px 16px 14px; }
-  .maker-out { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .maker .preview-frame { width: min(240px, 100%); }
-  .maker .actions { justify-content: center; }
-  .maker .field.inline { justify-content: center; }
-}
-
 /* ---------- features ---------- */
 .bento { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(258px, 1fr)); }
 .bento .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
@@ -148,13 +108,25 @@
 .device.tall { grid-column: span 2; }
 @media (max-width: 860px) { .device.tall { grid-column: span 1 } }
 
-/* ---------- screenshot rail ---------- */
+/* ---------- screenshot rail + poster marquee ---------- */
 .rail { display: flex; gap: 18px; overflow-x: auto; padding: 4px 22px 26px; scroll-snap-type: x mandatory; }
 .rail::-webkit-scrollbar { height: 8px; }
 .rail::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
 .rail figure { margin: 0; flex: 0 0 auto; width: 236px; scroll-snap-align: center; }
 .rail figure img { border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
 .rail figcaption { margin-top: 11px; text-align: center; font-size: .85rem; color: var(--faint); }
+
+
+.marquee {
+  overflow: hidden; padding: 6px 0 4px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.marquee .track { display: flex; align-items: center; gap: 18px; width: max-content; animation: slide 46s linear infinite; }
+.marquee img { width: 196px; border-radius: 14px; box-shadow: var(--shadow-lg); }
+.marquee:hover .track { animation-play-state: paused; }
+@keyframes slide { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+#posters .actions { margin: 4px 0 30px; }
 
 
 /* ---------- proof ---------- */

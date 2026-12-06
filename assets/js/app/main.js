@@ -1,6 +1,4 @@
-// Entry point for the generator pages: the QR maker, then the poster studio that follows its code.
-import { initCreate } from './create.js?v=2853330039';
-import { initPoster } from './poster.js?v=2853330039';
+// Entry point for the generator pages: the studio (QR code and poster from the same content).
+import { initStudio } from './studio.js?v=c61ab3e3bd';
 
-initCreate();
-initPoster();
+initStudio();

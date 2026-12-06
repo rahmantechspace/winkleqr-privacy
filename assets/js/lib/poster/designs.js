@@ -1,7 +1,7 @@
 // Poster designs: each turns the visitor's words, a colour theme and an encoded QR symbol into one standalone SVG
 // document. Web versions of the apps' poster templates. No DOM access, so every design is unit tested in Node.
 // Everything typed is XML-escaped before it reaches the markup, and colours come only from this file.
-import { toSvg } from '../qr/render.js?v=2853330039';
+import { toSvg } from '../qr/render.js?v=c61ab3e3bd';
 
 const SANS = "-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
 const SERIF = "Georgia, 'Times New Roman', serif";
@@ -412,12 +412,25 @@ export const DESIGNS = [
   },
 ];
 
-/** Paper sizes for the PDF, in PostScript points (1/72 inch). */
+/** Print sizes for the PDF, in PostScript points (1/72 inch). The page turns to match the poster's orientation. */
+const MM = 72 / 25.4;
 export const PAPER = Object.freeze({
-  a4: { name: 'A4', width: 595.28, height: 841.89 },
+  a4: { name: 'A4', width: 210 * MM, height: 297 * MM },
   letter: { name: 'US Letter', width: 612, height: 792 },
-  a5: { name: 'A5', width: 419.53, height: 595.28 },
+  a5: { name: 'A5', width: 148 * MM, height: 210 * MM },
+  a6: { name: 'A6', width: 105 * MM, height: 148 * MM },
+  card: { name: 'card', width: 55 * MM, height: 85 * MM },
+  sticker: { name: 'sticker', width: 60 * MM, height: 60 * MM },
 });
+
+/** The page for a design: the paper turned to the design's orientation, with a margin that suits its size. */
+export function pageFor(design, paper) {
+  const portrait = design.height >= design.width;
+  const [short, long] = [Math.min(paper.width, paper.height), Math.max(paper.width, paper.height)];
+  const width = portrait ? short : long;
+  const height = portrait ? long : short;
+  return { name: paper.name, width, height, margin: Math.min(28, short * 0.05) };
+}
 
 /** Field values with each design's defaults filled in and every value trimmed to its limit. */
 export function fieldValues(design, values = {}) {
