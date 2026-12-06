@@ -15,6 +15,7 @@
   /* Phones: the content, then the switch, preview and download, then the style or poster options. */
   .studio { display: flex; flex-direction: column; gap: 0; }
   .studio-form { display: contents; }
+  .studio > *, .studio-form > * { align-self: stretch; }
   .studio-stage { order: 1; margin: 6px 0 18px; }
   .studio-form > .studio-options { order: 2; }
 }

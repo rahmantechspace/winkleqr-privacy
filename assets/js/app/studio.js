@@ -1,9 +1,9 @@
 // The studio: one form, one preview. Type what goes in the code (create.js), pick a look, either "Just the code" or
 // a poster design (poster.js), and download it. This file shows the options and download that suit the look.
 // Links with data-open-mode="poster" (or a #poster address) open it on a poster.
-import { initCreate } from './create.js?v=c61ab3e3bd';
-import { initPoster } from './poster.js?v=c61ab3e3bd';
-import { $, $$ } from '../lib/dom.js?v=c61ab3e3bd';
+import { initCreate } from './create.js?v=397f34e122';
+import { initPoster } from './poster.js?v=397f34e122';
+import { $, $$ } from '../lib/dom.js?v=397f34e122';
 
 export function initStudio() {
   const studio = $('#panel-create');
