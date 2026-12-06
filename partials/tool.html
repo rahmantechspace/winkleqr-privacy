@@ -1,10 +1,5 @@
-<div class="tabs" role="tablist" aria-label="Mode">
-  <button type="button" role="tab" id="tab-create" aria-controls="panel-create" aria-selected="true" data-tab="create">Create</button>
-  <button type="button" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="false" data-tab="scan" tabindex="-1">Scan</button>
-</div>
-
 <!-- ============================== CREATE ============================== -->
-<section id="panel-create" role="tabpanel" aria-labelledby="tab-create" class="panel create">
+<section id="panel-create" class="panel create" aria-label="QR code maker">
   <div class="create-form">
     <fieldset class="types">
       <legend class="visually-hidden">What goes in the code</legend>
@@ -104,32 +99,5 @@
         <option value="2048">2048 px (print)</option>
       </select>
     </label>
-  </div>
-</section>
-
-<!-- ============================== SCAN ============================== -->
-<section id="panel-scan" role="tabpanel" aria-labelledby="tab-scan" class="panel scan" hidden>
-  <div class="scan-source">
-    <div class="viewfinder" id="viewfinder">
-      <video id="camera" playsinline muted></video>
-      <div class="viewfinder-idle" id="viewfinder-idle">
-        <span class="em">📷</span>
-        <p>Your camera stays on this device. Frames are read here and never uploaded.</p>
-      </div>
-    </div>
-    <div class="actions">
-      <button class="btn" type="button" id="camera-toggle">Start camera</button>
-      <label class="btn ghost file-btn">Read a picture
-        <input type="file" id="image-input" accept="image/*" class="visually-hidden">
-      </label>
-    </div>
-    <p class="hint">Tip: you can also paste a screenshot here with Ctrl+V or ⌘V.</p>
-    <p class="error" id="scan-error" role="alert" hidden></p>
-  </div>
-  <div class="scan-result" id="scan-result" aria-live="polite">
-    <div class="empty">
-      <h2>Point at a code</h2>
-      <p>Links show their real domain before you open them, so a lookalike stands out. Nothing opens until you tap.</p>
-    </div>
   </div>
 </section>

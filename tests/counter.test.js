@@ -85,6 +85,6 @@ test('pages get the security headers GitHub Pages cannot set, and keep their own
   assert.match(page.headers.get('Strict-Transport-Security'), /max-age=31536000/);
   assert.equal(page.headers.get('X-Frame-Options'), 'DENY');
   assert.equal(page.headers.get('Cross-Origin-Opener-Policy'), 'same-origin');
-  assert.match(page.headers.get('Permissions-Policy'), /camera=\(self\)/);
+  assert.match(page.headers.get('Permissions-Policy'), /camera=\(\)/);
   assert.equal(await page.text(), '<p>hi</p>');
 });

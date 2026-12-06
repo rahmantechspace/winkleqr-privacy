@@ -1,10 +1,10 @@
 // Create panel: form -> payload text -> QR matrix -> live SVG preview, scan check, and downloads.
-import { encodeText, QrCapacityError } from '../lib/qr/encoder.js';
-import { toSvg, toPngBlob } from '../lib/qr/render.js';
-import { createDetector, detectInImage } from '../lib/qr/detect.js';
-import * as payload from '../lib/payload/encode.js';
-import { scanability } from '../lib/color.js';
-import { $, $$, announce, debounce, downloadBlob } from '../lib/dom.js';
+import { encodeText, QrCapacityError } from '../lib/qr/encoder.js?v=2853330039';
+import { toSvg, toPngBlob } from '../lib/qr/render.js?v=2853330039';
+import { createDetector, detectInImage } from '../lib/qr/detect.js?v=2853330039';
+import * as payload from '../lib/payload/encode.js?v=2853330039';
+import { scanability } from '../lib/color.js?v=2853330039';
+import { $, $$, announce, debounce, downloadBlob } from '../lib/dom.js?v=2853330039';
 
 /** Turns the visible form into the text that goes into the code. Empty string means "nothing to encode yet". */
 function readPayload(form) {
@@ -35,6 +35,18 @@ function readStyle(form) {
 }
 
 const FILE_NAMES = { url: 'link', text: 'text', wifi: 'wifi', contact: 'contact' };
+
+// Other panels (the poster studio) follow the current code: each listener gets { qr, style, text, type } or null.
+const listeners = new Set();
+let latest = null;
+export function onCodeChange(listener) {
+  listeners.add(listener);
+  listener(latest);
+}
+function publish(state) {
+  latest = state;
+  for (const listener of listeners) listener(state);
+}
 
 export function initCreate() {
   const panel = $('#panel-create');
@@ -106,6 +118,7 @@ export function initCreate() {
       meta.textContent = '';
       setCheck('pending', 'Fill in the form to make a code.');
       buttons.forEach((b) => { b.disabled = true; });
+      publish(null);
       return;
     }
     try {
@@ -119,12 +132,14 @@ export function initCreate() {
       meta.textContent = `Version ${qr.version} · ${qr.size}×${qr.size} modules · level ${qr.ecc} · ${bytes} byte${bytes === 1 ? '' : 's'}`;
       buttons.forEach((b) => { b.disabled = false; });
       verify(current);
+      publish({ ...current, type: form.elements.type.value });
     } catch (e) {
       current = null;
       preview.replaceChildren();
       meta.textContent = '';
       buttons.forEach((b) => { b.disabled = true; });
       setCheck('bad', 'Nothing to download yet.');
+      publish(null);
       error.textContent = e instanceof QrCapacityError ? e.message : 'Something went wrong making this code.';
       error.hidden = false;
     }

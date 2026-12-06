@@ -1,0 +1,25 @@
+<div class="panel poster" id="poster-studio">
+  <div class="poster-side">
+    <p class="poster-label">1. Pick a design</p>
+    <div class="design-grid" id="poster-designs" role="group" aria-label="Poster design"></div>
+    <p class="poster-label">2. Choose the colours</p>
+    <div class="swatches" id="poster-themes" role="group" aria-label="Colour theme"></div>
+    <p class="poster-label">3. Change the words</p>
+    <div class="poster-fields" id="poster-fields"></div>
+  </div>
+  <div class="poster-stage">
+    <div class="poster-preview" id="poster-preview" aria-live="polite"></div>
+    <p class="check-line" id="poster-check" data-level="pending">Checking…</p>
+    <div class="actions">
+      <button class="btn" type="button" id="poster-pdf">Download PDF</button>
+      <button class="btn ghost" type="button" id="poster-png">PNG</button>
+    </div>
+    <label class="field inline">Paper
+      <select id="poster-paper">
+        <option value="a4">A4</option>
+        <option value="letter">US Letter</option>
+        <option value="a5">A5</option>
+      </select>
+    </label>
+  </div>
+</div>

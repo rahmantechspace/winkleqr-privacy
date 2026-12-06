@@ -4,32 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Nothing on this page can make a network request: connect-src 'none' is enforced by the browser. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Wi-Fi QR Code Generator: Free, Private, No Sign-up | Winkle QR</title>
 <meta name="description" content="Let guests join your Wi-Fi by scanning a code. Free Wi-Fi QR code generator for WPA, WPA3 and open networks. Your password never leaves your device.">
 <link rel="canonical" href="https://winkleqr.com/wifi-qr-code-generator/">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../assets/css/tokens.css">
-<link rel="stylesheet" href="../assets/css/base.css">
-<link rel="stylesheet" href="../assets/css/layout.css">
-<link rel="stylesheet" href="../assets/css/components.css">
-<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=2853330039">
+<link rel="stylesheet" href="../assets/css/base.css?v=2853330039">
+<link rel="stylesheet" href="../assets/css/layout.css?v=2853330039">
+<link rel="stylesheet" href="../assets/css/components.css?v=2853330039">
+<link rel="stylesheet" href="../assets/css/app.css?v=2853330039">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://winkleqr.com/wifi-qr-code-generator/">
 <meta property="og:title" content="Wi-Fi QR code generator: your password never leaves your device">
 <meta property="og:description" content="Guests scan and join. Free, no sign-up, no watermark, and the code is made entirely in your browser.">
 <meta property="og:image" content="https://winkleqr.com/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Winkle QR Wi-Fi QR code generator","url":"https://winkleqr.com/wifi-qr-code-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["QR codes for links, text, Wi-Fi and contacts","Custom colours, rounded dots and corners","PNG up to 2048 px and SVG downloads","Static codes that never expire","Camera and image QR scanner","Runs entirely in the browser; nothing is uploaded"],"publisher":{"@type":"Organization","name":"Winkle QR","url":"https://winkleqr.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Winkle QR Wi-Fi QR code generator","url":"https://winkleqr.com/wifi-qr-code-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["QR codes for links, text, Wi-Fi and contacts","Custom colours, rounded dots and corners","PNG up to 2048 px and SVG downloads","Static codes that never expire","Printable poster designs with print-ready PDF (A4, US Letter, A5)","Runs entirely in the browser; nothing is uploaded"],"publisher":{"@type":"Organization","name":"Winkle QR","url":"https://winkleqr.com/"}}</script>
 <!-- faq-schema:begin: generated from this page's FAQ by `npm run build` -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe to put my Wi-Fi password in a QR code?","acceptedAnswer":{"@type":"Answer","text":"The code holds the password in readable form, just like a card with the password written on it, so show it where you would show the password. This page never sees it: the code is made on your device and nothing is uploaded."}},{"@type":"Question","name":"Does a Wi-Fi QR code work on iPhone and Android?","acceptedAnswer":{"@type":"Answer","text":"Yes. The iPhone Camera app and Android cameras (Android 10 and newer, and most earlier phones with a scanner app) read Wi-Fi codes and offer to join the network."}},{"@type":"Question","name":"What if I change my Wi-Fi password?","acceptedAnswer":{"@type":"Answer","text":"Make a new code. The old one keeps the old password inside it, so it stops working when the password changes. That is also a quick way to cut off old guests."}},{"@type":"Question","name":"Can I make a code for a hidden network?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tick Hidden network so phones know to look for it even though it is not broadcast."}},{"@type":"Question","name":"Does the code expire?","acceptedAnswer":{"@type":"Answer","text":"No. Everything the phone needs is inside the code itself, so it works for as long as the network name and password stay the same."}}]}</script>
 <!-- faq-schema:end -->
-<script src="../assets/js/theme-init.js"></script>
-<script type="module" src="../assets/js/theme-toggle.js"></script>
-<script type="module" src="../assets/js/app/main.js"></script>
+<script src="../assets/js/theme-init.js?v=2853330039"></script>
+<script type="module" src="../assets/js/theme-toggle.js?v=2853330039"></script>
+<script type="module" src="../assets/js/scatter.js?v=2853330039"></script>
+<script type="module" src="../assets/js/app/main.js?v=2853330039"></script>
 </head>
 <body data-qr-type="wifi">
+<div class="bg-posters fixed" aria-hidden="true" data-scatter="6"></div>
 
 <div class="bar">
   <div class="wrap">
@@ -50,13 +52,8 @@
   </header>
 
   <!-- tool:begin: generated from partials/tool.html by `npm run build`; edit the partial, not this block -->
-  <div class="tabs" role="tablist" aria-label="Mode">
-    <button type="button" role="tab" id="tab-create" aria-controls="panel-create" aria-selected="true" data-tab="create">Create</button>
-    <button type="button" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="false" data-tab="scan" tabindex="-1">Scan</button>
-  </div>
-
   <!-- ============================== CREATE ============================== -->
-  <section id="panel-create" role="tabpanel" aria-labelledby="tab-create" class="panel create">
+  <section id="panel-create" class="panel create" aria-label="QR code maker">
     <div class="create-form">
       <fieldset class="types">
         <legend class="visually-hidden">What goes in the code</legend>
@@ -158,34 +155,38 @@
       </label>
     </div>
   </section>
-
-  <!-- ============================== SCAN ============================== -->
-  <section id="panel-scan" role="tabpanel" aria-labelledby="tab-scan" class="panel scan" hidden>
-    <div class="scan-source">
-      <div class="viewfinder" id="viewfinder">
-        <video id="camera" playsinline muted></video>
-        <div class="viewfinder-idle" id="viewfinder-idle">
-          <span class="em">📷</span>
-          <p>Your camera stays on this device. Frames are read here and never uploaded.</p>
-        </div>
-      </div>
-      <div class="actions">
-        <button class="btn" type="button" id="camera-toggle">Start camera</button>
-        <label class="btn ghost file-btn">Read a picture
-          <input type="file" id="image-input" accept="image/*" class="visually-hidden">
-        </label>
-      </div>
-      <p class="hint">Tip: you can also paste a screenshot here with Ctrl+V or ⌘V.</p>
-      <p class="error" id="scan-error" role="alert" hidden></p>
-    </div>
-    <div class="scan-result" id="scan-result" aria-live="polite">
-      <div class="empty">
-        <h2>Point at a code</h2>
-        <p>Links show their real domain before you open them, so a lookalike stands out. Nothing opens until you tap.</p>
-      </div>
-    </div>
-  </section>
   <!-- tool:end -->
+
+  <h2 class="poster-head" id="poster">Put it on a poster</h2>
+  <p class="poster-intro">Your code is already on every design. Pick one, change the words, and download a print-ready
+    PDF in A4, US Letter or A5. Free, no watermark.</p>
+  <!-- poster:begin -->
+  <div class="panel poster" id="poster-studio">
+    <div class="poster-side">
+      <p class="poster-label">1. Pick a design</p>
+      <div class="design-grid" id="poster-designs" role="group" aria-label="Poster design"></div>
+      <p class="poster-label">2. Choose the colours</p>
+      <div class="swatches" id="poster-themes" role="group" aria-label="Colour theme"></div>
+      <p class="poster-label">3. Change the words</p>
+      <div class="poster-fields" id="poster-fields"></div>
+    </div>
+    <div class="poster-stage">
+      <div class="poster-preview" id="poster-preview" aria-live="polite"></div>
+      <p class="check-line" id="poster-check" data-level="pending">Checking…</p>
+      <div class="actions">
+        <button class="btn" type="button" id="poster-pdf">Download PDF</button>
+        <button class="btn ghost" type="button" id="poster-png">PNG</button>
+      </div>
+      <label class="field inline">Paper
+        <select id="poster-paper">
+          <option value="a4">A4</option>
+          <option value="letter">US Letter</option>
+          <option value="a5">A5</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <!-- poster:end -->
 
   <section class="guide">
     <h2>How to make a Wi-Fi QR code</h2>

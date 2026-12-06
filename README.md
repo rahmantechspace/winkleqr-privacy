@@ -1,7 +1,8 @@
 # winkleqr.com
 
 The website for [Winkle QR](https://winkleqr.com): the landing page, the privacy policy, and a free QR code
-maker and scanner that runs entirely in the browser. Served by GitHub Pages from `main`.
+maker and poster maker that runs entirely in the browser. The site (like the apps) only makes codes: phone
+cameras read QR codes natively, so there is no scanner. Served by GitHub Pages from `main`.
 
 ## Why it costs nothing to run
 
@@ -16,8 +17,11 @@ what is in the repo is exactly what is served, and pages load with zero framewor
 
 - **QR encoding** is our own implementation of ISO/IEC 18004 (`assets/js/lib/qr/encoder.js`), cross-checked
   against ZXing.
-- **QR reading** uses the browser's built-in `BarcodeDetector` (Chrome, Edge, Samsung Internet). Where it is
-  missing, the Scan tab says so; Create works in every modern browser.
+- **Scan check**: before download, codes and posters are read back with the browser's built-in `BarcodeDetector`
+  (Chrome, Edge, Samsung Internet) to prove they scan. Where it is missing the check falls back to a contrast check.
+- **Posters** (`assets/js/lib/poster/designs.js`): 12 designs x 3 colour themes, each a pure function to SVG with
+  every typed value XML-escaped. Downloads are rasterised on a canvas; PDFs come from `assets/js/lib/pdf.js`, a
+  tiny one-page JPEG-in-PDF writer (A4, US Letter, A5).
 - **Payload formats** (Wi-Fi, vCard, links) are ports of the Android app's `PayloadEncoder.kt` and
   `PayloadParser.kt`, so web and app produce identical codes. Keep them in step.
 
@@ -25,10 +29,10 @@ what is in the repo is exactly what is served, and pages load with zero framewor
 
 ```
 index.html              landing page
-app/index.html          the QR code generator and scanner (targets "free QR code generator")
+app/index.html          the QR code generator and poster studio (targets "free QR code generator")
 wifi-qr-code-generator/ the same tool opening on Wi-Fi (<body data-qr-type="wifi">), with its own copy and FAQ
 contact-qr-code-generator/  the same, for contact (vCard) codes
-privacy/index.html      privacy policy (keep in step with PRIVACY.md in the app repo)
+privacy/index.html      privacy policy with Website / Android / iPhone tabs (keep in step with both app repos)
 partials/               the tool and footer markup, copied into pages by `npm run build`
 robots.txt, sitemap.xml list every page; add new pages to the sitemap (a test checks)
 assets/css/
@@ -41,13 +45,19 @@ assets/js/
   theme-init.js         sets the theme before first paint (classic script on purpose)
   theme-toggle.js       the light/dark button
   home.js               landing page demo code
-  app/                  web app UI: main (tabs), create, scan, result
+  app/                  web app UI: main, create (QR maker), poster (poster studio)
+  scatter.js            blurred poster designs in the page margins
+  policy-tabs.js        Website / Android / iPhone tabs on the privacy page
   lib/                  no UI: qr/ (encoder, render, detect), payload/ (encode, parse), color, dom
 img/                    screenshots, posters, device shots
 tests/                  unit tests + ZXing cross-check
 ```
 
-Rules of thumb: `lib/` never touches page structure, so it is unit tested in Node; scanned or typed text is only
+Every CSS/JS link and every relative `import` carries `?v=<hash of all CSS and JS>`, written by `npm run build`, so
+after a deploy no browser mixes fresh files with stale cached ones. Run the build after any CSS/JS change; a test
+fails if you forget.
+
+Rules of thumb: `lib/` never touches page structure, so it is unit tested in Node; typed text is only
 ever inserted with `textContent`; no inline `<script>` or `style=""` (the CSP forbids them).
 
 ## Develop
@@ -58,8 +68,8 @@ FAQ. Edit the partial or the FAQ, run the build, commit both. `npm test` fails i
 every page's title, description, canonical URL, share image, single h1 and image sizes.
 
 ```sh
-npm start                 # serves on http://localhost:8080 (ES modules need http, not file://)
-npm run build             # refill partials and FAQ structured data in every page
+npm start                 # serves on http://localhost:8080 with caching off (ES modules need http, not file://)
+npm run build             # refill partials, FAQ structured data and ?v= asset versions
 npm test                  # unit tests, Node 20+
 npm run test:zxing        # encodes ~570 codes, has ZXing decode each and compare module-for-module
 ```

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { relative } from 'node:path';
-import { htmlPages, render, root } from '../scripts/build.mjs';
+import { htmlPages, render, root, scriptFiles, versionImports } from '../scripts/build.mjs';
 
 const pages = htmlPages();
 
@@ -10,6 +10,20 @@ test('every page is in step with the partials (run `npm run build`)', () => {
   for (const page of pages) {
     const html = readFileSync(page, 'utf8');
     assert.equal(html, render(html), `${relative(root, page)} is out of date`);
+  }
+});
+
+test('every script tags its imports with the current asset version (run `npm run build`)', () => {
+  for (const file of scriptFiles()) {
+    const js = readFileSync(file, 'utf8');
+    assert.equal(js, versionImports(js), `${relative(root, file)} is out of date`);
+  }
+});
+
+test('no page offers scanning: the site only makes codes', () => {
+  for (const page of pages) {
+    const html = readFileSync(page, 'utf8');
+    assert.doesNotMatch(html, /panel-scan|#scan"|Scan a code|getUserMedia/, relative(root, page));
   }
 });
 

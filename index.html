@@ -4,25 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Free QR Code Scanner &amp; Generator, No Ads | Winkle QR</title>
-<meta name="description" content="Free QR code scanner and generator for iPhone, Android and the web. No ads, no sign-up, no watermark, codes never expire, and nothing leaves your device.">
+<title>Free QR Code Generator &amp; Poster Maker, No Ads | Winkle QR</title>
+<meta name="description" content="Free QR code generator and poster maker for iPhone, Android and the web. No ads, no sign-up, no watermark, codes never expire, nothing leaves your device.">
 <link rel="icon" href="img/icon.png">
 <link rel="canonical" href="https://winkleqr.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://winkleqr.com/">
-<meta property="og:title" content="Winkle QR: the QR scanner that can't spy on you">
-<meta property="og:description" content="Free on iPhone, Android and the web. No ads, no sign-up, no watermark, and nothing you scan or make leaves your device.">
+<meta property="og:title" content="Winkle QR: the QR code maker that can't spy on you">
+<meta property="og:description" content="Free on iPhone, Android and the web. No ads, no sign-up, no watermark, and nothing you make leaves your device.">
 <meta property="og:image" content="https://winkleqr.com/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://winkleqr.com/#org","name":"Winkle QR","url":"https://winkleqr.com/","logo":"https://winkleqr.com/img/icon.png","email":"support@winkleqr.com"},{"@type":"WebSite","name":"Winkle QR","url":"https://winkleqr.com/","publisher":{"@id":"https://winkleqr.com/#org"}},{"@type":"MobileApplication","name":"Winkle QR","operatingSystem":"iOS, Android","applicationCategory":"UtilitiesApplication","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://winkleqr.com/#org"}}]}</script>
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/layout.css">
-<link rel="stylesheet" href="assets/css/components.css">
-<link rel="stylesheet" href="assets/css/home.css">
-<script src="assets/js/theme-init.js"></script>
-<script type="module" src="assets/js/theme-toggle.js"></script>
-<script type="module" src="assets/js/home.js"></script>
+<link rel="stylesheet" href="assets/css/tokens.css?v=2853330039">
+<link rel="stylesheet" href="assets/css/base.css?v=2853330039">
+<link rel="stylesheet" href="assets/css/layout.css?v=2853330039">
+<link rel="stylesheet" href="assets/css/components.css?v=2853330039">
+<link rel="stylesheet" href="assets/css/app.css?v=2853330039">
+<link rel="stylesheet" href="assets/css/home.css?v=2853330039">
+<script src="assets/js/theme-init.js?v=2853330039"></script>
+<script type="module" src="assets/js/theme-toggle.js?v=2853330039"></script>
+<script type="module" src="assets/js/home.js?v=2853330039"></script>
+<script type="module" src="assets/js/scatter.js?v=2853330039"></script>
 </head>
 <body>
 
@@ -30,10 +32,10 @@
   <div class="wrap">
     <a class="brand" href="./"><img src="img/icon.png" alt="" width="192" height="192"><b>Winkle QR</b></a>
     <nav aria-label="Main">
+      <a class="keep cta-link" href="#make">Create a QR</a>
+      <a href="#posters">Posters</a>
       <a href="#features">Features</a>
       <a href="#devices">Foldables</a>
-      <a href="#posters">Posters</a>
-      <a class="keep cta-link" href="app/#create">Create a QR</a>
       <a class="keep" href="privacy/">Privacy</a>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">🌙</button>
     </nav>
@@ -42,14 +44,140 @@
 
 <main>
 <header class="hero">
+  <div class="hero-posters" aria-hidden="true" data-shuffle>
+    <img src="img/posters/SOCIAL_FOLLOW_SUNSET.png" alt="" width="420" height="420" decoding="async">
+    <img src="img/posters/BIZ_CARD_BRAND.png" alt="" width="420" height="420" decoding="async">
+    <img src="img/posters/FUN_SCAN_HERE_CITRUS.png" alt="" width="336" height="420" decoding="async">
+    <img src="img/posters/MENU_BISTRO_PAPER.png" alt="" width="297" height="420" decoding="async">
+    <img src="img/posters/WIFI_GUEST_MINT.png" alt="" width="297" height="420" decoding="async">
+    <img src="img/posters/EVENT_WEDDING_BLUSH.png" alt="" width="297" height="420" decoding="async">
+  </div>
   <div class="wrap">
-    <div>
+    <div class="hero-copy">
       <span class="badge"><i>100% free</i> iPhone, Android and web</span>
-      <h1>The free QR scanner and generator that <span class="grad">can't</span> spy on you.</h1>
+      <h1>The free QR code maker that <span class="grad">can't</span> spy on you.</h1>
       <p class="lede">
         <b>No ads. No sign-up. No watermark.</b> Codes that never expire, styled your way, on designer posters you can
-        print. Winkle QR has no way to go online at all, so nothing you scan or make ever leaves your device.
+        print. Everything is made right here on your device, so nothing you type is ever uploaded.
       </p>
+    </div>
+
+    <div class="maker" id="make">
+      <div class="maker-head">
+        <h2>Make your QR code <span>free</span></h2>
+      </div>
+      <!-- Same control names and ids as the Create panel in partials/tool.html, so app/create.js drives both. -->
+      <section id="panel-create" class="maker-body" aria-label="QR code maker">
+        <fieldset class="types">
+          <legend class="visually-hidden">What goes in the code</legend>
+          <label><input type="radio" name="type" value="url" checked><span>🔗 Link</span></label>
+          <label><input type="radio" name="type" value="text"><span>📝 Text</span></label>
+          <label><input type="radio" name="type" value="wifi"><span>📶 Wi-Fi</span></label>
+          <label><input type="radio" name="type" value="contact"><span>👤 Contact</span></label>
+        </fieldset>
+
+        <div class="fields" data-fields="url">
+          <label class="field">Paste your link
+            <input name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.com" value="https://winkleqr.com" data-demo-value>
+          </label>
+        </div>
+        <div class="fields" data-fields="text" hidden>
+          <label class="field">Text
+            <textarea name="text" rows="3" placeholder="Anything you like"></textarea>
+          </label>
+        </div>
+        <div class="fields" data-fields="wifi" hidden>
+          <div class="row">
+            <label class="field">Network name (SSID)
+              <input name="ssid" type="text" autocomplete="off" spellcheck="false" placeholder="Home Wi-Fi">
+            </label>
+            <label class="field">Password
+              <input name="password" type="text" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+          <div class="row">
+            <label class="field">Security
+              <select name="security">
+                <option value="WPA">WPA / WPA2</option>
+                <option value="WPA3">WPA3</option>
+                <option value="WEP">WEP</option>
+                <option value="OPEN">None (open)</option>
+              </select>
+            </label>
+            <label class="check"><input name="hidden" type="checkbox"> Hidden network</label>
+          </div>
+        </div>
+        <div class="fields" data-fields="contact" hidden>
+          <label class="field">Name
+            <input name="name" type="text" autocomplete="off" placeholder="Ada Lovelace">
+          </label>
+          <div class="row">
+            <label class="field">Phone
+              <input name="phone" type="tel" autocomplete="off" placeholder="+44 20 7946 0000">
+            </label>
+            <label class="field">Email
+              <input name="email" type="email" autocomplete="off" placeholder="ada@example.com">
+            </label>
+          </div>
+        </div>
+
+        <div class="maker-out">
+          <div class="preview-frame" id="preview" aria-live="polite"></div>
+          <div class="maker-side">
+            <p class="check-line" id="scan-check" data-level="pending">Checking…</p>
+            <p class="meta" id="qr-meta"></p>
+            <p class="error" id="qr-error" role="alert" hidden></p>
+            <div class="actions">
+              <button class="btn" type="button" id="download-png">Download PNG</button>
+              <button class="btn ghost" type="button" id="download-svg">SVG</button>
+            </div>
+            <label class="field inline">PNG size
+              <select id="png-size">
+                <option value="512">512 px</option>
+                <option value="1024" selected>1024 px</option>
+                <option value="2048">2048 px (print)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <details class="style">
+          <summary>Colours and shape</summary>
+          <div class="row">
+            <label class="field colour">Code colour <input name="dark" type="color" value="#16181c"></label>
+            <label class="field colour">Background <input name="light" type="color" value="#ffffff"></label>
+            <label class="check"><input name="transparent" type="checkbox"> Transparent</label>
+          </div>
+          <div class="row">
+            <label class="field">Dots
+              <select name="shape">
+                <option value="square">Square</option>
+                <option value="rounded">Rounded</option>
+                <option value="dots">Circles</option>
+              </select>
+            </label>
+            <label class="field">Corners
+              <select name="eyes">
+                <option value="square">Square</option>
+                <option value="rounded">Rounded</option>
+              </select>
+            </label>
+            <label class="field">Error correction
+              <select name="ecc">
+                <option value="L">Low (smallest)</option>
+                <option value="M" selected>Medium</option>
+                <option value="Q">High</option>
+                <option value="H">Highest (survives damage)</option>
+              </select>
+            </label>
+          </div>
+        </details>
+      </section>
+      <a class="maker-poster" href="#posters"><span>🖼️</span> Put it on a poster <b>→</b></a>
+      <p class="maker-foot">🔒 Made in your browser. Nothing you type is uploaded.</p>
+    </div>
+
+    <div class="hero-extras">
       <ul class="pills" aria-label="What you get">
         <li class="pill hot">Free forever</li>
         <li class="pill">No ads, ever</li>
@@ -59,49 +187,40 @@
         <li class="pill">Free designer posters</li>
         <li class="pill">Print-ready PDF</li>
       </ul>
-      <div class="actions">
-        <a class="btn" href="app/#create">Create a QR code, free</a>
-        <a class="btn ghost" href="app/#scan">Scan a code</a>
-      </div>
       <ul class="platforms" aria-label="Where it runs">
         <li><b>Web</b> available now</li>
         <li><b>iPhone &amp; iPad</b> coming soon</li>
         <li><b>Android</b> coming soon</li>
       </ul>
     </div>
-    <div class="art">
-      <img class="p1" src="img/posters/WIFI_GUEST_MINT.png" alt="Guest Wi-Fi poster" width="297" height="420">
-      <img class="p2" src="img/posters/FUN_SCAN_HERE_CITRUS.png" alt="Scan here poster" width="336" height="420">
-      <img class="phone" src="img/shots/hero-phone.png" alt="Winkle QR creating a styled QR code with a Scans perfectly badge" width="506" height="900" fetchpriority="high">
-      <img class="p4" src="img/posters/EVENT_WEDDING_BLUSH.png" alt="Wedding poster" width="297" height="420">
-      <img class="p3" src="img/posters/SOCIAL_FOLLOW_SUNSET.png" alt="Follow us poster" width="420" height="420">
-    </div>
   </div>
 </header>
 
-<section class="strip" id="web">
+<section class="strip has-posters" id="web">
+  <div class="bg-posters" aria-hidden="true" data-scatter="4"></div>
   <div class="wrap web-promo">
     <div>
       <p class="eyebrow">No install needed</p>
-      <h2 class="section">Make or scan a code<br>right here in your browser.</h2>
-      <p class="sub">The same privacy promise, on the web. Your browser does all the work, so nothing you type or scan is
-        sent anywhere. The page is locked so it cannot make a network request at all.</p>
+      <h2 class="section">Make it right here<br>in your browser.</h2>
+      <p class="sub">The same privacy promise as the apps. Your browser does all the work, so nothing you type is sent
+        anywhere. The page is locked so it cannot make a network request at all.</p>
       <ul>
         <li><strong>Links, text, Wi-Fi and contacts</strong>, in the same formats as the app</li>
         <li><strong>Colours, rounded dots and corners</strong>, checked to make sure they still scan</li>
         <li><strong>PNG up to 2048 px, or SVG</strong> that stays sharp at any print size</li>
-        <li><strong>Scan with your camera</strong> or from a screenshot, in Chrome, Edge and Samsung Internet</li>
+        <li><strong>Designer posters</strong> with your words, as a print-ready PDF in A4, US Letter or A5</li>
       </ul>
       <div class="actions">
-        <a class="btn" href="app/#create">Create a QR code</a>
-        <a class="btn ghost" href="app/#scan">Scan a code</a>
+        <a class="btn" href="#make">Create a QR code</a>
+        <a class="btn ghost" href="#posters">Make a poster</a>
       </div>
     </div>
-    <div class="demo" data-demo-qr="https://winkleqr.com/app/" role="img" aria-label="QR code that opens the Winkle QR web app"></div>
+    <div class="demo" data-demo-qr="https://winkleqr.com/" role="img" aria-label="QR code that opens winkleqr.com"></div>
   </div>
 </section>
 
-<section class="strip ink">
+<section class="strip ink has-posters">
+  <div class="bg-posters" aria-hidden="true" data-scatter="4"></div>
   <div class="wrap">
     <p class="eyebrow">Why it's different</p>
     <h2 class="section">Most apps ask for trust.<br>This one removed the option.</h2>
@@ -109,7 +228,7 @@
       of it anywhere, because the permission that would allow it was never requested. The build even fails if that
       ever changes.</p>
     <div class="stats">
-      <div class="stat"><b>1</b><span>permission, camera only</span></div>
+      <div class="stat"><b>0</b><span>permissions to snoop with</span></div>
       <div class="stat"><b>0</b><span>trackers, ads, accounts</span></div>
       <div class="stat"><b>13</b><span>poster designs, free</span></div>
       <div class="stat"><b>900+</b><span>automated tests</span></div>
@@ -117,50 +236,61 @@
   </div>
 </section>
 
-<section class="strip" id="posters">
+<section class="strip tint" id="posters">
   <div class="wrap">
-    <p class="eyebrow">Free poster templates</p>
+    <p class="eyebrow">Free poster maker</p>
     <h2 class="section">Print-shop posters,<br>free. Really free.</h2>
-    <p class="sub">13 designer templates, each in 3 colour themes: menus, payments, guest Wi-Fi, weddings, events,
-      socials, shops. Edit the words, then export a vector PDF in A4, Letter or A5, or a print-size image. Every design
-      is checked to scan before you print it. No subscription, no watermark, no "Pro" tier to unlock.</p>
-  </div>
-  <div class="marquee">
-    <div class="track">
-      <img src="img/posters/MENU_BISTRO_PAPER.png" alt="Café menu poster" width="297" height="420" loading="lazy" decoding="async">
-      <img src="img/posters/WIFI_GUEST_MINT.png" alt="Guest Wi-Fi poster" width="297" height="420" loading="lazy" decoding="async">
-      <img src="img/posters/EVENT_WEDDING_BLUSH.png" alt="Wedding poster" width="297" height="420" loading="lazy" decoding="async">
-      <img src="img/posters/SOCIAL_FOLLOW_SUNSET.png" alt="Follow us poster" width="420" height="420" loading="lazy" decoding="async">
-      <img src="img/posters/BIZ_CARD_BRAND.png" alt="Business card poster" width="420" height="420" loading="lazy" decoding="async">
-      <img src="img/posters/FUN_SCAN_HERE_CITRUS.png" alt="Scan here poster" width="336" height="420" loading="lazy" decoding="async">
-      <img src="img/posters/MENU_BISTRO_PAPER.png" alt="" width="297" height="420" loading="lazy" decoding="async">
-      <img src="img/posters/WIFI_GUEST_MINT.png" alt="" width="297" height="420" loading="lazy" decoding="async">
-      <img src="img/posters/EVENT_WEDDING_BLUSH.png" alt="" width="297" height="420" loading="lazy" decoding="async">
-      <img src="img/posters/SOCIAL_FOLLOW_SUNSET.png" alt="" width="420" height="420" loading="lazy" decoding="async">
-      <img src="img/posters/BIZ_CARD_BRAND.png" alt="" width="420" height="420" loading="lazy" decoding="async">
-      <img src="img/posters/FUN_SCAN_HERE_CITRUS.png" alt="" width="336" height="420" loading="lazy" decoding="async">
+    <p class="sub">Your code from above is already on every design. Pick one, change the words, and download a
+      print-ready PDF in A4, US Letter or A5. Every poster is checked to scan before you print it. No subscription, no
+      watermark, no "Pro" tier to unlock.</p>
+    <!-- poster:begin -->
+    <div class="panel poster" id="poster-studio">
+      <div class="poster-side">
+        <p class="poster-label">1. Pick a design</p>
+        <div class="design-grid" id="poster-designs" role="group" aria-label="Poster design"></div>
+        <p class="poster-label">2. Choose the colours</p>
+        <div class="swatches" id="poster-themes" role="group" aria-label="Colour theme"></div>
+        <p class="poster-label">3. Change the words</p>
+        <div class="poster-fields" id="poster-fields"></div>
+      </div>
+      <div class="poster-stage">
+        <div class="poster-preview" id="poster-preview" aria-live="polite"></div>
+        <p class="check-line" id="poster-check" data-level="pending">Checking…</p>
+        <div class="actions">
+          <button class="btn" type="button" id="poster-pdf">Download PDF</button>
+          <button class="btn ghost" type="button" id="poster-png">PNG</button>
+        </div>
+        <label class="field inline">Paper
+          <select id="poster-paper">
+            <option value="a4">A4</option>
+            <option value="letter">US Letter</option>
+            <option value="a5">A5</option>
+          </select>
+        </label>
+      </div>
     </div>
+    <!-- poster:end -->
   </div>
 </section>
 
-<section class="strip tint" id="features">
+<section class="strip has-posters" id="features">
+  <div class="bg-posters" aria-hidden="true" data-scatter="8"></div>
   <div class="wrap">
     <p class="eyebrow">What it does</p>
-    <h2 class="section">Everything clever happens on your phone.</h2>
-    <p class="sub">The barcode model ships inside the app, so nothing is uploaded to be recognised. Not once.</p>
+    <h2 class="section">Everything clever happens on your device.</h2>
+    <p class="sub">Codes and posters are drawn and checked right where you are, so nothing is uploaded. Not once.</p>
     <div class="bento">
       <div class="card wide">
-        <span class="em">📷</span>
-        <h3>Scan anything, fast</h3>
-        <p>QR codes and everyday barcodes (EAN, UPC, Code 128, Code 39) with flashlight, pinch zoom, tap to focus and
-          a highlight on the code it locked onto. Got a code in a screenshot instead? Pick the photo and it reads that
-          too, even if you have refused camera access.</p>
+        <span class="em">🔗</span>
+        <h3>A code for everything</h3>
+        <p>Links, Wi-Fi networks, contact cards, phone numbers, SMS, email and plain text. Fill in a simple form and
+          the code is made in the right format for every phone camera, ready to print or share.</p>
       </div>
       <div class="card">
-        <span class="em">🔗</span>
-        <h3>It knows what it found</h3>
-        <p>Links, Wi-Fi, contacts, phone numbers, SMS, email, products. Each gets the right action, and links show the
-          real domain so a lookalike stands out before you tap.</p>
+        <span class="em">🖼️</span>
+        <h3>Posters in a tap</h3>
+        <p>Menus, guest Wi-Fi, weddings, socials, business cards. Your code drops straight onto a designer poster
+          with your own words.</p>
       </div>
       <div class="card">
         <span class="em">🎨</span>
@@ -194,11 +324,12 @@
   </div>
 </section>
 
-<section class="strip" id="devices">
+<section class="strip has-posters" id="devices">
+  <div class="bg-posters" aria-hidden="true" data-scatter="10"></div>
   <div class="wrap">
     <p class="eyebrow">Built for the screens you paid for</p>
     <h2 class="section">iPads. Folds. Flips.<br>Not a stretched phone app.</h2>
-    <p class="sub">Most scanners just blow the phone layout up on a foldable. Winkle QR is laid out for each posture,
+    <p class="sub">Most apps just blow the phone layout up on a foldable. Winkle QR is laid out for each posture,
       and it never puts anything across the crease.</p>
     <div class="devices">
       <div class="device tall">
@@ -223,8 +354,8 @@
         <div class="label">
           <span class="tag amber">Flip, tabletop</span>
           <h3>Stand it on a table</h3>
-          <p>Camera or finished code above the fold, controls below, so a half folded Flip becomes a little scanning
-            stand.</p>
+          <p>Your finished code or poster above the fold, controls below, so a half folded Flip becomes a little stand
+            for showing it off.</p>
         </div>
       </div>
       <div class="device">
@@ -244,15 +375,6 @@
             inches.</p>
         </div>
       </div>
-      <div class="device">
-        <div class="shot"><img src="img/devices/fold-scan.png" alt="Half-folded device scanning with the camera above the fold" width="900" height="750" loading="lazy" decoding="async"></div>
-        <div class="label">
-          <span class="tag violet">Any posture</span>
-          <h3>Fold mid scan, keep scanning</h3>
-          <p>Open, close or rotate while the camera is live. The preview keeps running, and your typing, your style
-            and your place in the list all survive.</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -260,20 +382,19 @@
 <section class="strip tint">
   <div class="wrap">
     <p class="eyebrow">A look inside</p>
-    <h2 class="section">Seven screens you'll actually use.</h2>
+    <h2 class="section">Five screens you'll actually use.</h2>
   </div>
   <div class="rail">
     <figure><img src="img/shots/poster-picker.png" alt="Poster designs grouped by category, each thumbnail showing your own code" width="234" height="520" loading="lazy" decoding="async"><figcaption>Pick a poster design</figcaption></figure>
     <figure><img src="img/shots/create-style-studio.png" alt="Styled QR code with a Scans perfectly badge" width="292" height="520" loading="lazy" decoding="async"><figcaption>Style it, see it verified</figcaption></figure>
     <figure><img src="img/shots/create-templates.png" alt="Template row with Classic, Teal and Amber banner" width="292" height="520" loading="lazy" decoding="async"><figcaption>Ready made templates</figcaption></figure>
-    <figure><img src="img/shots/result-link.png" alt="Result screen for a link with the domain highlighted" width="292" height="520" loading="lazy" decoding="async"><figcaption>See where a link really goes</figcaption></figure>
-    <figure><img src="img/shots/result-wifi.png" alt="Result screen for a Wi-Fi code with a Connect button" width="292" height="520" loading="lazy" decoding="async"><figcaption>Join Wi-Fi without typing</figcaption></figure>
     <figure><img src="img/devices/fold-history.png" alt="History list and detail side by side on an unfolded device" width="900" height="750" loading="lazy" decoding="async"><figcaption>History, list and detail</figcaption></figure>
     <figure><img src="img/shots/settings-privacy.png" alt="Settings screen with an Offline by design card" width="292" height="520" loading="lazy" decoding="async"><figcaption>Offline by design</figcaption></figure>
   </div>
 </section>
 
-<section class="strip ink">
+<section class="strip ink has-posters">
+  <div class="bg-posters" aria-hidden="true" data-scatter="6"></div>
   <div class="wrap">
     <p class="eyebrow">Proof, not vibes</p>
     <h2 class="section">How the claim is kept honest.</h2>
@@ -282,29 +403,32 @@
       <li><strong>No way online</strong>On Android the app never requests the internet permission, and on iPhone it
         contains no networking code at all, so the operating system itself keeps your data in, not our good intentions.</li>
       <li><strong>The build refuses to ship otherwise</strong>Every build inspects the finished app and fails if any
-        permission beyond the camera, or any networking code, appears.</li>
-      <li><strong>The scanner lives inside the app</strong>The barcode model is bundled, so nothing is downloaded and
-        no image is sent away to be recognised.</li>
+        permission to reach your data, or any networking code, appears.</li>
+      <li><strong>Nothing is uploaded to be processed</strong>Codes and posters are drawn, and checked to scan, on
+        your device. There is no server to send them to.</li>
       <li><strong>History is excluded from backups</strong>It is not copied to Google Drive and does not follow you to
         a new phone.</li>
-      <li><strong>Hand offs are yours to make</strong>Opening a link, joining Wi-Fi or saving a contact passes the
-        details to an app you already trust, only when you tap the button.</li>
+      <li><strong>Sharing is yours to start</strong>Saving or sharing a code or poster hands it to an app you already
+        trust, only when you tap the button.</li>
       <li><strong>900+ automated tests</strong>On phones, foldables, iPads and tablets, including checks that every code
         and poster design actually scans, before anything ships.</li>
     </ul>
   </div>
 </section>
 
+<div class="has-posters">
+<div class="bg-posters" aria-hidden="true" data-scatter="4"></div>
 <div class="wrap">
   <div class="cta">
     <h2>Coming soon to the App Store and Google Play</h2>
     <p>Free, no ads, no account. There is nothing to sign up for, so the privacy policy below really is the whole
-      story. Until then, you can make and scan codes right here, no install needed.</p>
+      story. Until then, you can make codes and posters right here, no install needed.</p>
     <div class="actions">
-      <a class="btn" href="app/#create">Create a QR code now</a>
+      <a class="btn" href="#make">Create a QR code now</a>
       <a class="btn ghost" href="privacy/">Read the privacy policy</a>
     </div>
   </div>
+</div>
 </div>
 
 </main>
@@ -325,5 +449,6 @@
 </footer>
 
 
+<div class="toast" id="announcer" role="status" aria-live="polite"></div>
 </body>
 </html>
