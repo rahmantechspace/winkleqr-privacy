@@ -27,7 +27,7 @@
 }
 .studio-options { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 16px; }
 /* Steps number themselves, so hidden poster steps never leave a gap. */
-.studio { counter-reset: step; }
+.studio { counter-reset: step; scroll-margin-top: 84px; } /* clears the sticky header */
 .step { counter-increment: step; }
 .step b::before { content: counter(step); }
 .design.plain .thumb { display: grid; place-items: center; padding: 14%; background: var(--card); }

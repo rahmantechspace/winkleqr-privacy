@@ -1,10 +1,10 @@
 // Create panel: form -> payload text -> QR matrix -> live SVG preview, scan check, and downloads.
-import { encodeText, QrCapacityError } from '../lib/qr/encoder.js?v=397f34e122';
-import { toSvg, toPngBlob } from '../lib/qr/render.js?v=397f34e122';
-import { createDetector, detectInImage } from '../lib/qr/detect.js?v=397f34e122';
-import * as payload from '../lib/payload/encode.js?v=397f34e122';
-import { scanability } from '../lib/color.js?v=397f34e122';
-import { $, $$, announce, debounce, downloadBlob } from '../lib/dom.js?v=397f34e122';
+import { encodeText, QrCapacityError } from '../lib/qr/encoder.js?v=42222c7f7c';
+import { toSvg, toPngBlob } from '../lib/qr/render.js?v=42222c7f7c';
+import { createDetector, detectInImage } from '../lib/qr/detect.js?v=42222c7f7c';
+import * as payload from '../lib/payload/encode.js?v=42222c7f7c';
+import { scanability } from '../lib/color.js?v=42222c7f7c';
+import { $, $$, announce, debounce, downloadBlob } from '../lib/dom.js?v=42222c7f7c';
 
 /** Turns the visible form into the text that goes into the code. Empty string means "nothing to encode yet". */
 function readPayload(form) {
