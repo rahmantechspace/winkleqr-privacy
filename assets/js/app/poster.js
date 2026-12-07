@@ -1,13 +1,13 @@
 // The looks in the studio: "Just the code" or a poster. A poster puts the code on a printable design with the visitor's own words, checks that it still
 // scans, and downloads it as a print-ready PDF (A4 down to a card or a counter sticker) or a PNG for a phone or
 // print. All on the device.
-import { encodeText } from '../lib/qr/encoder.js?v=42222c7f7c';
-import { toSvg } from '../lib/qr/render.js?v=42222c7f7c';
-import { createDetector, detectInImage } from '../lib/qr/detect.js?v=42222c7f7c';
-import { DESIGNS, PAPER, pageFor, renderPoster } from '../lib/poster/designs.js?v=42222c7f7c';
-import { jpegToPdf } from '../lib/pdf.js?v=42222c7f7c';
-import { onCodeChange } from './create.js?v=42222c7f7c';
-import { $, el, announce, debounce, downloadBlob } from '../lib/dom.js?v=42222c7f7c';
+import { encodeText } from '../lib/qr/encoder.js?v=f06eed4eb9';
+import { toSvg } from '../lib/qr/render.js?v=f06eed4eb9';
+import { createDetector, detectInImage } from '../lib/qr/detect.js?v=f06eed4eb9';
+import { DESIGNS, PAPER, pageFor, renderPoster } from '../lib/poster/designs.js?v=f06eed4eb9';
+import { jpegToPdf } from '../lib/pdf.js?v=f06eed4eb9';
+import { onCodeChange } from './create.js?v=f06eed4eb9';
+import { $, el, announce, debounce, downloadBlob } from '../lib/dom.js?v=f06eed4eb9';
 
 const PRINT_PIXELS = 3300; // long side: about 300 dpi across an A4 page
 const PHONE_WIDTH = 1080; // a phone screen's width in pixels
