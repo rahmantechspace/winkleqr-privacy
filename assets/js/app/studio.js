@@ -1,9 +1,10 @@
 // The studio: one form, one preview. Type what goes in the code (create.js), pick a look, either "Just the code" or
 // a poster design (poster.js), and download it. This file shows the options and download that suit the look.
 // Links with data-open-mode="poster" (or a #poster address) open it on a poster.
-import { initCreate } from './create.js?v=f06eed4eb9';
-import { initPoster } from './poster.js?v=f06eed4eb9';
-import { $, $$ } from '../lib/dom.js?v=f06eed4eb9';
+import { initCreate } from './create.js?v=160487096b';
+import { initStylePanel } from './style-panel.js?v=160487096b';
+import { initPoster } from './poster.js?v=160487096b';
+import { $, $$ } from '../lib/dom.js?v=160487096b';
 
 export function initStudio() {
   const studio = $('#panel-create');
@@ -12,9 +13,11 @@ export function initStudio() {
   function setMode(mode) {
     studio.dataset.mode = mode;
     for (const part of $$('[data-for]', studio)) part.hidden = part.dataset.for !== mode;
+    style.modeChanged();
   }
 
-  initCreate();
+  const style = initStylePanel(studio);
+  initCreate(style);
   const poster = initPoster({ onLook: setMode });
   for (const link of $$('[data-open-mode]')) {
     link.addEventListener('click', (event) => {

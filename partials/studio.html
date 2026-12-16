@@ -1,14 +1,23 @@
 <!-- One studio, one preview: type what goes in the code, pick a look ("Just the code" or a poster), download.
-     create.js drives the code (control names and ids), poster.js the looks and posters, studio.js shows what fits. -->
+     create.js drives the code, style-panel.js its style, poster.js the looks and posters, studio.js shows what fits. -->
 <section id="panel-create" class="panel studio" data-mode="code" aria-label="QR code and poster maker">
   <div class="studio-form">
     <p class="step"><b></b> What goes in your code</p>
     <fieldset class="types">
       <legend class="visually-hidden">What goes in the code</legend>
-      <label><input type="radio" name="type" value="url" checked><span>🔗 Link</span></label>
-      <label><input type="radio" name="type" value="text"><span>📝 Text</span></label>
-      <label><input type="radio" name="type" value="wifi"><span>📶 Wi-Fi</span></label>
-      <label><input type="radio" name="type" value="contact"><span>👤 Contact</span></label>
+      <label><input type="radio" name="type" value="url" checked><span>{{icon:link}}Link</span></label>
+      <label><input type="radio" name="type" value="text"><span>{{icon:text}}Text</span></label>
+      <label><input type="radio" name="type" value="wifi"><span>{{icon:wifi}}Wi-Fi</span></label>
+      <label><input type="radio" name="type" value="contact"><span>{{icon:person}}Contact</span></label>
+      <label><input type="radio" name="type" value="whatsapp"><span>{{icon:chat}}WhatsApp</span></label>
+      <label><input type="radio" name="type" value="instagram"><span>{{icon:camera}}Instagram</span></label>
+      <label><input type="radio" name="type" value="facebook"><span>{{icon:people}}Facebook</span></label>
+      <label><input type="radio" name="type" value="email"><span>{{icon:mail}}Email</span></label>
+      <label><input type="radio" name="type" value="sms"><span>{{icon:sms}}SMS</span></label>
+      <label><input type="radio" name="type" value="phone"><span>{{icon:phone}}Phone</span></label>
+      <label><input type="radio" name="type" value="location"><span>{{icon:place}}Location</span></label>
+      <label><input type="radio" name="type" value="event"><span>{{icon:calendar}}Event</span></label>
+      <label><input type="radio" name="type" value="review"><span>{{icon:star}}Review</span></label>
     </fieldset>
 
     <div class="fields" data-fields="url">
@@ -56,8 +65,84 @@
       </div>
     </div>
 
+    <div class="fields" data-fields="whatsapp" hidden>
+      <label class="field">Your WhatsApp number
+        <input name="waPhone" type="tel" autocomplete="off" placeholder="+91 98765 43210">
+        <small>Start with the country code, such as +91 or +44.</small>
+      </label>
+      <label class="field">Message to start with (optional)
+        <input name="waText" type="text" autocomplete="off" placeholder="Hi, I have a question">
+      </label>
+    </div>
+    <div class="fields" data-fields="instagram" hidden>
+      <label class="field">Instagram name or link
+        <input name="igName" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@yourname">
+      </label>
+    </div>
+    <div class="fields" data-fields="facebook" hidden>
+      <label class="field">Facebook page name or link
+        <input name="fbName" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="yourpage">
+      </label>
+    </div>
+    <div class="fields" data-fields="email" hidden>
+      <div class="row">
+        <label class="field">Email address
+          <input name="mailTo" type="email" autocomplete="off" placeholder="hello@example.com">
+        </label>
+        <label class="field">Subject (optional)
+          <input name="mailSubject" type="text" autocomplete="off">
+        </label>
+      </div>
+      <label class="field">Message (optional)
+        <textarea name="mailBody" rows="2"></textarea>
+      </label>
+    </div>
+    <div class="fields" data-fields="sms" hidden>
+      <label class="field">Phone number
+        <input name="smsPhone" type="tel" autocomplete="off" placeholder="+44 20 7946 0000">
+      </label>
+      <label class="field">Message to start with (optional)
+        <input name="smsText" type="text" autocomplete="off">
+      </label>
+    </div>
+    <div class="fields" data-fields="phone" hidden>
+      <label class="field">Phone number
+        <input name="telPhone" type="tel" autocomplete="off" placeholder="+44 20 7946 0000">
+      </label>
+    </div>
+    <div class="fields" data-fields="location" hidden>
+      <label class="field">Place, address or map link
+        <input name="place" type="text" autocomplete="off" placeholder="Gateway of India, Mumbai">
+      </label>
+    </div>
+    <div class="fields" data-fields="event" hidden>
+      <div class="row">
+        <label class="field">Event name
+          <input name="evTitle" type="text" autocomplete="off" placeholder="Maya’s 30th">
+        </label>
+        <label class="field">Place (optional)
+          <input name="evPlace" type="text" autocomplete="off">
+        </label>
+      </div>
+      <div class="row">
+        <label class="field">Starts
+          <input name="evStart" type="datetime-local">
+        </label>
+        <label class="field">Ends (optional)
+          <input name="evEnd" type="datetime-local">
+        </label>
+      </div>
+    </div>
+    <div class="fields" data-fields="review" hidden>
+      <label class="field">Your review page link
+        <input name="reviewUrl" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://g.page/r/…/review">
+        <small>Paste the link from Google, Tripadvisor, Yelp or anywhere else.</small>
+      </label>
+    </div>
+
     <p class="step"><b></b> Pick a look</p>
     <div class="design-grid" id="poster-designs" role="group" aria-label="Look: the plain code or a poster design"></div>
+    <button class="more-looks" type="button" id="more-looks" aria-expanded="false" aria-controls="poster-designs">Show all posters</button>
 
     <!-- Poster only: its colours and words -->
     <div class="mode-only studio-options" data-for="poster" hidden>
@@ -70,33 +155,75 @@
     <!-- The code itself: used as is, or inside the poster -->
     <div class="studio-options">
       <p class="step"><b></b> Style the code</p>
-      <div class="row">
-        <label class="field colour">Code colour <input name="dark" type="color" value="#16181c"></label>
-        <label class="field colour">Background <input name="light" type="color" value="#ffffff"></label>
-        <label class="check"><input name="transparent" type="checkbox"> Transparent</label>
+      <div class="ready-styles" id="ready-styles" role="group" aria-label="Ready-made styles"></div>
+
+      <div class="tabs" role="tablist" aria-label="Style options">
+        <button type="button" role="tab" id="tab-colours" aria-controls="style-colours" aria-selected="true">Colours</button>
+        <button type="button" role="tab" id="tab-shape" aria-controls="style-shape" aria-selected="false" tabindex="-1">Shape</button>
+        <button type="button" role="tab" id="tab-logo" aria-controls="style-logo" aria-selected="false" tabindex="-1">Logo</button>
+        <button type="button" role="tab" id="tab-frame" aria-controls="style-frame" aria-selected="false" tabindex="-1" class="mode-only" data-for="code">Frame</button>
       </div>
-      <div class="row">
-        <label class="field">Dots
-          <select name="shape">
-            <option value="square">Square</option>
-            <option value="rounded">Rounded</option>
-            <option value="dots">Circles</option>
-          </select>
-        </label>
-        <label class="field">Corners
-          <select name="eyes">
-            <option value="square">Square</option>
-            <option value="rounded">Rounded</option>
-          </select>
-        </label>
+
+      <div class="tab-panel" role="tabpanel" id="style-colours" aria-labelledby="tab-colours">
+        <div class="picks" data-picks="fill" role="radiogroup" aria-label="Colour fill"></div>
+        <div class="row">
+          <label class="field colour">Code <input name="dark" type="color" value="#000000"></label>
+          <label class="field colour" data-when="gradient" hidden>Blends into <input name="dark2" type="color" value="#0369a1"></label>
+          <label class="field colour">Background <input name="light" type="color" value="#ffffff"></label>
+        </div>
+        <div class="row">
+          <label class="check"><input name="transparent" type="checkbox"> Transparent background</label>
+          <label class="check"><input name="eyesOwn" type="checkbox"> Different corner colour</label>
+          <label class="field colour" data-when="eyes" hidden>Corners <input name="eyeColour" type="color" value="#8d4f00"></label>
+        </div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="style-shape" aria-labelledby="tab-shape" hidden>
+        <p class="pick-title">Dots</p>
+        <div class="picks" data-picks="shape" role="radiogroup" aria-label="Dot shape"></div>
+        <div class="row pick-pair">
+          <div>
+            <p class="pick-title">Corner frames</p>
+            <div class="picks" data-picks="eyeFrame" role="radiogroup" aria-label="Corner frame shape"></div>
+          </div>
+          <div>
+            <p class="pick-title">Corner centres</p>
+            <div class="picks" data-picks="eyeBall" role="radiogroup" aria-label="Corner centre shape"></div>
+          </div>
+        </div>
         <label class="field">Error correction
           <select name="ecc">
-            <option value="L">Low (smallest)</option>
+            <option value="L">Low (smallest code)</option>
             <option value="M" selected>Medium</option>
             <option value="Q">High</option>
             <option value="H">Highest (survives damage)</option>
           </select>
+          <small>Raised for you when a shape or a logo needs it.</small>
         </label>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="style-logo" aria-labelledby="tab-logo" hidden>
+        <div class="picks small" data-picks="logo" role="radiogroup" aria-label="Logo in the middle"></div>
+        <div class="row">
+          <label class="btn ghost small file-pick">{{icon:camera}} Use your own picture
+            <input class="visually-hidden" type="file" id="logo-file" accept="image/*">
+          </label>
+          <p class="hint" id="logo-note" role="status">Your picture stays on this device.</p>
+        </div>
+        <div data-when="logo" hidden>
+          <p class="pick-title">Behind the logo</p>
+          <div class="picks" data-picks="plate" role="radiogroup" aria-label="Shape behind the logo"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="style-frame" aria-labelledby="tab-frame" hidden>
+        <div class="picks" data-picks="frame" role="radiogroup" aria-label="Frame"></div>
+        <div class="row" data-when="frame" hidden>
+          <label class="field">Caption
+            <input name="caption" type="text" maxlength="32" autocomplete="off" value="Scan me">
+          </label>
+          <label class="field colour">Frame colour <input name="frameColour" type="color" value="#00504a"></label>
+        </div>
       </div>
     </div>
 
@@ -106,11 +233,13 @@
     <div class="mode-only stage-code" data-for="code">
       <div class="preview-frame" id="preview" aria-live="polite"></div>
       <p class="check-line" id="scan-check" data-level="pending">Checking…</p>
+      <p class="outcome" id="qr-outcome" hidden></p>
       <p class="meta" id="qr-meta"></p>
       <p class="error" id="qr-error" role="alert" hidden></p>
       <div class="actions">
         <button class="btn" type="button" id="download-png">Download PNG</button>
         <button class="btn ghost" type="button" id="download-svg">SVG</button>
+        <button class="btn ghost" type="button" id="copy-png" hidden>Copy</button>
       </div>
       <label class="field size-pick">Size
         <select id="png-size">

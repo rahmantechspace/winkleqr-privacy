@@ -4,6 +4,8 @@ The website for [Winkle QR](https://winkleqr.com): the landing page, the privacy
 maker and poster maker that runs entirely in the browser. The site (like the apps) only makes codes: phone
 cameras read QR codes natively, so there is no scanner. Served by GitHub Pages from `main`.
 
+**New here? Read [docs/NEXT-STEPS.md](docs/NEXT-STEPS.md) first.** It says what to do, step by step.
+
 ## Why it costs nothing to run
 
 There is no backend. GitHub Pages serves static files; the visitor's own browser encodes, renders and decodes
@@ -25,8 +27,12 @@ what is in the repo is exactly what is served, and pages load with zero framewor
   sticker (the page turns to match the poster), or a PNG for a phone (1080 px wide) or for print (3300 px).
 - **One studio** (`partials/studio.html`, `assets/js/app/studio.js`): the same form makes the plain code or, with the
   QR code / Poster switch, the poster. The landing hero and every generator page use this one partial.
-- **Payload formats** (Wi-Fi, vCard, links) are ports of the Android app's `PayloadEncoder.kt`, so web and app
+- **Payload formats**: 13 code types, described in `docs/CODE-TYPES.md`. The apps follow the same file, so web and app
   produce identical codes. Keep them in step.
+- **Code styles** (`lib/qr/render.js`, `frame.js`, `styles.js`): dots, corners, gradients, a logo, a frame with a caption, and
+  9 ready-made styles, all ports of the apps' Style Studio. A logo or rounder dots raise the error correction by themselves.
+- **Icons** (`lib/icons.js`): one set for the type buttons and the logos. `{{icon:name}}` in a partial becomes inline SVG on
+  build. Generic marks only, no brand logos.
 
 ## Layout
 
@@ -48,11 +54,13 @@ assets/js/
   theme-init.js         sets the theme before first paint (classic script on purpose)
   theme-toggle.js       the light/dark button
   home.js               landing page demo code
-  app/                  web app UI: main, studio (mode switch), create (the code), poster (poster mode)
+  app/                  web app UI: main, studio (mode switch), create (the code), style-panel (its look), poster (poster mode)
   scatter.js            blurred poster designs in the page margins
   policy-tabs.js        Website / Android / iPhone tabs on the privacy page
-  lib/                  no UI: qr/ (encoder, render, detect), payload/ (encode), poster/ (designs), pdf, color, dom
+  lib/                  no UI: qr/ (encoder, render, frame, styles, detect), payload/ (encode), poster/ (designs),
+                        raster, icons, pdf, color, xml, dom
 img/                    screenshots, posters, device shots
+docs/                   NEXT-STEPS (what to do now), CODE-TYPES (the text inside each code, shared with the apps)
 tests/                  unit tests + ZXing cross-check
 ```
 

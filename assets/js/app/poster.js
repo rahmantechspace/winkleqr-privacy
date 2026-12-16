@@ -1,39 +1,26 @@
 // The looks in the studio: "Just the code" or a poster. A poster puts the code on a printable design with the visitor's own words, checks that it still
 // scans, and downloads it as a print-ready PDF (A4 down to a card or a counter sticker) or a PNG for a phone or
 // print. All on the device.
-import { encodeText } from '../lib/qr/encoder.js?v=f06eed4eb9';
-import { toSvg } from '../lib/qr/render.js?v=f06eed4eb9';
-import { createDetector, detectInImage } from '../lib/qr/detect.js?v=f06eed4eb9';
-import { DESIGNS, PAPER, pageFor, renderPoster } from '../lib/poster/designs.js?v=f06eed4eb9';
-import { jpegToPdf } from '../lib/pdf.js?v=f06eed4eb9';
-import { onCodeChange } from './create.js?v=f06eed4eb9';
-import { $, el, announce, debounce, downloadBlob } from '../lib/dom.js?v=f06eed4eb9';
+import { encodeText } from '../lib/qr/encoder.js?v=160487096b';
+import { toFramedSvg } from '../lib/qr/frame.js?v=160487096b';
+import { createDetector, detectInImage } from '../lib/qr/detect.js?v=160487096b';
+import { DESIGNS, PAPER, pageFor, renderPoster } from '../lib/poster/designs.js?v=160487096b';
+import { canvasToBlob, svgToCanvas } from '../lib/raster.js?v=160487096b';
+import { jpegToPdf } from '../lib/pdf.js?v=160487096b';
+import { onCodeChange } from './create.js?v=160487096b';
+import { $, el, announce, debounce, downloadBlob } from '../lib/dom.js?v=160487096b';
 
 const PRINT_PIXELS = 3300; // long side: about 300 dpi across an A4 page
 const PHONE_WIDTH = 1080; // a phone screen's width in pixels
 const DPI = 300;
 const CHECK_PIXELS = 900;
+const SAMPLE_STYLE = { shape: 'rounded', eyeFrame: 'rounded', eyeBall: 'rounded' };
 // Pages open on the design that suits them: <body data-qr-type="wifi"> starts on the Wi-Fi poster.
-const DESIGN_FOR_TYPE = { wifi: 'wifi', contact: 'business' };
+// Choosing a type brings its poster to the front of the list too.
+const DESIGN_FOR_TYPE = { wifi: 'wifi', contact: 'business', instagram: 'follow', facebook: 'follow', event: 'party', review: 'review' };
 
-/** Draws an SVG document onto a new canvas, on white. Data URLs need no extra CSP allowance (img-src data:). */
-async function rasterise(svg, design, longSide) {
-  const scale = longSide / Math.max(design.width, design.height);
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(design.width * scale);
-  canvas.height = Math.round(design.height * scale);
-  const image = new Image();
-  image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  await image.decode();
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-  return canvas;
-}
-
-const toBlob = (canvas, type, quality) =>
-  new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not draw the poster'))), type, quality));
+const rasterise = (svg, design, longSide) =>
+  svgToCanvas(svg, (design.width * longSide) / Math.max(design.width, design.height), '#ffffff');
 
 /** @param {{onLook: (mode: 'code' | 'poster') => void}} options */
 export function initPoster({ onLook }) {
@@ -49,12 +36,13 @@ export function initPoster({ onLook }) {
   const sample = encodeText('https://winkleqr.com', { ecc: 'Q' });
   const words = new Map(DESIGNS.map((d) => [d.id, {}])); // what the visitor typed, per design
   const themes = new Map(DESIGNS.map((d) => [d.id, 0])); // chosen colour theme, per design
-  const firstPoster = DESIGNS.find((d) => d.id === DESIGN_FOR_TYPE[document.body.dataset.qrType]) ?? DESIGNS[0];
+  const suggested = () => DESIGNS.find((d) => d.id === DESIGN_FOR_TYPE[type]) ?? DESIGNS[0];
+  let type = document.body.dataset.qrType;
   let design = null; // null: just the code, no poster
   let code = null; // { qr, style, text } from create.js
   let checkToken = 0;
 
-  const styleOf = () => (code ? { dark: code.style.dark, shape: code.style.shape, eyes: code.style.eyes } : { shape: 'rounded', eyes: 'rounded' });
+  const styleOf = () => code?.style ?? SAMPLE_STYLE;
   const svgFor = (d) => renderPoster(d, code?.qr ?? sample, styleOf(), words.get(d.id), themes.get(d.id));
 
   function setCheck(level, message) {
@@ -74,9 +62,25 @@ export function initPoster({ onLook }) {
   function drawThumbs() {
     // renderPoster escapes every typed value and toSvg emits only validated values, so both are safe to insert.
     for (const { design: d, tile } of tiles) {
-      tile.firstElementChild.innerHTML = d ? svgFor(d) : toSvg(code?.qr ?? sample, code?.style ?? { shape: 'rounded', eyes: 'rounded' });
+      tile.firstElementChild.innerHTML = d ? svgFor(d) : toFramedSvg(code?.qr ?? sample, code?.style ?? SAMPLE_STYLE);
     }
   }
+
+  /** The plain code first, then the poster that suits the type, then the rest. */
+  function orderTiles() {
+    const first = suggested();
+    const rank = (d) => (d === null ? 0 : d === first ? 1 : 2);
+    grid.append(...[...tiles].sort((a, b) => rank(a.design) - rank(b.design)).map((t) => t.tile));
+  }
+
+  // A calm first screen: one row of looks, and the rest a tap away.
+  const more = $('#more-looks');
+  function showAll(open) {
+    grid.classList.toggle('few', !open);
+    more.setAttribute('aria-expanded', String(open));
+    more.textContent = open ? 'Show fewer' : `Show all ${DESIGNS.length} posters`;
+  }
+  more.addEventListener('click', () => showAll(grid.classList.contains('few')));
 
   function buildFields() {
     const typed = words.get(design.id);
@@ -119,7 +123,7 @@ export function initPoster({ onLook }) {
     setCheck('pending', 'Checking the poster scans…');
     try {
       const canvas = await rasterise(svgFor(design), design, CHECK_PIXELS);
-      const found = await detectInImage(detector, await toBlob(canvas, 'image/png'));
+      const found = await detectInImage(detector, await canvasToBlob(canvas, 'image/png'));
       if (token !== checkToken) return;
       if (found?.rawValue === code.text) setCheck('good', 'Poster scans perfectly');
       else setCheck('bad', 'This poster did not scan in a test read. Try a darker code colour or square dots.');
@@ -146,8 +150,12 @@ export function initPoster({ onLook }) {
     redrawThumbs();
   }, 90));
 
-  onCodeChange((state) => {
+  onCodeChange((state, newType) => {
     code = state;
+    if (newType && newType !== type) {
+      type = newType;
+      orderTiles();
+    }
     draw();
     redrawThumbs();
   });
@@ -164,7 +172,7 @@ export function initPoster({ onLook }) {
       const longSide = size.value === 'phone'
         ? Math.round((PHONE_WIDTH * Math.max(design.width, design.height)) / design.width)
         : PRINT_PIXELS;
-      downloadBlob(await toBlob(await rasterise(svg, design, longSide), 'image/png'), fileName('png'));
+      downloadBlob(await canvasToBlob(await rasterise(svg, design, longSide), 'image/png'), fileName('png'));
       return announce('Poster image saved');
     }
     const page = pageFor(design, PAPER[size.value]);
@@ -172,13 +180,15 @@ export function initPoster({ onLook }) {
     const printedLongSide = Math.max(page.width, page.height) - page.margin * 2;
     const pixels = Math.min(PRINT_PIXELS, Math.max(900, Math.round((printedLongSide / 72) * DPI)));
     const canvas = await rasterise(svg, design, pixels);
-    const jpeg = new Uint8Array(await (await toBlob(canvas, 'image/jpeg', 0.95)).arrayBuffer());
+    const jpeg = new Uint8Array(await (await canvasToBlob(canvas, 'image/jpeg', 0.95)).arrayBuffer());
     downloadBlob(new Blob([jpegToPdf(jpeg, canvas.width, canvas.height, page, page.margin)], { type: 'application/pdf' }), fileName('pdf'));
     announce(`Poster PDF saved (${page.name})`);
   });
 
   labelButton();
+  orderTiles();
+  showAll(false);
   drawThumbs();
   choose(null);
-  return { showPoster: () => { if (!design) choose(firstPoster); } };
+  return { showPoster: () => { if (!design) choose(suggested()); } };
 }

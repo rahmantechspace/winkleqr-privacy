@@ -1,7 +1,7 @@
 // Landing page: the studio in the hero (same code as the generator pages) and the demo QR code.
-import { encodeText } from './lib/qr/encoder.js?v=f06eed4eb9';
-import { toSvg } from './lib/qr/render.js?v=f06eed4eb9';
-import { initStudio } from './app/studio.js?v=f06eed4eb9';
+import { encodeText } from './lib/qr/encoder.js?v=160487096b';
+import { toSvg } from './lib/qr/render.js?v=160487096b';
+import { initStudio } from './app/studio.js?v=160487096b';
 
 initStudio();
 
@@ -14,7 +14,7 @@ demo?.addEventListener('focus', () => {
 for (const box of document.querySelectorAll('[data-demo-qr]')) {
   const qr = encodeText(box.dataset.demoQr, { ecc: 'Q' });
   // toSvg only emits validated colours and numbers, so this markup is safe to insert.
-  box.innerHTML = toSvg(qr, { dark: '#16181c', light: '#ffffff', shape: 'rounded', eyes: 'rounded', margin: 1 });
+  box.innerHTML = toSvg(qr, { dark: '#16181c', light: '#ffffff', shape: 'rounded', eyeFrame: 'rounded', eyeBall: 'rounded', margin: 1 });
 }
 
 // Scatter the background posters differently on every visit: shuffle which poster sits in which slot, and give

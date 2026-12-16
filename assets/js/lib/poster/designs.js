@@ -1,17 +1,15 @@
 // Poster designs: each turns the visitor's words, a colour theme and an encoded QR symbol into one standalone SVG
 // document. Web versions of the apps' poster templates. No DOM access, so every design is unit tested in Node.
 // Everything typed is XML-escaped before it reaches the markup, and colours come only from this file.
-import { toSvg } from '../qr/render.js?v=f06eed4eb9';
+import { escapeXml } from '../xml.js?v=160487096b';
+import { toSvg } from '../qr/render.js?v=160487096b';
 
 const SANS = "-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
 const SERIF = "Georgia, 'Times New Roman', serif";
 const SCRIPT = "'Snell Roundhand', 'Segoe Script', 'Apple Chancery', 'Brush Script MT', cursive";
 const BOLD = "Impact, 'Haettenschweiler', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif";
 
-/** Escapes text for use inside SVG/XML text and attribute values. */
-export function escapeXml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-}
+export { escapeXml };
 
 /** Greedy word wrap by character count: SVG text does not wrap by itself. Long words are kept whole. */
 export function wrap(text, maxChars, maxLines = 3) {

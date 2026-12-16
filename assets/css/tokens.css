@@ -2,6 +2,7 @@
    Every text colour passes WCAG AA (4.5:1) on --bg and --bg-tint in its theme. */
 
 :root {
+  color-scheme: light;
   --teal: #00796e;
   --teal-bright: #14b8a4;
   --amber: #a65500;
@@ -25,6 +26,7 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --teal: #4fdcc8;
   --teal-bright: #6ef0dc;
   --amber: #ffb04d;

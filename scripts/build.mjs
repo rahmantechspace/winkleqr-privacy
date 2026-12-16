@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { iconSvg } from '../assets/js/lib/icons.js';
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SLOT = /( *)<!-- ([\w-]+):begin(.*?)-->\n(?:[\s\S]*?\n)? *<!-- \2:end -->/g;
@@ -56,11 +57,14 @@ export function render(html, version = assetVersion()) {
 
 function fillSlots(html) {
   return html.replace(SLOT, (_, indent, name, note) => {
-    const content = name === 'faq-schema' ? faqSchema(html) : readFileSync(join(root, 'partials', `${name}.html`), 'utf8');
+    const content = name === 'faq-schema' ? faqSchema(html) : withIcons(readFileSync(join(root, 'partials', `${name}.html`), 'utf8'));
     const body = content.trimEnd().split('\n').map((line) => (line ? indent + line : line)).join('\n');
     return `${indent}<!-- ${name}:begin${note}-->\n${body}\n${indent}<!-- ${name}:end -->`;
   });
 }
+
+/** {{icon:name}} in a partial becomes that icon's inline SVG (assets/js/lib/icons.js). */
+const withIcons = (html) => html.replace(/\{\{icon:(\w+)\}\}/g, (_, name) => iconSvg(name));
 
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').replace(/&#x27;/g, "'").replace(/&amp;/g, '&').trim();
 

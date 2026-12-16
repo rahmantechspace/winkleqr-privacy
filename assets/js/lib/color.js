@@ -19,12 +19,14 @@ export function contrastRatio(a, b) {
 /**
  * How likely a colour pair is to scan. Most camera apps expect dark modules on a light background and need
  * clear separation; inverted codes only work in some apps.
+ * @param {string | string[]} inks The code's colour, or several (a gradient, coloured corners): the weakest one counts.
  * @returns {{level: 'good'|'warn'|'bad', message: string}}
  */
-export function scanability(dark, light) {
+export function scanability(inks, light) {
   if (light === 'transparent') {
     return { level: 'warn', message: 'Transparent background: put it on something light so it scans.' };
   }
+  const dark = [inks].flat().sort((a, b) => luminance(b) - luminance(a))[0];
   const ratio = contrastRatio(dark, light);
   if (luminance(dark) > luminance(light)) {
     return { level: 'bad', message: 'The code is lighter than its background. Many scanners will not read that.' };

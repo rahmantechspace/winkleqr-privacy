@@ -25,6 +25,13 @@
 }
 .theme-toggle:hover { border-color: var(--teal); }
 @media (max-width: 680px) { .bar nav a:not(.keep) { display: none } }
+@media (max-width: 480px) {
+  .bar .wrap { gap: 8px; padding-inline: 14px; }
+  .bar .brand { gap: 8px; }
+  .bar .brand b, .bar nav a { white-space: nowrap; }
+  .bar nav { gap: 12px; font-size: .86rem; }
+  .bar nav a.cta-link { padding: 8px 12px; }
+}
 
 /* ---------- section strips ---------- */
 .strip { padding: 64px 0; }
