@@ -51,7 +51,8 @@ export function dialable(value) {
   const raw = String(value ?? '').trim();
   const digits = raw.replace(/[^\d*#]/g, '');
   if (raw.startsWith('+')) return digits && `+${digits}`;
-  return digits.startsWith('00') ? `+${digits.slice(2)}` : digits;
+  if (!digits.startsWith('00')) return digits;
+  return digits.length > 2 ? `+${digits.slice(2)}` : '';
 }
 
 export const phone = (number) => (dialable(number) ? `tel:${dialable(number)}` : '');

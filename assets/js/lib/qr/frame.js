@@ -1,7 +1,7 @@
 // The frame around a code, with a caption such as "Scan me": the same four frames as the apps, plus none.
-import { contrastRatio } from '../color.js?v=160487096b';
-import { escapeXml } from '../xml.js?v=160487096b';
-import { fmt, isHex, normaliseStyle, panelMarkup, roundedRect } from './render.js?v=160487096b';
+import { contrastRatio } from '../color.js?v=9eb2779504';
+import { escapeXml } from '../xml.js?v=9eb2779504';
+import { fmt, isHex, normaliseStyle, panelMarkup, roundedRect } from './render.js?v=9eb2779504';
 
 export const Frames = Object.freeze(['none', 'banner', 'card', 'outline', 'bubble']);
 export const MAX_CAPTION = 32;

@@ -1,8 +1,8 @@
 // Poster designs: each turns the visitor's words, a colour theme and an encoded QR symbol into one standalone SVG
 // document. Web versions of the apps' poster templates. No DOM access, so every design is unit tested in Node.
 // Everything typed is XML-escaped before it reaches the markup, and colours come only from this file.
-import { escapeXml } from '../xml.js?v=160487096b';
-import { toSvg } from '../qr/render.js?v=160487096b';
+import { escapeXml } from '../xml.js?v=9eb2779504';
+import { toSvg } from '../qr/render.js?v=9eb2779504';
 
 const SANS = "-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
 const SERIF = "Georgia, 'Times New Roman', serif";

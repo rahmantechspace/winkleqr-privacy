@@ -36,6 +36,8 @@ test('numbers keep only what can be dialled', () => {
   assert.equal(encode.phone('0091 98765 43210'), 'tel:+919876543210');
   assert.equal(encode.phone('call me'), '');
   assert.equal(encode.phone('+'), '');
+  assert.equal(encode.phone('00'), '');
+  assert.equal(encode.sms({ number: '00', message: 'Hi' }), '');
   assert.equal(encode.sms({ number: '+91 98765 43210', message: ' Hi: there ' }), 'SMSTO:+919876543210:Hi: there');
   assert.equal(encode.sms({ number: '', message: 'Hi' }), '');
   assert.equal(encode.whatsapp({ number: '+91 98765 43210', message: 'Hi & bye' }), 'https://wa.me/919876543210?text=Hi%20%26%20bye');

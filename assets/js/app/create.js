@@ -1,12 +1,12 @@
 // Create panel: form -> payload text -> QR matrix -> live SVG preview, scan check, and downloads.
-import { encodeText, QrCapacityError } from '../lib/qr/encoder.js?v=160487096b';
-import { toFramedSvg } from '../lib/qr/frame.js?v=160487096b';
-import { errorCorrectionFor, inksOf, tooDense } from '../lib/qr/styles.js?v=160487096b';
-import { canvasToBlob, svgToCanvas } from '../lib/raster.js?v=160487096b';
-import { createDetector, detectInImage } from '../lib/qr/detect.js?v=160487096b';
-import * as payload from '../lib/payload/encode.js?v=160487096b';
-import { scanability } from '../lib/color.js?v=160487096b';
-import { $, $$, announce, debounce, downloadBlob } from '../lib/dom.js?v=160487096b';
+import { encodeText, QrCapacityError } from '../lib/qr/encoder.js?v=9eb2779504';
+import { toFramedSvg } from '../lib/qr/frame.js?v=9eb2779504';
+import { errorCorrectionFor, inksOf, tooDense } from '../lib/qr/styles.js?v=9eb2779504';
+import { canvasToBlob, svgToCanvas } from '../lib/raster.js?v=9eb2779504';
+import { createDetector, detectInImage } from '../lib/qr/detect.js?v=9eb2779504';
+import * as payload from '../lib/payload/encode.js?v=9eb2779504';
+import { scanability } from '../lib/color.js?v=9eb2779504';
+import { $, $$, announce, debounce, downloadBlob } from '../lib/dom.js?v=9eb2779504';
 
 /** Turns the visible form into the text that goes into the code. Empty string means "nothing to encode yet". */
 function readPayload(form) {
@@ -72,7 +72,7 @@ function publish(state, type) {
   for (const listener of listeners) listener(state, type);
 }
 
-/** @param {ReturnType<import('./style-panel.js?v=160487096b').initStylePanel>} stylePanel */
+/** @param {ReturnType<import('./style-panel.js?v=9eb2779504').initStylePanel>} stylePanel */
 export function initCreate(stylePanel) {
   const panel = $('#panel-create');
   // Landing pages such as /wifi-qr-code-generator/ open on their type: <body data-qr-type="wifi">.
