@@ -1,12 +1,15 @@
 // Create panel: form -> payload text -> QR matrix -> live SVG preview, scan check, and downloads.
-import { encodeText, QrCapacityError } from '../lib/qr/encoder.js?v=9eb2779504';
-import { toFramedSvg } from '../lib/qr/frame.js?v=9eb2779504';
-import { errorCorrectionFor, inksOf, tooDense } from '../lib/qr/styles.js?v=9eb2779504';
-import { canvasToBlob, svgToCanvas } from '../lib/raster.js?v=9eb2779504';
-import { createDetector, detectInImage } from '../lib/qr/detect.js?v=9eb2779504';
-import * as payload from '../lib/payload/encode.js?v=9eb2779504';
-import { scanability } from '../lib/color.js?v=9eb2779504';
-import { $, $$, announce, debounce, downloadBlob } from '../lib/dom.js?v=9eb2779504';
+import { encodeText, QrCapacityError } from '../lib/qr/encoder.js?v=6f102bb6bc';
+import { toFramedSvg } from '../lib/qr/frame.js?v=6f102bb6bc';
+import { errorCorrectionFor, inksOf, tooDense } from '../lib/qr/styles.js?v=6f102bb6bc';
+import { canvasToBlob, svgToCanvas } from '../lib/raster.js?v=6f102bb6bc';
+import { createDetector, detectInImage } from '../lib/qr/detect.js?v=6f102bb6bc';
+import * as payload from '../lib/payload/encode.js?v=6f102bb6bc';
+import { scanability } from '../lib/color.js?v=6f102bb6bc';
+import { $, $$, announce, debounce, downloadBlob } from '../lib/dom.js?v=6f102bb6bc';
+
+/** WhatsApp links only work with the full international number, so 098765... would open nothing. */
+const needsCountryCode = (number) => payload.dialable(number).startsWith('0');
 
 /** Turns the visible form into the text that goes into the code. Empty string means "nothing to encode yet". */
 function readPayload(form) {
@@ -23,6 +26,7 @@ function readPayload(form) {
         ? payload.contact({ name: v('name'), phone: v('phone'), email: v('email') })
         : '';
     case 'whatsapp':
+      if (needsCountryCode(v('waPhone'))) return '';
       return payload.whatsapp({ number: v('waPhone'), message: v('waText') });
     case 'instagram':
       return payload.instagram(v('igName'));
@@ -72,7 +76,7 @@ function publish(state, type) {
   for (const listener of listeners) listener(state, type);
 }
 
-/** @param {ReturnType<import('./style-panel.js?v=9eb2779504').initStylePanel>} stylePanel */
+/** @param {ReturnType<import('./style-panel.js?v=6f102bb6bc').initStylePanel>} stylePanel */
 export function initCreate(stylePanel) {
   const panel = $('#panel-create');
   // Landing pages such as /wifi-qr-code-generator/ open on their type: <body data-qr-type="wifi">.
@@ -151,7 +155,11 @@ export function initCreate(stylePanel) {
       preview.dataset.empty = 'true';
       meta.textContent = '';
       outcome.hidden = true;
-      setCheck('pending', 'Fill in the form to make a code.');
+      if (type === 'whatsapp' && needsCountryCode(form.elements.waPhone.value)) {
+        setCheck('warn', 'Start the number with its country code, such as +91, without the first 0.');
+      } else {
+        setCheck('pending', 'Fill in the form to make a code.');
+      }
       buttons.forEach((b) => { b.disabled = true; });
       publish(null, type);
       return;

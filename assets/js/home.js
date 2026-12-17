@@ -1,7 +1,7 @@
 // Landing page: the studio in the hero (same code as the generator pages) and the demo QR code.
-import { encodeText } from './lib/qr/encoder.js?v=9eb2779504';
-import { toSvg } from './lib/qr/render.js?v=9eb2779504';
-import { initStudio } from './app/studio.js?v=9eb2779504';
+import { encodeText } from './lib/qr/encoder.js?v=6f102bb6bc';
+import { toSvg } from './lib/qr/render.js?v=6f102bb6bc';
+import { initStudio } from './app/studio.js?v=6f102bb6bc';
 
 initStudio();
 
