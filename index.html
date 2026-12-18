@@ -15,16 +15,16 @@
 <meta property="og:image" content="https://winkleqr.com/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://winkleqr.com/#org","name":"Winkle QR","url":"https://winkleqr.com/","logo":"https://winkleqr.com/img/icon.png","email":"support@winkleqr.com"},{"@type":"WebSite","name":"Winkle QR","url":"https://winkleqr.com/","publisher":{"@id":"https://winkleqr.com/#org"}},{"@type":"MobileApplication","name":"Winkle QR","operatingSystem":"iOS, Android","applicationCategory":"UtilitiesApplication","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://winkleqr.com/#org"}}]}</script>
-<link rel="stylesheet" href="assets/css/tokens.css?v=6f102bb6bc">
-<link rel="stylesheet" href="assets/css/base.css?v=6f102bb6bc">
-<link rel="stylesheet" href="assets/css/layout.css?v=6f102bb6bc">
-<link rel="stylesheet" href="assets/css/components.css?v=6f102bb6bc">
-<link rel="stylesheet" href="assets/css/app.css?v=6f102bb6bc">
-<link rel="stylesheet" href="assets/css/home.css?v=6f102bb6bc">
-<script src="assets/js/theme-init.js?v=6f102bb6bc"></script>
-<script type="module" src="assets/js/theme-toggle.js?v=6f102bb6bc"></script>
-<script type="module" src="assets/js/home.js?v=6f102bb6bc"></script>
-<script type="module" src="assets/js/scatter.js?v=6f102bb6bc"></script>
+<link rel="stylesheet" href="assets/css/tokens.css?v=2f1216a800">
+<link rel="stylesheet" href="assets/css/base.css?v=2f1216a800">
+<link rel="stylesheet" href="assets/css/layout.css?v=2f1216a800">
+<link rel="stylesheet" href="assets/css/components.css?v=2f1216a800">
+<link rel="stylesheet" href="assets/css/app.css?v=2f1216a800">
+<link rel="stylesheet" href="assets/css/home.css?v=2f1216a800">
+<script src="assets/js/theme-init.js?v=2f1216a800"></script>
+<script type="module" src="assets/js/theme-toggle.js?v=2f1216a800"></script>
+<script type="module" src="assets/js/home.js?v=2f1216a800"></script>
+<script type="module" src="assets/js/scatter.js?v=2f1216a800"></script>
 </head>
 <body>
 
@@ -80,6 +80,7 @@
             <label><input type="radio" name="type" value="location"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a7 7 0 0 0-7 7c0 5 7 11.4 7 11.4s7-6.4 7-11.4a7 7 0 0 0-7-7zM12 7.3a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Location</span></label>
             <label><input type="radio" name="type" value="event"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5h13a2 2 0 0 1 2 2v11.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3.5 10h17M8 2.8V6.5M16 2.8V6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Event</span></label>
             <label><input type="radio" name="type" value="review"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3l2.95 6.2 6.75.9-4.95 4.7 1.25 6.75L12 17.55l-6 3.3 1.25-6.75L2.3 9.4l6.75-.9z" fill="currentColor"/></svg>Review</span></label>
+            <label><input type="radio" name="type" value="links"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6h10.5M9.5 12h10.5M9.5 18h10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 4.6a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 0 0 0-2.8zM5 10.6a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 0 0 0-2.8zM5 16.6a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 0 0 0-2.8z" fill="currentColor"/></svg>Links page</span></label>
           </fieldset>
 
           <div class="fields" data-fields="url">
@@ -200,6 +201,27 @@
               <input name="reviewUrl" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://g.page/r/…/review">
               <small>Paste the link from Google, Tripadvisor, Yelp or anywhere else.</small>
             </label>
+          </div>
+          <div class="fields lp" data-fields="links" hidden>
+            <p class="lp-lead">A page with all your links, packed into the code itself. Free, never expires, nothing stored and nobody tracks who scans it.</p>
+            <label class="field">Title
+              <input name="lpTitle" type="text" maxlength="40" autocomplete="off" placeholder="Your name or business">
+            </label>
+            <label class="field">Short note (optional)
+              <textarea name="lpAbout" rows="2" maxlength="120" placeholder="Find me on"></textarea>
+            </label>
+            <div class="field">
+              <span>Page colour</span>
+              <div class="lp-themes" id="lp-themes" role="radiogroup" aria-label="Page colour">
+                <label class="lp-swatch lp-own" title="Your own colour"><input type="radio" name="lpTheme" value="own"><span class="visually-hidden">Your own colour</span><input name="lpColour" type="color" value="#0f766e" aria-label="Pick your own colour"></label>
+              </div>
+            </div>
+            <ol class="lp-links" id="lp-links" aria-label="Your links"></ol>
+            <div class="row lp-actions">
+              <button class="btn ghost small" type="button" id="lp-add">Add a link</button>
+              <button class="btn ghost small" type="button" id="lp-preview">Open the page</button>
+            </div>
+            <small class="lp-note">Everything you type goes inside the code, so fewer words make a code that is easier to scan. You can’t change it after printing: make a new code instead.</small>
           </div>
 
           <p class="step"><b></b> Pick a look</p>

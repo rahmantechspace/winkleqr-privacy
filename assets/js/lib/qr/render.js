@@ -1,7 +1,7 @@
 // Draws an encoded QR symbol (from encoder.js) as SVG markup: the dots, the three corner "eyes", gradients and a logo.
 // A port of the apps' StyledQrRenderer, so a style looks the same on the web and on a phone. frame.js adds the frame.
 // Pure strings with no DOM access, so all of it is unit tested in Node. Only validated values reach the markup.
-import { iconNames, iconShapes } from '../icons.js?v=6f102bb6bc';
+import { iconNames, iconShapes } from '../icons.js?v=2f1216a800';
 
 export const Shapes = Object.freeze(['square', 'rounded', 'dots', 'diamond']);
 export const EyeShapes = Object.freeze(['square', 'rounded', 'circle', 'leaf']);

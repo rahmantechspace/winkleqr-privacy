@@ -1,14 +1,14 @@
 // The looks in the studio: "Just the code" or a poster. A poster puts the code on a printable design with the visitor's own words, checks that it still
 // scans, and downloads it as a print-ready PDF (A4 down to a card or a counter sticker) or a PNG for a phone or
 // print. All on the device.
-import { encodeText } from '../lib/qr/encoder.js?v=6f102bb6bc';
-import { toFramedSvg } from '../lib/qr/frame.js?v=6f102bb6bc';
-import { createDetector, detectInImage } from '../lib/qr/detect.js?v=6f102bb6bc';
-import { DESIGNS, PAPER, pageFor, renderPoster } from '../lib/poster/designs.js?v=6f102bb6bc';
-import { canvasToBlob, svgToCanvas } from '../lib/raster.js?v=6f102bb6bc';
-import { jpegToPdf } from '../lib/pdf.js?v=6f102bb6bc';
-import { onCodeChange } from './create.js?v=6f102bb6bc';
-import { $, el, announce, debounce, downloadBlob } from '../lib/dom.js?v=6f102bb6bc';
+import { encodeText } from '../lib/qr/encoder.js?v=2f1216a800';
+import { toFramedSvg } from '../lib/qr/frame.js?v=2f1216a800';
+import { createDetector, detectInImage } from '../lib/qr/detect.js?v=2f1216a800';
+import { DESIGNS, PAPER, pageFor, renderPoster } from '../lib/poster/designs.js?v=2f1216a800';
+import { canvasToBlob, svgToCanvas } from '../lib/raster.js?v=2f1216a800';
+import { jpegToPdf } from '../lib/pdf.js?v=2f1216a800';
+import { onCodeChange } from './create.js?v=2f1216a800';
+import { $, el, announce, debounce, downloadBlob } from '../lib/dom.js?v=2f1216a800';
 
 const PRINT_PIXELS = 3300; // long side: about 300 dpi across an A4 page
 const PHONE_WIDTH = 1080; // a phone screen's width in pixels
@@ -17,7 +17,7 @@ const CHECK_PIXELS = 900;
 const SAMPLE_STYLE = { shape: 'rounded', eyeFrame: 'rounded', eyeBall: 'rounded' };
 // Pages open on the design that suits them: <body data-qr-type="wifi"> starts on the Wi-Fi poster.
 // Choosing a type brings its poster to the front of the list too.
-const DESIGN_FOR_TYPE = { wifi: 'wifi', contact: 'business', instagram: 'follow', facebook: 'follow', event: 'party', review: 'review' };
+const DESIGN_FOR_TYPE = { wifi: 'wifi', contact: 'business', instagram: 'follow', facebook: 'follow', event: 'party', review: 'review', links: 'follow' };
 
 const rasterise = (svg, design, longSide) =>
   svgToCanvas(svg, (design.width * longSide) / Math.max(design.width, design.height), '#ffffff');

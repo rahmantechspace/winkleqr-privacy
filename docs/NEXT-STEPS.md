@@ -17,7 +17,12 @@ Each one has its own `docs/NEXT-STEPS.md`.
 4. Open http://localhost:8080 in Chrome
 
 ## What is new on the `studio-upgrade` branch
-- **13 kinds of code** (there were 4): WhatsApp, Instagram, Facebook, email, SMS, phone, location, event and review are new.
+- **14 kinds of code** (there were 4): WhatsApp, Instagram, Facebook, email, SMS, phone, location, event, review and
+  **links page** are new.
+- **Links page**: a free page with a title, a note, a colour and up to 8 links (Instagram, YouTube, WhatsApp and 19 more),
+  like the "List of links" on qr-code.io. Everything is packed into the code itself after the `#` of
+  `winkleqr.com/l/#...`, so nothing is stored, it never expires and nobody is tracked. It can't be changed after printing
+  and can't hold a photo. The page is `l/index.html`.
 - **9 ready-made styles**, the same ones as in your apps.
 - **Your own logo** in the middle, or one of 16 icons.
 - **"Scan me" frames**, colour blends, more dot and corner shapes. You pick from pictures, not menus.
@@ -32,6 +37,8 @@ Each one has its own `docs/NEXT-STEPS.md`.
 - [ ] Add your own logo and scan the code.
 - [ ] Download a poster PDF and look at it.
 - [ ] Open the page on your phone and see if you like it.
+- [ ] Make a links page, then **after publishing** scan it with an iPhone and an Android phone and tap every link. (Before
+  publishing, the code points at winkleqr.com/l/, which doesn't exist on the live site yet. Use "Open the page" to see it.)
 
 ## Publish it
 Pushing to `main` puts the website live in a few minutes:

@@ -1,12 +1,12 @@
 // "Style the code": ready-made styles, and the Colours, Shape, Logo and Frame tabs. Same choices as the apps' Style
 // Studio. It owns the style; create.js asks for it with read() and redraws when the panel's controls change.
-import { encodeText } from '../lib/qr/encoder.js?v=6f102bb6bc';
-import { EyeShapes, Fills, Plates, Shapes, dotsPath, eyeBallPath, eyeFramePath } from '../lib/qr/render.js?v=6f102bb6bc';
-import { Frames, toFramedSvg } from '../lib/qr/frame.js?v=6f102bb6bc';
-import { READY_STYLES } from '../lib/qr/styles.js?v=6f102bb6bc';
-import { iconNames, iconShapes } from '../lib/icons.js?v=6f102bb6bc';
-import { pictureToLogo } from '../lib/raster.js?v=6f102bb6bc';
-import { $, $$, el } from '../lib/dom.js?v=6f102bb6bc';
+import { encodeText } from '../lib/qr/encoder.js?v=2f1216a800';
+import { EyeShapes, Fills, Plates, Shapes, dotsPath, eyeBallPath, eyeFramePath } from '../lib/qr/render.js?v=2f1216a800';
+import { Frames, toFramedSvg } from '../lib/qr/frame.js?v=2f1216a800';
+import { READY_STYLES } from '../lib/qr/styles.js?v=2f1216a800';
+import { iconNames, iconShapes } from '../lib/icons.js?v=2f1216a800';
+import { pictureToLogo } from '../lib/raster.js?v=2f1216a800';
+import { $, $$, el } from '../lib/dom.js?v=2f1216a800';
 
 const LOGO_LABELS = {
   link: 'Link', wifi: 'Wi-Fi', person: 'Person', chat: 'Chat', camera: 'Camera', mail: 'Mail', phone: 'Phone', place: 'Place',

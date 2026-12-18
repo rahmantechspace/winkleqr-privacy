@@ -1,3 +1,5 @@
+import { MAX_LINKS, SITES, THEMES } from '../links/sites.js?v=2f1216a800';
+
 // Form fields -> the raw text stored in a QR code.
 // A direct port of the Android app's PayloadEncoder.kt, so a code made on the web and one made in the app
 // are byte-for-byte identical. Keep the two in step.
@@ -44,7 +46,7 @@ export function contact({ name, phone, email }) {
   return lines.join('\r\n');
 }
 
-// --- web only so far: the apps make link, text, Wi-Fi and contact codes ---------------------------
+// --- the other types, made the same way by both apps (docs/CODE-TYPES.md) ---------------------
 
 /** A number as dialled: digits, with a leading + kept and 00 turned into +. */
 export function dialable(value) {
@@ -112,6 +114,51 @@ export function event({ title, place, start, end }) {
   ].join('\r\n');
 }
 
+/** Where a links page lives. Everything after the # stays on the phone: browsers never send it to the website. */
+export const LINKS_PAGE = 'https://winkleqr.com/l/#';
+
+/**
+ * A links page: a title, a short note, a colour and up to eight links, all packed after the # of one address, so no
+ * server keeps anything. Fields are joined with ~: `1~title~about~theme~site~value~caption~site~value~caption...`
+ * Theme is a digit (THEMES) or six hex digits. Links without a value are left out; no title or no link gives ''.
+ */
+export function linksPage({ title, about, theme, links }) {
+  const name = oneLine(title);
+  const kept = (links ?? [])
+    .map(({ site, value, caption }) => {
+      const key = Object.hasOwn(SITES, site) ? site : 'web';
+      return [key, linkValue(key, value), oneLine(caption)];
+    })
+    .filter(([, value]) => value)
+    .slice(0, MAX_LINKS);
+  if (!name || kept.length === 0) return '';
+  const note = String(about ?? '').trim().replace(/\r\n?/g, '\n');
+  return LINKS_PAGE + ['1', name, note, themeCode(theme), ...kept.flat()].map(linksField).join('~');
+}
+
+/** What a link stores: a username for sites that have one, a number, an address, or a link without https://. */
+export function linkValue(site, value) {
+  const typed = String(value ?? '').trim();
+  if (!typed) return '';
+  if (site === 'wa') return dialable(typed).replace(/\D/g, '');
+  if (site === 'ph') return dialable(typed);
+  if (site === 'em') return typed.replace(/\s+/g, '');
+  if (!SITES[site]?.pattern || hasScheme(typed) || typed.includes('/')) return url(typed).replace(/^https:\/\//i, '');
+  return typed.replace(/^@/, '').replace(/\s+/g, '');
+}
+
+function themeCode(theme) {
+  if (Number.isInteger(theme) && theme >= 0 && theme < THEMES.length) return String(theme);
+  const hex = /^#?([0-9a-f]{6})$/i.exec(String(theme ?? '').trim());
+  return hex ? hex[1].toLowerCase() : '0';
+}
+
+const oneLine = (value) => String(value ?? '').trim().replace(/\s+/g, ' ');
+
+/** encodeURIComponent, with a space as +, ~ escaped (it separates fields) and @ : / , left readable. */
+export const linksField = (value) =>
+  encodeURIComponent(value).replace(/%20/g, '+').replace(/~/g, '%7E').replace(/%(40|3A|2F|2C)/g, (c) => decodeURIComponent(c));
+
 /** One line saying what a phone does with the code, for the preview. */
 export function describe(type, text) {
   const host = () => { try { return new URL(text).host.replace(/^www\./, ''); } catch { return 'your link'; } };
@@ -128,6 +175,7 @@ export function describe(type, text) {
     case 'location': return 'Opens the place in Google Maps';
     case 'event': return 'Offers to add your event to the calendar';
     case 'review': return `Opens your review page on ${host()}`;
+    case 'links': return 'Opens your links page';
     default: return `Opens ${host()}`;
   }
 }

@@ -191,3 +191,37 @@
   box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- links page editor ---------- */
+.lp-lead { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
+.lp-themes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.lp-swatch {
+  --swatch: #0f766e;
+  position: relative; width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+  background: var(--swatch); border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--line);
+}
+.lp-swatch > input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+.lp-swatch:has(input[type="radio"]:checked) { box-shadow: 0 0 0 2px var(--teal); }
+.lp-swatch:has(input[type="radio"]:focus-visible) { outline: 3px solid color-mix(in srgb, var(--teal) 70%, transparent); outline-offset: 2px; }
+.lp-own { background: conic-gradient(#e5484d, #f5a524, #46a758, #0090ff, #8e4ec6, #e5484d); }
+.lp-own input[type="color"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+.lp-links { list-style: none; margin: 16px 0 10px; padding: 0; display: grid; gap: 10px; }
+.lp-row {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-areas: "icon site site tools" "value value caption caption";
+  align-items: end; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+}
+.lp-row .field { margin: 0; min-width: 0; }
+.lp-icon { grid-area: icon; align-self: end; padding-bottom: 4px; }
+.lp-icon svg { display: block; }
+.lp-pick { grid-area: site; }
+.lp-row .lp-grow:nth-of-type(2) { grid-area: value; }
+.lp-row .lp-grow:nth-of-type(3) { grid-area: caption; }
+.lp-tools { grid-area: tools; display: flex; gap: 4px; padding-bottom: 2px; }
+.lp-tools .btn { min-width: 34px; padding-inline: 8px; }
+@media (max-width: 480px) {
+  .lp-row { grid-template-areas: "icon site site tools" "value value value value" "caption caption caption caption"; }
+}
+.lp-actions { margin-bottom: 8px; }
+.lp-note { display: block; color: var(--faint); font-size: .82rem; }

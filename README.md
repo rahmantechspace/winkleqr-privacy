@@ -27,12 +27,16 @@ what is in the repo is exactly what is served, and pages load with zero framewor
   sticker (the page turns to match the poster), or a PNG for a phone (1080 px wide) or for print (3300 px).
 - **One studio** (`partials/studio.html`, `assets/js/app/studio.js`): the same form makes the plain code or, with the
   QR code / Poster switch, the poster. The landing hero and every generator page use this one partial.
-- **Payload formats**: 13 code types, described in `docs/CODE-TYPES.md`. The apps follow the same file, so web and app
+- **Payload formats**: 14 code types, described in `docs/CODE-TYPES.md`. The apps follow the same file, so web and app
   produce identical codes. Keep them in step.
 - **Code styles** (`lib/qr/render.js`, `frame.js`, `styles.js`): dots, corners, gradients, a logo, a frame with a caption, and
   9 ready-made styles, all ports of the apps' Style Studio. A logo or rounder dots raise the error correction by themselves.
 - **Icons** (`lib/icons.js`): one set for the type buttons and the logos. `{{icon:name}}` in a partial becomes inline SVG on
   build. Generic marks only, no brand logos.
+- **Links page** (`l/index.html`, `assets/js/links-page.js`, `lib/links/`): the whole page travels after the `#` of
+  `winkleqr.com/l/#1~...`, which browsers never send to the server. `sites.js` holds the 22 sites with their colours and
+  marks, `page.js` reads the address back and only ever opens http(s), mailto and tel links; a link that isn't on the
+  site it claims shows as a plain website with its real address.
 
 ## Layout
 
@@ -41,6 +45,7 @@ index.html              landing page
 app/index.html          the QR code generator and poster studio (targets "free QR code generator")
 wifi-qr-code-generator/ the same tool opening on Wi-Fi (<body data-qr-type="wifi">), with its own copy and FAQ
 contact-qr-code-generator/  the same, for contact (vCard) codes
+l/index.html            the links page a links-page code opens; explains itself when opened without a #
 privacy/index.html      privacy policy with Website / Android / iPhone tabs (keep in step with both app repos)
 partials/               the tool and footer markup, copied into pages by `npm run build`
 robots.txt, sitemap.xml list every page; add new pages to the sitemap (a test checks)

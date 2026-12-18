@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Free links page from a QR code | Winkle QR</title>
+<meta name="description" content="A links page that lives inside its QR code: your name, a note and up to eight links. Free, never expires, nothing stored and no tracking.">
+<link rel="canonical" href="https://winkleqr.com/l/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://winkleqr.com/l/">
+<meta property="og:title" content="Free links page from a QR code">
+<meta property="og:description" content="Your links, packed into one QR code. Free forever, nothing stored, no tracking.">
+<meta property="og:image" content="https://winkleqr.com/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=2f1216a800">
+<link rel="stylesheet" href="../assets/css/base.css?v=2f1216a800">
+<link rel="stylesheet" href="../assets/css/links.css?v=2f1216a800">
+<script src="../assets/js/theme-init.js?v=2f1216a800"></script>
+<script type="module" src="../assets/js/links-page.js?v=2f1216a800"></script>
+</head>
+<body class="links-body">
+<main class="links-page" data-state="about">
+  <header class="links-head">
+    <h1 id="links-title">A free links page inside a QR code</h1>
+    <p id="links-about">Your name, a short note and up to eight links, all packed into the code itself. Nobody stores it, it never expires and nobody tracks who scans it.</p>
+  </header>
+
+  <section class="links-card" aria-labelledby="links-title">
+    <ul id="links-list" class="links-list"></ul>
+
+    <div class="links-intro" id="links-intro">
+      <p id="links-problem" hidden>This code’s links page could not be read. It may come from a newer version of Winkle QR.</p>
+      <ol>
+        <li>Add your links on winkleqr.com, or in the Winkle QR app.</li>
+        <li>Print or share the QR code.</li>
+        <li>Anyone who scans it sees this page with your links.</li>
+      </ol>
+      <a class="links-make" href="../?type=links#make">Make your links page</a>
+    </div>
+  </section>
+
+  <footer class="links-foot">
+    <p id="links-warning" hidden>Whoever made this code chose these links. Winkle QR doesn’t store or check them.</p>
+    <p><a href="../">Made free with Winkle QR</a> · <a href="../privacy/">Privacy</a></p>
+  </footer>
+</main>
+</body>
+</html>

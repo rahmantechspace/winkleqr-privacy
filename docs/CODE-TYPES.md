@@ -18,6 +18,7 @@ This file is copied into all three repos (`docs/CODE-TYPES.md`). Change the form
 | Location | **place, address or "lat, lng"** | `https://www.google.com/maps/search/?api=1&query=<encoded>` |
 | Event | **title**, **start**, end, place | iCalendar, CRLF, local time |
 | Review | **link** | same as Link |
+| Links page | **title**, note, colour, **1–8 links** | `https://winkleqr.com/l/#1~title~note~colour~site~value~caption~…` (see below) |
 
 A missing required field gives an empty string, which means "nothing to encode yet".
 
@@ -36,6 +37,55 @@ A missing required field gives an empty string, which means "nothing to encode y
   `DTEND:`, `END:VEVENT`, `END:VCALENDAR`. Times are `yyyyMMddTHHmm00` with no zone. No end, or an end not after the start,
   means one hour. Text is escaped as in the contact card.
 
+## Links page
+A page with a title, a short note, a colour and up to 8 links, packed **after the `#`** of one address. Browsers never send
+that part to the website, so nothing is stored anywhere. `winkleqr.com/l/` (website repo: `l/index.html`,
+`assets/js/links-page.js`) reads it on the phone and draws the page. The apps only make the code.
+
+- **Fields**, in order, joined with `~`: `1` (format version), title, note, colour, then for each link: site, value, caption.
+  Every link always has all three fields, so an empty caption leaves `~~`.
+- **Each field** is `encodeURIComponent`, then: `%20` becomes `+`, `~` becomes `%7E`, and `%40 %3A %2F %2C` go back to
+  `@ : / ,`. A `+` typed by the user is therefore `%2B`.
+- **Title and captions**: trimmed, every run of whitespace becomes one space. **Note**: trimmed, CRLF or CR become LF.
+  No title, or no link with a value, gives an empty string. Only the first 8 links with a value are kept.
+- **Colour**: the digit of a ready-made colour (0 Blue `#527ac9`, 1 Ink `#1f2328`, 2 Rose `#c2416b`, 3 Green `#2f8f5b`,
+  4 Violet `#7a5af8`, 5 Sunset `#d9622b`), or any other colour as six lowercase hex digits without `#`.
+- **Site keys** and what a bare username turns into (`{u}`). Unknown keys are written as `web`.
+
+| Key | Name | Username link | Hosts a pasted link may use |
+|---|---|---|---|
+| `web` | Website | none: always a link | any |
+| `ig` | Instagram | `https://www.instagram.com/{u}` | instagram.com |
+| `yt` | YouTube | `https://www.youtube.com/@{u}` | youtube.com, youtu.be |
+| `fb` | Facebook | `https://www.facebook.com/{u}` | facebook.com, fb.com, fb.me |
+| `wa` | WhatsApp | number: `https://wa.me/{digits}` | |
+| `x` | X | `https://x.com/{u}` | x.com, twitter.com |
+| `li` | LinkedIn | `https://www.linkedin.com/in/{u}` | linkedin.com |
+| `tt` | TikTok | `https://www.tiktok.com/@{u}` | tiktok.com |
+| `th` | Threads | `https://www.threads.com/@{u}` | threads.com, threads.net |
+| `sc` | Snapchat | `https://www.snapchat.com/add/{u}` | snapchat.com |
+| `tg` | Telegram | `https://t.me/{u}` | t.me, telegram.me |
+| `gh` | GitHub | `https://github.com/{u}` | github.com |
+| `pi` | Pinterest | `https://www.pinterest.com/{u}` | pinterest.com, pin.it |
+| `rd` | Reddit | `https://www.reddit.com/user/{u}` | reddit.com |
+| `tw` | Twitch | `https://www.twitch.tv/{u}` | twitch.tv |
+| `dc` | Discord | none: always a link | discord.gg, discord.com |
+| `sp` | Spotify | none: always a link | spotify.com, spotify.link |
+| `be` | Behance | `https://www.behance.net/{u}` | behance.net |
+| `dr` | Dribbble | `https://dribbble.com/{u}` | dribbble.com |
+| `md` | Medium | `https://medium.com/@{u}` | medium.com |
+| `em` | Email | `mailto:{address}` | |
+| `ph` | Phone | `tel:{number}` | |
+
+- **Value** (trimmed first; empty means the link is left out):
+  - `wa`: the Number rule, then digits only. `ph`: the Number rule. `em`: all whitespace removed.
+  - A site with a username link, when the value has no scheme and no `/`: drop one leading `@` and all whitespace.
+  - Anything else (a `web`, `dc` or `sp` value, or a pasted link): the Link rule, then one leading `https://` removed
+    (any case). `http://` stays.
+- The page opens only `https:`, `http:`, `mailto:` and `tel:` addresses. A pasted link whose host is not one of the site's
+  hosts shows as a plain website with its real address. The page and the apps show the site's colour with a simple mark,
+  not the company's logo.
+
 ## Examples every implementation must test
 | Input | Output |
 |---|---|
@@ -50,8 +100,12 @@ A missing required field gives an empty string, which means "nothing to encode y
 | Instagram `instagram.com/winkleqr` | `https://instagram.com/winkleqr` |
 | Location `Gateway of India, Mumbai` | `https://www.google.com/maps/search/?api=1&query=Gateway%20of%20India%2C%20Mumbai` |
 | Event `Tea; cake`, `Hall 1, Pune`, 2027-02-28 23:30 | `SUMMARY:Tea\; cake`, `LOCATION:Hall 1\, Pune`, `DTSTART:20270228T233000`, `DTEND:20270301T003000` |
+| Links page ` Rahman `, `My Socials`, colour 0; YouTube `@rahman` `subscribe`; GitHub `github.com/rahman` `give us stars`; Instagram `rahman` `Reels & more ~ daily` | `https://winkleqr.com/l/#1~Rahman~My+Socials~0~yt~rahman~subscribe~gh~github.com/rahman~give+us+stars~ig~rahman~Reels+%26+more+%7E+daily` |
+| Links page `Café  Uno`, `Line one⏎Line two`, colour `#0F766E`; WhatsApp `+91 98765 43210`; Phone `0091 98765 43210` `Call us`; Email ` hi@cafe.in `; Instagram `   ` `skipped`; unknown site `cafe.in/menu` `Menu` | `https://winkleqr.com/l/#1~Caf%C3%A9+Uno~Line+one%0ALine+two~0f766e~wa~919876543210~~ph~%2B919876543210~Call+us~em~hi@cafe.in~~web~cafe.in/menu~Menu` |
+| Links page value Instagram ` @winkle qr ` / `https://www.instagram.com/winkleqr/`; Website `http://old.example` | `winkleqr` / `www.instagram.com/winkleqr/`; `http://old.example` |
 
 ## Wording and privacy
-- Type names, in this order: Link, Text, Wi-Fi, Contact, WhatsApp, Instagram, Facebook, Email, SMS, Phone, Location, Event, Review.
-- Use generic icons (a chat bubble, a camera, people), never the brands' logos.
+- Type names, in this order: Link, Text, Wi-Fi, Contact, WhatsApp, Instagram, Facebook, Email, SMS, Phone, Location, Event, Review, Links page.
+- Type buttons use generic icons (a chat bubble, a camera, people), never the brands' logos. The links page uses each
+  site's colour with a simple white mark (drawn in `assets/js/lib/links/sites.js` on the website), still not their logos.
 - The app only writes text into the code. It never opens these links or contacts anyone, so no permission is needed.

@@ -10,11 +10,11 @@
 <meta name="description" content="Let guests join your Wi-Fi by scanning a code. Free Wi-Fi QR code generator for WPA, WPA3 and open networks. Your password never leaves your device.">
 <link rel="canonical" href="https://winkleqr.com/wifi-qr-code-generator/">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../assets/css/tokens.css?v=6f102bb6bc">
-<link rel="stylesheet" href="../assets/css/base.css?v=6f102bb6bc">
-<link rel="stylesheet" href="../assets/css/layout.css?v=6f102bb6bc">
-<link rel="stylesheet" href="../assets/css/components.css?v=6f102bb6bc">
-<link rel="stylesheet" href="../assets/css/app.css?v=6f102bb6bc">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=2f1216a800">
+<link rel="stylesheet" href="../assets/css/base.css?v=2f1216a800">
+<link rel="stylesheet" href="../assets/css/layout.css?v=2f1216a800">
+<link rel="stylesheet" href="../assets/css/components.css?v=2f1216a800">
+<link rel="stylesheet" href="../assets/css/app.css?v=2f1216a800">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://winkleqr.com/wifi-qr-code-generator/">
 <meta property="og:title" content="Wi-Fi QR code generator: your password never leaves your device">
@@ -25,10 +25,10 @@
 <!-- faq-schema:begin: generated from this page's FAQ by `npm run build` -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe to put my Wi-Fi password in a QR code?","acceptedAnswer":{"@type":"Answer","text":"The code holds the password in readable form, just like a card with the password written on it, so show it where you would show the password. This page never sees it: the code is made on your device and nothing is uploaded."}},{"@type":"Question","name":"Does a Wi-Fi QR code work on iPhone and Android?","acceptedAnswer":{"@type":"Answer","text":"Yes. The iPhone Camera app and Android cameras (Android 10 and newer, and most earlier phones with a scanner app) read Wi-Fi codes and offer to join the network."}},{"@type":"Question","name":"What if I change my Wi-Fi password?","acceptedAnswer":{"@type":"Answer","text":"Make a new code. The old one keeps the old password inside it, so it stops working when the password changes. That is also a quick way to cut off old guests."}},{"@type":"Question","name":"Can I make a code for a hidden network?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tick Hidden network so phones know to look for it even though it is not broadcast."}},{"@type":"Question","name":"Does the code expire?","acceptedAnswer":{"@type":"Answer","text":"No. Everything the phone needs is inside the code itself, so it works for as long as the network name and password stay the same."}},{"@type":"Question","name":"Do guests need an app to scan it?","acceptedAnswer":{"@type":"Answer","text":"No. The camera on an iPhone or a recent Android phone reads Wi-Fi codes on its own and shows a \"join network\" prompt."}},{"@type":"Question","name":"My phone scans the code but will not join. What is wrong?","acceptedAnswer":{"@type":"Answer","text":"Check three things: the network name matches your router exactly, including capital letters and spaces; the password is right; and the security setting matches the router. Then make a new code, because a code cannot be edited after it is made."}},{"@type":"Question","name":"Can I print the Wi-Fi code as a sticker or a small card?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick a poster look, then choose the 60 × 60 mm sticker or the 85 × 55 mm card size and download the PDF. Keep the code itself at least 2 cm wide so phones read it easily."}},{"@type":"Question","name":"Is a Wi-Fi QR code free to make here?","acceptedAnswer":{"@type":"Answer","text":"Yes, completely. There is no sign-up, no watermark, no limit on how many you make, and no paid tier."}}]}</script>
 <!-- faq-schema:end -->
-<script src="../assets/js/theme-init.js?v=6f102bb6bc"></script>
-<script type="module" src="../assets/js/theme-toggle.js?v=6f102bb6bc"></script>
-<script type="module" src="../assets/js/scatter.js?v=6f102bb6bc"></script>
-<script type="module" src="../assets/js/app/main.js?v=6f102bb6bc"></script>
+<script src="../assets/js/theme-init.js?v=2f1216a800"></script>
+<script type="module" src="../assets/js/theme-toggle.js?v=2f1216a800"></script>
+<script type="module" src="../assets/js/scatter.js?v=2f1216a800"></script>
+<script type="module" src="../assets/js/app/main.js?v=2f1216a800"></script>
 </head>
 <body data-qr-type="wifi">
 <div class="bg-posters fixed" aria-hidden="true" data-scatter="6"></div>
@@ -72,6 +72,7 @@
         <label><input type="radio" name="type" value="location"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a7 7 0 0 0-7 7c0 5 7 11.4 7 11.4s7-6.4 7-11.4a7 7 0 0 0-7-7zM12 7.3a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Location</span></label>
         <label><input type="radio" name="type" value="event"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5h13a2 2 0 0 1 2 2v11.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3.5 10h17M8 2.8V6.5M16 2.8V6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Event</span></label>
         <label><input type="radio" name="type" value="review"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3l2.95 6.2 6.75.9-4.95 4.7 1.25 6.75L12 17.55l-6 3.3 1.25-6.75L2.3 9.4l6.75-.9z" fill="currentColor"/></svg>Review</span></label>
+        <label><input type="radio" name="type" value="links"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6h10.5M9.5 12h10.5M9.5 18h10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 4.6a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 0 0 0-2.8zM5 10.6a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 0 0 0-2.8zM5 16.6a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 0 0 0-2.8z" fill="currentColor"/></svg>Links page</span></label>
       </fieldset>
 
       <div class="fields" data-fields="url">
@@ -192,6 +193,27 @@
           <input name="reviewUrl" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://g.page/r/…/review">
           <small>Paste the link from Google, Tripadvisor, Yelp or anywhere else.</small>
         </label>
+      </div>
+      <div class="fields lp" data-fields="links" hidden>
+        <p class="lp-lead">A page with all your links, packed into the code itself. Free, never expires, nothing stored and nobody tracks who scans it.</p>
+        <label class="field">Title
+          <input name="lpTitle" type="text" maxlength="40" autocomplete="off" placeholder="Your name or business">
+        </label>
+        <label class="field">Short note (optional)
+          <textarea name="lpAbout" rows="2" maxlength="120" placeholder="Find me on"></textarea>
+        </label>
+        <div class="field">
+          <span>Page colour</span>
+          <div class="lp-themes" id="lp-themes" role="radiogroup" aria-label="Page colour">
+            <label class="lp-swatch lp-own" title="Your own colour"><input type="radio" name="lpTheme" value="own"><span class="visually-hidden">Your own colour</span><input name="lpColour" type="color" value="#0f766e" aria-label="Pick your own colour"></label>
+          </div>
+        </div>
+        <ol class="lp-links" id="lp-links" aria-label="Your links"></ol>
+        <div class="row lp-actions">
+          <button class="btn ghost small" type="button" id="lp-add">Add a link</button>
+          <button class="btn ghost small" type="button" id="lp-preview">Open the page</button>
+        </div>
+        <small class="lp-note">Everything you type goes inside the code, so fewer words make a code that is easier to scan. You can’t change it after printing: make a new code instead.</small>
       </div>
 
       <p class="step"><b></b> Pick a look</p>

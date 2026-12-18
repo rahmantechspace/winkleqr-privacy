@@ -18,6 +18,7 @@
       <label><input type="radio" name="type" value="location"><span>{{icon:place}}Location</span></label>
       <label><input type="radio" name="type" value="event"><span>{{icon:calendar}}Event</span></label>
       <label><input type="radio" name="type" value="review"><span>{{icon:star}}Review</span></label>
+      <label><input type="radio" name="type" value="links"><span>{{icon:links}}Links page</span></label>
     </fieldset>
 
     <div class="fields" data-fields="url">
@@ -138,6 +139,27 @@
         <input name="reviewUrl" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://g.page/r/…/review">
         <small>Paste the link from Google, Tripadvisor, Yelp or anywhere else.</small>
       </label>
+    </div>
+    <div class="fields lp" data-fields="links" hidden>
+      <p class="lp-lead">A page with all your links, packed into the code itself. Free, never expires, nothing stored and nobody tracks who scans it.</p>
+      <label class="field">Title
+        <input name="lpTitle" type="text" maxlength="40" autocomplete="off" placeholder="Your name or business">
+      </label>
+      <label class="field">Short note (optional)
+        <textarea name="lpAbout" rows="2" maxlength="120" placeholder="Find me on"></textarea>
+      </label>
+      <div class="field">
+        <span>Page colour</span>
+        <div class="lp-themes" id="lp-themes" role="radiogroup" aria-label="Page colour">
+          <label class="lp-swatch lp-own" title="Your own colour"><input type="radio" name="lpTheme" value="own"><span class="visually-hidden">Your own colour</span><input name="lpColour" type="color" value="#0f766e" aria-label="Pick your own colour"></label>
+        </div>
+      </div>
+      <ol class="lp-links" id="lp-links" aria-label="Your links"></ol>
+      <div class="row lp-actions">
+        <button class="btn ghost small" type="button" id="lp-add">Add a link</button>
+        <button class="btn ghost small" type="button" id="lp-preview">Open the page</button>
+      </div>
+      <small class="lp-note">Everything you type goes inside the code, so fewer words make a code that is easier to scan. You can’t change it after printing: make a new code instead.</small>
     </div>
 
     <p class="step"><b></b> Pick a look</p>

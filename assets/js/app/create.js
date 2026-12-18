@@ -1,18 +1,19 @@
 // Create panel: form -> payload text -> QR matrix -> live SVG preview, scan check, and downloads.
-import { encodeText, QrCapacityError } from '../lib/qr/encoder.js?v=6f102bb6bc';
-import { toFramedSvg } from '../lib/qr/frame.js?v=6f102bb6bc';
-import { errorCorrectionFor, inksOf, tooDense } from '../lib/qr/styles.js?v=6f102bb6bc';
-import { canvasToBlob, svgToCanvas } from '../lib/raster.js?v=6f102bb6bc';
-import { createDetector, detectInImage } from '../lib/qr/detect.js?v=6f102bb6bc';
-import * as payload from '../lib/payload/encode.js?v=6f102bb6bc';
-import { scanability } from '../lib/color.js?v=6f102bb6bc';
-import { $, $$, announce, debounce, downloadBlob } from '../lib/dom.js?v=6f102bb6bc';
+import { encodeText, QrCapacityError } from '../lib/qr/encoder.js?v=2f1216a800';
+import { toFramedSvg } from '../lib/qr/frame.js?v=2f1216a800';
+import { errorCorrectionFor, inksOf, tooDense } from '../lib/qr/styles.js?v=2f1216a800';
+import { canvasToBlob, svgToCanvas } from '../lib/raster.js?v=2f1216a800';
+import { createDetector, detectInImage } from '../lib/qr/detect.js?v=2f1216a800';
+import * as payload from '../lib/payload/encode.js?v=2f1216a800';
+import { scanability } from '../lib/color.js?v=2f1216a800';
+import { $, $$, announce, debounce, downloadBlob } from '../lib/dom.js?v=2f1216a800';
+import { initLinksEditor, readLinksPage } from './links-editor.js?v=2f1216a800';
 
 /** WhatsApp links only work with the full international number, so 098765... would open nothing. */
 const needsCountryCode = (number) => payload.dialable(number).startsWith('0');
 
 /** Turns the visible form into the text that goes into the code. Empty string means "nothing to encode yet". */
-function readPayload(form) {
+function readPayload(form, panel) {
   const v = (name) => form.elements[name].value;
   switch (form.elements.type.value) {
     case 'text':
@@ -44,6 +45,8 @@ function readPayload(form) {
       return payload.event({ title: v('evTitle'), place: v('evPlace'), start: v('evStart'), end: v('evEnd') });
     case 'review':
       return payload.url(v('reviewUrl'));
+    case 'links':
+      return readLinksPage(panel);
     default:
       return payload.url(v('url'));
   }
@@ -76,14 +79,17 @@ function publish(state, type) {
   for (const listener of listeners) listener(state, type);
 }
 
-/** @param {ReturnType<import('./style-panel.js?v=6f102bb6bc').initStylePanel>} stylePanel */
+/** @param {ReturnType<import('./style-panel.js?v=2f1216a800').initStylePanel>} stylePanel */
 export function initCreate(stylePanel) {
   const panel = $('#panel-create');
-  // Landing pages such as /wifi-qr-code-generator/ open on their type: <body data-qr-type="wifi">.
-  const preset = $(`input[name="type"][value="${document.body.dataset.qrType}"]`, panel);
+  // Landing pages such as /wifi-qr-code-generator/ open on their type: <body data-qr-type="wifi">; links to the
+  // home page can ask for one with ?type=links.
+  const asked = new URLSearchParams(location.search).get('type') ?? document.body.dataset.qrType;
+  const preset = /^\w+$/.test(asked ?? '') && $(`input[name="type"][value="${asked}"]`, panel);
   if (preset) preset.checked = true;
   const form = { elements: {} };
   // Collect the controls by name; the panel is not a <form> so Enter never "submits" anything.
+  initLinksEditor(panel);
   for (const control of $$('input, select, textarea', panel)) {
     if (!control.name) continue;
     if (control.type === 'radio') {
@@ -143,7 +149,7 @@ export function initCreate(stylePanel) {
 
   function render() {
     showFields();
-    const text = readPayload(form);
+    const text = readPayload(form, panel);
     const type = form.elements.type.value;
     error.hidden = true;
 
@@ -197,7 +203,7 @@ export function initCreate(stylePanel) {
     }
   }
 
-  const fileName = (ext) => `winkle-qr-${form.elements.type.value === 'url' ? 'link' : form.elements.type.value}.${ext}`;
+  const fileName = (ext) => `winkle-qr-${({ url: 'link', links: 'links-page' })[form.elements.type.value] ?? form.elements.type.value}.${ext}`;
 
   const toPng = async (svg) => canvasToBlob(await svgToCanvas(svg, Number($('#png-size').value) || 1024));
 
